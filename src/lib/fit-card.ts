@@ -76,7 +76,7 @@ export async function workoutCard(a: Analysis, title: string): Promise<Blob> {
   text(showSplits?'YOUR SPLITS':a.stations.length?'STATION BREAKDOWN':'SPLIT BREAKDOWN',68,919,19,MUTED,500);
   const shown=displayRows.slice(0,10);const fullRows=showSplits||displayRows.length<=4;const rowHeight=fullRows?76:61;const columnWidth=fullRows?944:450;
   shown.forEach((row,i)=>{const col=fullRows?0:i%2,y=(fullRows?971:964)+(fullRows?i:Math.floor(i/2))*rowHeight,x=68+col*494;
-    drawStationIcon(c,row.station,x,y-(fullRows?29:24),fullRows?44:35,MINT);text(fit(row.name,fullRows?640:264,fullRows?30:24,500),x+54,y,fullRows?30:24,WHITE,500);text(row.time,x+columnWidth,y,fullRows?34:28,MINT,600,'right');
+    drawStationIcon(c,row.station,x,y-(fullRows?29:25),fullRows?44:38,MINT);text(fit(row.name,fullRows?640:264,fullRows?30:24,500),x+54,y,fullRows?30:24,WHITE,500);text(row.time,x+columnWidth,y,fullRows?34:28,MINT,600,'right');
     if(row.detail)text(fit(row.detail+(row.partial?' *':''),columnWidth-54,21,400),x+54,y+(fullRows?27:23),21,MUTED);
   });
   rule(64,1262,952);
