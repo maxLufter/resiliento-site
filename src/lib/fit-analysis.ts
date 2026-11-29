@@ -241,7 +241,8 @@ export function analyzeMessages(messages: Raw): Analysis {
     const matchedPhase=matchedIdx!==null ? splits[matchedIdx].phase : null;
     return [{time:time-origin,hr,phase:recPhase!==null && recPhase>0 ? recPhase : matchedPhase}];
   });
-  const context=text(get(session,18,28)) || text(session.sportProfileName);
+  const rawContext=text(get(session,18,28)) || text(session.sportProfileName);
+  const context=/^(?:Resiliento\s*[-·:]\s*)?free training$/i.test(rawContext)?'Hybrid free training':rawContext;
   const division=recognized ? text(get(session,18,29)) || null : null;
   const fallback=recognized ? [...new Set(splits.filter(s=>![3,4,5].includes(s.phase)).map(s=>s.name))].join(' · ') : 'Workout';
   const nativeSeconds=num(session.totalTimerTime) ?? offset;
@@ -257,12 +258,12 @@ export function stravaDescription(a: Analysis): string {
   for(const phase of a.phases) lines.push(`${phase.name}: ${duration(phase.seconds)}${phase.hr?` · ${phase.hr} bpm`:''}`);
   if(a.pace) lines.push(`Run pace: ${duration(a.pace.seconds)}/km · ${a.pace.source} · ${a.pace.coverage}/${a.pace.total} eligible runs`);
   for(const s of a.stations) {
-    const actual=[];
-    if(s.metres.coverage) actual.push(`${s.metres.value} m (${s.metres.coverage}/${s.laps}; ${s.metres.sources.join(', ')})`);
-    if(s.count.coverage) actual.push(`${s.count.value} ${s.countUnit} (${s.count.coverage}/${s.laps}; ${s.count.sources.join(', ')})`);
-    if(!s.metres.coverage&&!s.count.coverage) actual.push('actual result not recorded');
-    if(s.weights.length) actual.push(`prescribed load ${s.station===6?'2 × ':''}${s.weights.join(' / ')} kg`);
-    lines.push(`${s.name}: ${duration(s.seconds)} · ${actual.join(' · ')}`);
+    const details=[];
+    if(s.metres.coverage) details.push(`${s.metres.value} m (${s.metres.coverage}/${s.laps}; ${s.metres.sources.join(', ')})`);
+    if(s.count.coverage) details.push(`${s.count.value} ${s.countUnit} (${s.count.coverage}/${s.laps}; ${s.count.sources.join(', ')})`);
+    if(s.weights.length) details.push(`${s.station===6?'2 × ':''}${s.weights.join(' / ')} kg`);
+    if(s.hr!==null) details.push(`${s.hr} bpm`);
+    lines.push(`${s.name}: ${duration(s.seconds)}${details.length?` · ${details.join(' · ')}`:''}`);
   }
   lines.push('Analyzed locally with Resiliento · resiliento.app/tools/fit-analyzer');
   return lines.join('\n');

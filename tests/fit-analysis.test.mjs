@@ -97,9 +97,14 @@ test('unknown identities get generic data; decoder descriptor keys and associati
 test('branding is idempotent and text export never presents prescriptions as actuals',()=>{
   assert.equal(brandedTitle('Run · Ski · Run'),'Resiliento - Run · Ski · Run');
   assert.equal(brandedTitle('Resiliento - Run · Ski · Run'),'Resiliento - Run · Ski · Run');
-  const a=analyzeMessages(data([{fields:{0:2,2:2,4:50,5:1,10:152}}]));
-  const description=stravaDescription(a);assert.ok(description.includes('prescribed load 152 kg'));
-  assert.ok(!description.includes('50 m'));assert.ok(description.includes('actual result not recorded'));
+  const a=analyzeMessages(data([{fields:{0:2,2:2,4:50,5:1,10:152},hr:155},{fields:{0:2,2:1,4:1000,5:1}}]));
+  const description=stravaDescription(a);
+  assert.ok(description.includes('Sled Push: 1:00 · 152 kg · 155 bpm'));
+  assert.ok(description.includes('SkiErg: 1:00\n'));
+  assert.ok(!description.includes('50 m'));
+  assert.ok(!description.includes('1000 m'));
+  assert.ok(!description.includes('actual result not recorded'));
+  assert.ok(!description.includes(' · \n'));
 });
 
 test('retired wrist counts cannot enter laps, aggregates, rep volume or share text',()=>{
@@ -192,6 +197,7 @@ test('Store UUIDs and partial-lap rh_phase recovery work for Beta 7 buffer-limit
   };
   const a=analyzeMessages(msg);
   assert.equal(a.recognized,true);
+  assert.equal(a.title,'Resiliento - Hybrid free training');
   assert.equal(a.splits[0].phase,5);assert.equal(a.splits[0].name,'Warmup');
   assert.equal(a.splits[1].phase,1);assert.equal(a.splits[1].name,'Run');
   assert.equal(a.splits[2].phase,2);assert.equal(a.splits[2].name,'Wall Balls');
