@@ -99,8 +99,10 @@ test('branding is idempotent and text export never presents prescriptions as act
   assert.equal(brandedTitle('Resiliento - Run · Ski · Run'),'Resiliento - Run · Ski · Run');
   const a=analyzeMessages(data([{fields:{0:2,2:2,4:50,5:1,10:152},hr:155},{fields:{0:2,2:1,4:1000,5:1}}]));
   const description=stravaDescription(a);
+  assert.equal(description.split('\n')[0],'resiliento.app/tools/fit-analyzer');
+  assert.ok(!description.includes('Analyzed locally'));
   assert.ok(description.includes('Sled Push: 1:00 · 152 kg · 155 bpm'));
-  assert.ok(description.includes('SkiErg: 1:00\n'));
+  assert.ok(description.split('\n').includes('SkiErg: 1:00'));
   assert.ok(!description.includes('50 m'));
   assert.ok(!description.includes('1000 m'));
   assert.ok(!description.includes('actual result not recorded'));

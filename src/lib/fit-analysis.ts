@@ -254,7 +254,7 @@ export function analyzeMessages(messages: Raw): Analysis {
 }
 
 export function stravaDescription(a: Analysis): string {
-  const lines=[a.title,`Workout ${duration(a.workoutSeconds)}${a.phases.some(p=>p.phase===5)?' (warmup excluded)':''}`];
+  const lines=['resiliento.app/tools/fit-analyzer',a.title,`Workout ${duration(a.workoutSeconds)}${a.phases.some(p=>p.phase===5)?' (warmup excluded)':''}`];
   for(const phase of a.phases) lines.push(`${phase.name}: ${duration(phase.seconds)}${phase.hr?` · ${phase.hr} bpm`:''}`);
   if(a.pace) lines.push(`Run pace: ${duration(a.pace.seconds)}/km · ${a.pace.source} · ${a.pace.coverage}/${a.pace.total} eligible runs`);
   for(const s of a.stations) {
@@ -265,6 +265,5 @@ export function stravaDescription(a: Analysis): string {
     if(s.hr!==null) details.push(`${s.hr} bpm`);
     lines.push(`${s.name}: ${duration(s.seconds)}${details.length?` · ${details.join(' · ')}`:''}`);
   }
-  lines.push('Analyzed locally with Resiliento · resiliento.app/tools/fit-analyzer');
   return lines.join('\n');
 }
