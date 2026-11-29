@@ -1,5 +1,5 @@
 import { duration, type Analysis } from './fit-analysis';
-import { drawStationIcon } from './station-icons';
+import { drawStationIcon, stationIconSrc } from './station-icons';
 
 const images=new Map<string,Promise<HTMLImageElement>>();
 function asset(src:string) {
@@ -12,7 +12,16 @@ const COLORS=['#68717e',MINT,WHITE,'#9ba4b1','#535d6c','#38bdf8'];
 
 /** A fixed 4:5 composition for a social feed; detailed analytics stay in the report. */
 export async function workoutCard(a: Analysis, title: string): Promise<Blob> {
-  const [,mark,wordmark,background]=await Promise.all([document.fonts.ready,asset('/hybrid-tracker/resiliento-mark.svg'),asset('/hybrid-tracker/resiliento-wordmark.svg'),asset('/hybrid-tracker/watch-background.png').catch(()=>null)]);
+  const visible=a.splits.filter(s=>s.phase!==5);
+  const iconIds=[...new Set([0,9,10,11,...a.stations.map(s=>s.station||9),...visible.filter(s=>s.phase===2).map(s=>s.station||9)])];
+  const [,mark,wordmark,background,...loadedIcons]=await Promise.all([
+    document.fonts.ready,
+    asset('/hybrid-tracker/resiliento-mark.svg'),
+    asset('/hybrid-tracker/resiliento-wordmark.svg'),
+    asset('/hybrid-tracker/watch-background.png').catch(()=>null),
+    ...iconIds.map(id=>asset(stationIconSrc(id)).catch(()=>null)),
+  ]);
+  const iconMap=new Map<number,HTMLImageElement|null>(iconIds.map((id,i)=>[id,loadedIcons[i]??null]));
   const canvas=document.createElement('canvas');canvas.width=1080;canvas.height=1350;
   const c=canvas.getContext('2d');if(!c)throw new Error('Image export is unavailable in this browser.');
   const styles=getComputedStyle(document.documentElement);
@@ -55,9 +64,9 @@ export async function workoutCard(a: Analysis, title: string): Promise<Blob> {
     {label:'STATIONS',value:station?duration(station.seconds):'—',detail:station?`${a.stations.length} ${a.stations.length===1?'exercise':'exercises'}`:''},
     a.pace?{label:'RUN PACE',value:duration(a.pace.seconds),detail:`/km · ${a.pace.source}`}:{label:'RUNS',value:String(run?.laps??0),detail:run?.laps===1?'recorded split':'recorded splits'},
     a.nativeHr?{label:'HEART RATE',value:String(a.nativeHr),detail:'bpm average'}:{label:'RECORDED',value:duration(a.totalSeconds),detail:hasWarmup?'including warmup':'total activity time'}];
-  metrics.forEach((m,i)=>{const x=68+i*244;drawStationIcon(c,i===0?0:i===1?9:i===2?0:a.nativeHr?11:10,x,585,26,MINT);text(m.label,x+37,609,18,MUTED,500);text(m.value,x,662,42,i===2&&a.pace?MINT:WHITE,600);text(m.detail,x,697,19,MUTED);});
+  metrics.forEach((m,i)=>{const x=68+i*244;const iconId=i===0?0:i===1?9:i===2?0:a.nativeHr?11:10;drawStationIcon(c,iconId,x,584,28,MINT,iconMap.get(iconId));text(m.label,x+37,609,18,MUTED,500);text(m.value,x,662,42,i===2&&a.pace?MINT:WHITE,600);text(m.detail,x,697,19,MUTED);});
   text('THE SESSION',68,766,19,MUTED,500);
-  const visible=a.splits.filter(s=>s.phase!==5);let x=68;const gap=visible.length>50?0:3;const barWidth=944-gap*Math.max(0,visible.length-1);
+  let x=68;const gap=visible.length>50?0:3;const barWidth=944-gap*Math.max(0,visible.length-1);
   visible.forEach(s=>{const width=seconds?barWidth*s.seconds/seconds:0;c.fillStyle=COLORS[s.phase];c.fillRect(x,790,width,22);x+=width+gap;});
   let legendX=68;
   for(const phase of phases){c.fillStyle=COLORS[phase.phase];c.fillRect(legendX,840,10,10);text(phase.name,legendX+20,852,20,MUTED);font(20);legendX+=c.measureText(phase.name).width+58;}
@@ -76,7 +85,7 @@ export async function workoutCard(a: Analysis, title: string): Promise<Blob> {
   text(showSplits?'YOUR SPLITS':a.stations.length?'STATION BREAKDOWN':'SPLIT BREAKDOWN',68,919,19,MUTED,500);
   const shown=displayRows.slice(0,10);const fullRows=showSplits||displayRows.length<=4;const rowHeight=fullRows?76:61;const columnWidth=fullRows?944:450;
   shown.forEach((row,i)=>{const col=fullRows?0:i%2,y=(fullRows?971:964)+(fullRows?i:Math.floor(i/2))*rowHeight,x=68+col*494;
-    drawStationIcon(c,row.station,x,y-(fullRows?29:25),fullRows?44:38,MINT);text(fit(row.name,fullRows?640:264,fullRows?30:24,500),x+54,y,fullRows?30:24,WHITE,500);text(row.time,x+columnWidth,y,fullRows?34:28,MINT,600,'right');
+    drawStationIcon(c,row.station,x,y-(fullRows?31:27),fullRows?48:42,MINT,iconMap.get(row.station));text(fit(row.name,fullRows?640:264,fullRows?30:24,500),x+54,y,fullRows?30:24,WHITE,500);text(row.time,x+columnWidth,y,fullRows?34:28,MINT,600,'right');
     if(row.detail)text(fit(row.detail+(row.partial?' *':''),columnWidth-54,21,400),x+54,y+(fullRows?27:23),21,MUTED);
   });
   rule(64,1262,952);
