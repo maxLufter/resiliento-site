@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
 import { buildHybridWeek } from '@/lib/calculators';
 
 export default function Builder() {
@@ -121,6 +122,17 @@ export default function Builder() {
         <p className="text-[10px] text-neutral-600 mt-8 text-center px-4 leading-relaxed">
           *Disclaimer: This is a static macro-template minimizing interference. Proper concurrent training execution relies strictly on managing precise intensity zones and dynamic fatigue.
         </p>
+
+        <div className="mt-8 rounded-xl border border-[#FFED00]/20 bg-[#FFED00]/5 p-5">
+          <p className="font-mono text-[11px] uppercase tracking-widest text-[#FFED00]">Pair with Garmin Quick Presets &amp; Race Pacing</p>
+          <p className="mt-2 text-sm leading-relaxed text-slate-300">
+            Execute quality and simulation blocks on your wrist using <strong className="text-white">Compromised Running</strong>, <strong className="text-white">Sled &amp; Grip ×3</strong>, <strong className="text-white">Half HYROX Sim</strong>, or <strong className="text-white">Ergs + 100 Wall Balls</strong> in Resiliento Hybrid Tracker.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-brand">
+            <Link href="/tools/hyrox-pace-calculator" className="hover:underline">HYROX Race Pace Calculator →</Link>
+            <Link href="/hyrox-tracker" className="hover:underline">Garmin Watch App →</Link>
+          </div>
+        </div>
       </div>
     </div>
   );

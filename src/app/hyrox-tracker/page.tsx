@@ -21,7 +21,7 @@ const CONNECT_IQ_URL =
 const PAGE_URL = 'https://resiliento.app/hyrox-tracker';
 const PAGE_TITLE = 'Resiliento: HYROX & Hybrid Tracker for Garmin';
 const PAGE_DESCRIPTION =
-  'Free standalone Garmin Connect IQ watch app for HYROX races and hybrid training. 101 supported watches, division weights, Roxzone splits, Concept2 PM5 BLE, 10 quick presets, and on-watch analytics.';
+  'Free standalone Garmin Connect IQ watch app for HYROX races and hybrid training. 67 supported watch profiles, division weights, Roxzone splits, Concept2 PM5 BLE, 10 quick presets, and on-watch analytics.';
 
 export const metadata: Metadata = {
   title: PAGE_TITLE,
@@ -57,7 +57,7 @@ const proofStats = [
     icon: Zap,
   },
   {
-    value: '101 Watches',
+    value: '67 Watches',
     detail: 'Forerunner, Fenix 6-9, Epix, Venu 2-4 & X1, Vivoactive, Enduro',
     icon: Watch,
   },
@@ -145,7 +145,7 @@ const capabilities = [
   {
     title: 'Clean Connect Laps & Strava Cards',
     description:
-      'Compact 15-field FIT laps, M:SS / H:MM:SS Connect Stats without truncation noise, 12 on-watch summary pages, and free browser .zip/.fit Strava PNG card generation.',
+      'Compact 15-field FIT laps, M:SS / H:MM:SS Connect Stats without truncation noise, multi-page on-watch Stats, and free browser .zip/.fit Strava PNG card generation.',
     icon: BarChart3,
   },
 ];
@@ -165,7 +165,7 @@ const faqs = [
   {
     question: 'Is Resiliento: HYROX & Hybrid Tracker really free and standalone?',
     answer:
-      'Yes. All core features — full HYROX Race mode, scaled 25-100% simulations, 10 quick presets, custom workout builder, Concept2 PM5 BLE, and 12-page post-workout Stats — run offline on your watch with zero paywall, account, or phone companion app.',
+      'Yes. All core features — full HYROX Race mode, scaled 25-100% simulations, 10 quick presets, custom workout builder, Concept2 PM5 BLE, and multi-page post-workout Stats — run offline on your watch with zero paywall, account, or phone companion app.',
   },
   {
     question: 'Where do I see named stations and loads in Garmin Connect?',
@@ -199,7 +199,7 @@ export default function HybridTrackerPage() {
     installUrl: CONNECT_IQ_URL,
     applicationCategory: 'SportsApplication',
     operatingSystem: 'Garmin Connect IQ',
-    softwareVersion: '1.3.0',
+    softwareVersion: '1.3.2',
     image: 'https://resiliento.app/hybrid-tracker/hero-banner.jpg',
     offers: {
       '@type': 'Offer',
@@ -237,10 +237,10 @@ export default function HybridTrackerPage() {
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FFED00]/35 bg-[#FFED00]/10 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFED00]">
             <span className="h-2 w-2 rounded-full bg-[#FFED00]" />
-            Live on Connect IQ · v1.3.0
+            Live on Connect IQ · v1.3.2
           </span>
           <span className="rounded-full border border-white/15 bg-neutral-900 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-slate-300">
-            100% Free · Offline-First · 101 Watches
+            100% Free · Offline-First · 67 Watches
           </span>
         </div>
 
@@ -253,7 +253,7 @@ export default function HybridTrackerPage() {
             The free standalone Garmin Connect IQ watch app built for HYROX
             races and hybrid training. Track all 8 runs and 8 stations with
             automatic division weights, optional Roxzone lookahead splits,
-            Concept2 PM5 telemetry, 10 quick workouts, and 12-page post-race
+            Concept2 PM5 telemetry, 10 quick workouts, and multi-page post-race
             analytics — straight from your wrist.
           </p>
 
@@ -274,10 +274,10 @@ export default function HybridTrackerPage() {
               Explore Watch Screens
             </a>
             <Link
-              href="/tools/hybrid-split-builder"
+              href="/tools/hyrox-pace-calculator"
               className="text-sm font-semibold text-brand underline underline-offset-4 hover:text-white sm:ml-2"
             >
-              Plan training weeks with the Hybrid Split Builder →
+              Calculate HYROX race splits &amp; watch pace →
             </Link>
           </div>
         </div>
@@ -485,9 +485,9 @@ export default function HybridTrackerPage() {
                   </h3>
                   <p className="mt-1 text-sm leading-relaxed text-slate-300">
                     Press LAP (or tap the 4 o&apos;clock cue) at each stage
-                    boundary for immediate lap recording, then review 12 watch
-                    pages, open Activity → Laps in Garmin Connect, or generate a
-                    Strava PNG card at /tools/fit-analyzer.
+                    boundary for immediate lap recording, then review multi-page
+                    watch Stats, open Activity → Laps in Garmin Connect, or
+                    generate a Strava PNG card at /tools/fit-analyzer.
                   </p>
                 </div>
               </li>
@@ -518,7 +518,7 @@ export default function HybridTrackerPage() {
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-[#FFED00]">
-              101 Compatible Models
+              67 Compatible Models
             </p>
             <h2 className="mt-2 font-montserrat text-2xl font-bold text-white sm:text-3xl">
               Supported Garmin watches
@@ -634,8 +634,11 @@ export default function HybridTrackerPage() {
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-sm font-semibold text-brand">
-              <Link href="/hyrox" className="hover:underline">
-                HYROX training planner →
+              <Link href="/tools/hyrox-pace-calculator" className="hover:underline">
+                HYROX pace calculator →
+              </Link>
+              <Link href="/tools/fit-analyzer" className="hover:underline">
+                FIT analyzer &amp; Strava card →
               </Link>
               <Link href="/tools/hybrid-split-builder" className="hover:underline">
                 Hybrid split builder →

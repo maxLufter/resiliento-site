@@ -22,7 +22,13 @@ export function Navigation() {
           </Link>
         </div>
 
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-12 text-[11px] font-mono tracking-[0.3em] text-slate-500 uppercase">
+        <nav className="hidden lg:flex items-center gap-6 xl:gap-10 text-[11px] font-mono tracking-[0.26em] text-slate-500 uppercase">
+          <Link href="/hyrox-tracker" className="text-[#FFED00]/90 hover:text-[#FFED00] transition-colors">
+            Garmin App
+          </Link>
+          <Link href="/tools/fit-analyzer" className="hover:text-brand transition-colors">
+            FIT Card
+          </Link>
           <Link href="/tools" className="hover:text-brand transition-colors">
             Free Tools
           </Link>
@@ -49,7 +55,9 @@ export function Navigation() {
 
       {/* Mobile Nav Row */}
       <div className="lg:hidden border-t border-white/5 bg-black/40 backdrop-blur-md">
-        <nav className="flex items-center justify-center gap-6 px-4 py-3 text-[9px] font-mono tracking-[0.2em] text-slate-400 uppercase overflow-x-auto hide-scrollbar">
+        <nav className="flex items-center justify-center gap-5 px-4 py-3 text-[9px] font-mono tracking-[0.2em] text-slate-400 uppercase overflow-x-auto hide-scrollbar">
+          <Link href="/hyrox-tracker" className="text-[#FFED00]/90 hover:text-[#FFED00] transition-colors whitespace-nowrap">Garmin App</Link>
+          <Link href="/tools/fit-analyzer" className="hover:text-brand transition-colors whitespace-nowrap">FIT Card</Link>
           <Link href="/tools" className="hover:text-brand transition-colors whitespace-nowrap">Free Tools</Link>
           <Link href="/hybrid-training-engine" className="hover:text-brand transition-colors whitespace-nowrap">Theory</Link>
           <Link href="/adaptive-training-planner" className="hover:text-brand transition-colors whitespace-nowrap">Adaptation</Link>

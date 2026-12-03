@@ -24,13 +24,13 @@ const tools = [
 ];
 const groups = [
   { id: 'everyday-training', title: 'Everyday training', description: 'Set your pace, understand your effort and plan the week.', slugs: ['running-pace-calculator', 'hr-zones-calculator', 'hybrid-split-builder', 'tss-estimator'] },
-  { id: 'race-preparation', title: 'Race preparation', description: 'Work out your race timing, fueling and what to pack.', slugs: ['race-nutrition-calculator', 'triathlon-pace-predictor', 'triathlon-checklist'] },
-  { id: 'cycling', title: 'Cycling & bike setup', description: 'Dial in your tyres and review your riding position.', slugs: ['optimal-tyre-pressure', 'resiliento-bikefit'] },
   { id: 'garmin-activity-data', title: 'Garmin & activity data', description: 'For compatible Garmin watches and saved workout files.', slugs: ['resiliento-hybrid-tracker', 'fit-analyzer'] },
+  { id: 'race-preparation', title: 'Race preparation', description: 'Work out your race timing, fueling and what to pack.', slugs: ['hyrox-pace-calculator', 'race-nutrition-calculator', 'triathlon-pace-predictor', 'triathlon-checklist'] },
+  { id: 'cycling', title: 'Cycling & bike setup', description: 'Dial in your tyres and review your riding position.', slugs: ['optimal-tyre-pressure', 'resiliento-bikefit'] },
 ];
 const actions: Record<string, string> = {
   'running-pace-calculator': 'Calculate pace', 'hr-zones-calculator': 'Find your zones',
-  'hybrid-split-builder': 'Build your week', 'tss-estimator': 'Estimate training load',
+  'hybrid-split-builder': 'Build your week', 'hyrox-pace-calculator': 'Model HYROX splits', 'tss-estimator': 'Estimate training load',
   'race-nutrition-calculator': 'Plan race fuel', 'triathlon-pace-predictor': 'Estimate finish time',
   'triathlon-checklist': 'Build your checklist', 'optimal-tyre-pressure': 'Calculate tyre pressure',
   'resiliento-bikefit': 'Open Bikefit', 'resiliento-hybrid-tracker': 'Explore the Garmin app', 'fit-analyzer': 'Analyze a FIT file',

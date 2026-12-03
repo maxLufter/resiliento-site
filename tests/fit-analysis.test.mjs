@@ -210,6 +210,34 @@ test('Store UUIDs and partial-lap rh_phase recovery work for Beta 7 buffer-limit
   assert.equal(analyzeMessages(msg).recognized,true);
 });
 
+test('sportProfileName beats truncated rh_workout_name, infers division, and computes watch-parity analytics',()=>{
+  const fields={0:'rh_segment_type',2:'rh_station_id',3:'rh_round_index',4:'rh_target_value',5:'rh_target_unit',6:'rh_run_distance_m',7:'rh_distance_source',10:'rh_target_weight_kg'};
+  const map=Object.fromEntries(Object.entries(fields).map(([n],i)=>[n,`${i+70}`]));
+  const rawLaps=[
+    {totalTimerTime:240,avgHeartRate:150,developerFields:{[map[0]]:1,[map[4]]:1000,[map[5]]:1,[map[6]]:1000,[map[7]]:1}},
+    {totalTimerTime:180,avgHeartRate:168,developerFields:{[map[0]]:2,[map[2]]:2,[map[4]]:50,[map[5]]:1,[map[10]]:102}},
+    {totalTimerTime:20,avgHeartRate:155,developerFields:{[map[0]]:3}},
+    {totalTimerTime:300,avgHeartRate:165,developerFields:{[map[0]]:1,[map[4]]:1000,[map[5]]:1,[map[6]]:1000,[map[7]]:1}},
+    {totalTimerTime:260,avgHeartRate:172,developerFields:{[map[0]]:2,[map[2]]:8,[map[4]]:100,[map[5]]:2,[map[10]]:4}},
+  ];
+  const a=analyzeMessages({
+    developerDataIdMesgs:[{developerDataIndex:0,applicationId:Buffer.from('5d680cdcea104211b25568aa60065d6e','hex')}],
+    fieldDescriptionMesgs:[
+      ...Object.entries(fields).map(([n,name])=>({developerDataIndex:0,nativeMesgNum:19,fieldDefinitionNumber:+n,fieldName:name,key:+map[n]})),
+      {developerDataIndex:0,nativeMesgNum:18,fieldDefinitionNumber:28,fieldName:'rh_workout_name',key:101},
+    ],
+    sessionMesgs:[{numLaps:rawLaps.length,totalTimerTime:1000,sportProfileName:'Resiliento - HYROX · Индивидуально · Женщины Open *',developerFields:{101:'HYROX · Индивидуально · Ж'}}],
+    lapMesgs:rawLaps,
+  });
+  assert.equal(a.title,'Resiliento - HYROX · Индивидуально · Женщины Open *');
+  assert.equal(a.division,'Индивидуально · Женщины Open *');
+  assert.deepEqual(a.halfSplits,{first:420,second:560});
+  assert.deepEqual(a.compromisedPace,{seconds:300,source:'GPS',laps:1});
+  assert.deepEqual(a.slowestStation,{name:'Wall Balls',station:8,seconds:260,index:5});
+  assert.ok(stravaDescription(a,{unit:'mi',showHr:false,showPace:true}).includes('/mi'));
+  assert.ok(!stravaDescription(a,{unit:'mi',showHr:false,showPace:true}).includes('bpm'));
+});
+
 import { deflateRawSync } from 'node:zlib';
 function makeZip(entries) {
   const locals=[];const centrals=[];let offset=0;

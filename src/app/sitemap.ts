@@ -99,6 +99,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: 'https://resiliento.app/tools/hyrox-pace-calculator',
+      lastModified: '2026-12-03',
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    {
       url: 'https://resiliento.app/tools/optimal-tyre-pressure',
       lastModified: toolsUpdate,
       changeFrequency: 'weekly',

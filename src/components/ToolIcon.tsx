@@ -1,5 +1,5 @@
 import {
-  Activity, Bike, CalendarDays, ClipboardCheck, FileChartColumn,
+  Activity, Bike, CalendarDays, ClipboardCheck, FileChartColumn, Flame,
   Gauge, HeartPulse, ScanLine, Timer, Utensils, Watch, Wrench,
   type LucideIcon,
 } from 'lucide-react';
@@ -8,6 +8,7 @@ const icons: Record<string, LucideIcon> = {
   'running-pace-calculator': Gauge,
   'hr-zones-calculator': HeartPulse,
   'hybrid-split-builder': CalendarDays,
+  'hyrox-pace-calculator': Flame,
   'tss-estimator': Activity,
   'race-nutrition-calculator': Utensils,
   'triathlon-pace-predictor': Timer,

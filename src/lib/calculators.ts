@@ -76,3 +76,66 @@ export function estimateStress(durationMin: number, rpe: number, intensityFactor
   if (!Number.isFinite(durationMin) || durationMin <= 0 || durationMin > 1440 || !Number.isFinite(rpe) || rpe < 1 || rpe > 10 || !Number.isFinite(intensityFactor) || intensityFactor < 0) return null;
   return { proxy: Math.round(durationMin / 60 * intensityFactor ** 2 * 100), sessionRpe: Math.round(durationMin * rpe) };
 }
+
+export type HyroxDivisionId =
+  | 'women_open'
+  | 'women_pro'
+  | 'men_open'
+  | 'men_pro'
+  | 'doubles_women'
+  | 'doubles_men'
+  | 'doubles_mixed';
+
+export const HYROX_DIVISIONS: {
+  id: HyroxDivisionId;
+  label: string;
+  sledPushKg: number;
+  sledPullKg: number;
+  carryKgPerHand: number;
+  sandbagKg: number;
+  wallBallKg: number;
+}[] = [
+  { id: 'women_open', label: 'Singles · Women Open', sledPushKg: 102, sledPullKg: 78, carryKgPerHand: 16, sandbagKg: 10, wallBallKg: 4 },
+  { id: 'women_pro', label: 'Singles · Women Pro', sledPushKg: 152, sledPullKg: 103, carryKgPerHand: 24, sandbagKg: 20, wallBallKg: 6 },
+  { id: 'men_open', label: 'Singles · Men Open', sledPushKg: 152, sledPullKg: 103, carryKgPerHand: 24, sandbagKg: 20, wallBallKg: 6 },
+  { id: 'men_pro', label: 'Singles · Men Pro', sledPushKg: 202, sledPullKg: 153, carryKgPerHand: 32, sandbagKg: 30, wallBallKg: 9 },
+  { id: 'doubles_women', label: 'Doubles · Women Open', sledPushKg: 102, sledPullKg: 78, carryKgPerHand: 16, sandbagKg: 10, wallBallKg: 4 },
+  { id: 'doubles_men', label: 'Doubles · Men Open', sledPushKg: 152, sledPullKg: 103, carryKgPerHand: 24, sandbagKg: 20, wallBallKg: 6 },
+  { id: 'doubles_mixed', label: 'Doubles · Mixed', sledPushKg: 152, sledPullKg: 103, carryKgPerHand: 24, sandbagKg: 20, wallBallKg: 6 },
+];
+
+export const HYROX_STATIONS = [
+  { id: 1, name: 'SkiErg', target: '1000 m', defaultSeconds: 255 },
+  { id: 2, name: 'Sled Push', target: '50 m', defaultSeconds: 165 },
+  { id: 3, name: 'Sled Pull', target: '50 m', defaultSeconds: 210 },
+  { id: 4, name: 'Burpee Broad Jump', target: '80 m', defaultSeconds: 240 },
+  { id: 5, name: 'RowErg', target: '1000 m', defaultSeconds: 260 },
+  { id: 6, name: 'Farmers Carry', target: '200 m', defaultSeconds: 120 },
+  { id: 7, name: 'Sandbag Lunges', target: '100 m', defaultSeconds: 240 },
+  { id: 8, name: 'Wall Balls', target: '100 reps', defaultSeconds: 290 },
+] as const;
+
+export function calculateHyroxPlan(
+  runPaceSecondsPerKm: number,
+  stationSeconds: number[],
+  roxzoneTotalSeconds: number,
+) {
+  if (!Number.isFinite(runPaceSecondsPerKm) || runPaceSecondsPerKm <= 0 || stationSeconds.length !== 8) return null;
+  if (!stationSeconds.every(s => Number.isFinite(s) && s >= 0) || !Number.isFinite(roxzoneTotalSeconds) || roxzoneTotalSeconds < 0) return null;
+  const runTotal = Math.round(runPaceSecondsPerKm * 8);
+  const stationTotal = Math.round(stationSeconds.reduce((a, b) => a + b, 0));
+  const roxzoneTotal = Math.round(roxzoneTotalSeconds);
+  const totalSeconds = runTotal + stationTotal + roxzoneTotal;
+  if (totalSeconds <= 0) return null;
+  return {
+    totalSeconds,
+    runTotal,
+    stationTotal,
+    roxzoneTotal,
+    runSharePct: Math.round(runTotal * 100 / totalSeconds),
+    stationSharePct: Math.round(stationTotal * 100 / totalSeconds),
+    roxzoneSharePct: Math.round(roxzoneTotal * 100 / totalSeconds),
+    recommendedWatchPaceSec: Math.round(runPaceSecondsPerKm / 15) * 15,
+    avgRoxzoneSplitSec: Math.round(roxzoneTotal / 15),
+  };
+}

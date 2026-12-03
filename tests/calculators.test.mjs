@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { runningResult, parseMinutesSeconds, formatDuration, estimateBikeSpeed, heartRateZones, buildHybridWeek, estimateStress, METERS_PER_MILE } from '../src/lib/calculators.ts';
+import { runningResult, parseMinutesSeconds, formatDuration, estimateBikeSpeed, heartRateZones, buildHybridWeek, estimateStress, calculateHyroxPlan, METERS_PER_MILE } from '../src/lib/calculators.ts';
 import { planFuel, fuelTotals, servingTimes } from '../src/lib/nutrition.ts';
 import { parseChecklistState } from '../src/lib/checklist.ts';
 import { validateWaitlist, deliverWaitlist } from '../src/lib/waitlist.ts';
@@ -121,4 +121,17 @@ test('confirmation failure preserves accepted lead; payload is escaped and retry
   assert.equal(sent[0].options.idempotencyKey, 'lead/stable');
   assert.equal(sent[1].options.idempotencyKey, 'confirmation/stable');
   assert.ok(sent.every(s => s.mail.from.includes('support@resiliento.app')));
+});
+
+test('HYROX finish plan aggregates runs, 8 stations, Roxzone shares and watch pace step', () => {
+  const plan = calculateHyroxPlan(285, [240, 180, 210, 240, 250, 120, 240, 300], 480);
+  assert.ok(plan !== null);
+  assert.equal(plan.runTotal, 2280);
+  assert.equal(plan.stationTotal, 1780);
+  assert.equal(plan.roxzoneTotal, 480);
+  assert.equal(plan.totalSeconds, 4540);
+  assert.equal(plan.recommendedWatchPaceSec, 285);
+  assert.equal(plan.runSharePct + plan.stationSharePct + plan.roxzoneSharePct, 100);
+  assert.equal(calculateHyroxPlan(0, [240, 180, 210, 240, 250, 120, 240, 300], 480), null);
+  assert.equal(calculateHyroxPlan(285, [240], 480), null);
 });

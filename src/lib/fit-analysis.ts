@@ -25,12 +25,15 @@ export type Analysis = {
   phases: { phase: number; name: string; seconds: number; hr: number | null; laps: number }[];
   splits: Split[]; stations: StationSummary[];
   pace: { seconds: number; source: 'GPS' | 'Target'; coverage: number; total: number; drift: number | null } | null;
+  halfSplits: { first: number; second: number } | null;
+  compromisedPace: { seconds: number; source: 'GPS' | 'Target'; laps: number } | null;
+  slowestStation: { name: string; station: number; seconds: number; index: number } | null;
   records: { time: number; hr: number | null; phase: number | null }[];
 };
 
 const STATIONS = ['', 'SkiErg', 'Sled Push', 'Sled Pull', 'Burpee Broad Jump', 'RowErg', 'Farmers Carry', 'Sandbag Lunges', 'Wall Balls', 'Custom station'];
 export const PHASES = ['Activity', 'Run', 'Station', 'Roxzone', 'Rest', 'Warmup'];
-export const PHASE_COLORS = ['#94a3b8', '#16edb9', '#a78bfa', '#fbbf24', '#94a3b8', '#38bdf8'];
+export const PHASE_COLORS = ['#94a3b8', '#5CC8FF', '#FFED00', '#4ADE80', '#8E939C', '#FF9F43'];
 const IDENTITIES = [
   '5d680cdcea104211b25568aa60065d6e',
   '6a76f5948546411ea4c7fc59eef1606b',
@@ -241,28 +244,61 @@ export function analyzeMessages(messages: Raw): Analysis {
     const matchedPhase=matchedIdx!==null ? splits[matchedIdx].phase : null;
     return [{time:time-origin,hr,phase:recPhase!==null && recPhase>0 ? recPhase : matchedPhase}];
   });
-  const rawContext=text(get(session,18,28)) || text(session.sportProfileName);
-  const context=/^(?:Resiliento\s*[-·:]\s*)?free training$/i.test(rawContext)?'Hybrid free training':rawContext;
-  const division=recognized ? text(get(session,18,29)) || null : null;
+  const rawContext=text(get(session,18,28));
+  const profileContext=text(session.sportProfileName).replace(/^Resiliento(?:\s*[-·:]\s*|\s+Hybrid\s*)/i,'').trim();
+  const chosenContext=profileContext.length>rawContext.length?profileContext:(rawContext||profileContext);
+  const context=/^(?:Resiliento\s*[-·:]\s*)?free training$/i.test(chosenContext)?'Hybrid free training':chosenContext;
+  const inferredDivision=(()=>{
+    const parts=context.split(' · ').map(p=>p.trim()).filter(Boolean);
+    if(parts.length<2) return null;
+    const idx=parts.findIndex(p=>/^(?:Singles|Doubles|Индивидуально|Пары|Einzel|Doppel|Individuel|Single|Dubbel|2x\b)/i.test(p));
+    if(idx>=0) return parts.slice(idx).join(' · ');
+    return parts[0]==='HYROX'&&parts.length>=2?parts.slice(1).join(' · '):null;
+  })();
+  const division=recognized ? (text(get(session,18,29)) || inferredDivision) : null;
   const fallback=recognized ? [...new Set(splits.filter(s=>![3,4,5].includes(s.phase)).map(s=>s.name))].join(' · ') : 'Workout';
   const nativeSeconds=num(session.totalTimerTime) ?? offset;
+  const mainSplits=splits.filter(s=>s.phase!==5);
+  const halfCount=Math.floor(mainSplits.length/2);
+  const halfSplits=mainSplits.length>=4?{
+    first:mainSplits.slice(0,halfCount).reduce((t,s)=>t+s.seconds,0),
+    second:mainSplits.slice(mainSplits.length-halfCount).reduce((t,s)=>t+s.seconds,0),
+  }:null;
+  let lastStationId=0;
+  const compRuns: Split[]=[];
+  for(const s of splits){
+    if(s.phase===2){lastStationId=s.station;continue;}
+    if(s.phase!==1) continue;
+    const isComp=[2,3,4,7].includes(lastStationId);
+    lastStationId=0;
+    if(isComp && (source==='GPS'?s.gpsPace!==null:s.targetPace!==null)) compRuns.push(s);
+  }
+  const compMetres=compRuns.reduce((t,s)=>t+(source==='GPS'?s.runMetres!:s.target!),0);
+  const compromisedPace=pace && compMetres>0?{seconds:compRuns.reduce((t,s)=>t+s.seconds,0)*1000/compMetres,source,laps:compRuns.length}:null;
+  const stationSplits=splits.filter(s=>s.phase===2);
+  const slowest=stationSplits.length?stationSplits.reduce((best,s)=>s.seconds>best.seconds?s:best,stationSplits[0]):null;
+  const slowestStation=slowest?{name:slowest.name,station:slowest.station,seconds:slowest.seconds,index:slowest.index}:null;
   if (recognized && splits.some(s=>s.phase===0)) warnings.push('Some laps have no stage classification. Their time remains visible as Activity.');
   return {title:brandedTitle(context||fallback),division,date:origin?new Date(origin*1000).toISOString():null,recognized,warnings,
     totalSeconds:nativeSeconds,workoutSeconds:recognized?splits.filter(s=>s.phase!==5).reduce((t,s)=>t+s.seconds,0):nativeSeconds,
     elapsedSeconds:num(session.totalElapsedTime)??nativeSeconds,nativeMetres:num(session.totalDistance),nativeHr:(num(session.avgHeartRate,255)??0)>=30?num(session.avgHeartRate,255):null,calories:num(session.totalCalories,65535),
-    phases,splits,stations:aggregate(splits),pace,records};
+    phases,splits,stations:aggregate(splits),pace,halfSplits,compromisedPace,slowestStation,records};
 }
 
-export function stravaDescription(a: Analysis): string {
+export function stravaDescription(a: Analysis, opts?: { unit?: 'km' | 'mi'; showHr?: boolean; showPace?: boolean }): string {
+  const unit=opts?.unit??'km';
+  const showHr=opts?.showHr??true;
+  const showPace=opts?.showPace??true;
+  const paceMult=unit==='mi'?1.609344:1;
   const lines=['resiliento.app/tools/fit-analyzer',a.title,`Workout ${duration(a.workoutSeconds)}${a.phases.some(p=>p.phase===5)?' (warmup excluded)':''}`];
-  for(const phase of a.phases) lines.push(`${phase.name}: ${duration(phase.seconds)}${phase.hr?` · ${phase.hr} bpm`:''}`);
-  if(a.pace) lines.push(`Run pace: ${duration(a.pace.seconds)}/km · ${a.pace.source} · ${a.pace.coverage}/${a.pace.total} eligible runs`);
+  for(const phase of a.phases) lines.push(`${phase.name}: ${duration(phase.seconds)}${showHr&&phase.hr?` · ${phase.hr} bpm`:''}`);
+  if(showPace&&a.pace) lines.push(`Run pace: ${duration(a.pace.seconds*paceMult)}/${unit} · ${a.pace.source} · ${a.pace.coverage}/${a.pace.total} eligible runs`);
   for(const s of a.stations) {
     const details=[];
     if(s.metres.coverage) details.push(`${s.metres.value} m (${s.metres.coverage}/${s.laps}; ${s.metres.sources.join(', ')})`);
     if(s.count.coverage) details.push(`${s.count.value} ${s.countUnit} (${s.count.coverage}/${s.laps}; ${s.count.sources.join(', ')})`);
     if(s.weights.length) details.push(`${s.station===6?'2 × ':''}${s.weights.join(' / ')} kg`);
-    if(s.hr!==null) details.push(`${s.hr} bpm`);
+    if(showHr&&s.hr!==null) details.push(`${s.hr} bpm`);
     lines.push(`${s.name}: ${duration(s.seconds)}${details.length?` · ${details.join(' · ')}`:''}`);
   }
   return lines.join('\n');
