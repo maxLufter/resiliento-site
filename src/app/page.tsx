@@ -1,345 +1,309 @@
-import { ToolsSpotlight } from "@/components/ToolsSpotlight";
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { ToolsSpotlight } from "@/components/ToolsSpotlight";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { MovementVisualizer } from "@/components/MovementVisualizer";
-import { ExpandableCard } from "@/components/ExpandableCard";
-import { ExpandableListItem } from "@/components/ExpandableListItem";
 import { SoftwareApplicationJsonLd, FAQJsonLd } from "@/components/StructuredData";
+import { PhoneTabs } from "@/components/home/PhoneTabs";
+import { ExerciseVideoButton } from "@/components/home/ExerciseVideoButton";
+import { PhaseStrip } from "@/components/home/PhaseStrip";
+
+export const metadata: Metadata = {
+  title: {
+    absolute: "RESILIENTO — AI Coach & Hybrid Training Engine for Triathlon, Running & HYROX",
+  },
+  description:
+    "Your AI coach plans your season around your races, helps adjust busy weeks, analyzes every workout across synced telemetry charts, and guides strength and mobility.",
+  openGraph: {
+    title: "RESILIENTO — AI Coach & Hybrid Training Engine",
+    description:
+      "AI coaching, season planning, synced workout analytics, and guided mobility & strength for triathlon, running, and HYROX.",
+    url: "./",
+    images: [
+      {
+        url: "/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "RESILIENTO — AI Coach & Hybrid Training Engine",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "RESILIENTO — AI Coach & Hybrid Training Engine",
+    description:
+      "Plan your season, adjust busy weeks with your AI coach, and analyze every workout for triathlon, running, and HYROX.",
+    images: ["/og-image.jpg"],
+  },
+};
+
+const HERO_PHONES = [
+  {
+    src: "/screenshots/app/today.png",
+    alt: "Resiliento Today dashboard showing daily run and strength sessions",
+    tiltClass: "lg:-rotate-3 lg:translate-y-6",
+  },
+  {
+    src: "/screenshots/app/ride-analytics.png",
+    alt: "Resiliento workout analytics with synchronized power, heart rate, core temp, and cadence",
+    tiltClass: "lg:z-20 lg:-translate-y-2",
+  },
+  {
+    src: "/screenshots/app/mobility-guided.png",
+    alt: "Resiliento guided mobility warm-up player with exercise video and timer",
+    tiltClass: "lg:rotate-3 lg:translate-y-6",
+  },
+];
+
+const COACH_SCREENS = [
+  {
+    label: "Today",
+    src: "/screenshots/app/today.png",
+    alt: "Resiliento Today screen with daily run and strength plan and Coach button",
+  },
+  {
+    label: "Run details",
+    src: "/screenshots/app/run-details.png",
+    alt: "Structured Tempo Intervals run session with planned effort bars and pacing",
+  },
+  {
+    label: "Ask Coach",
+    src: "/screenshots/app/ask-coach.png",
+    alt: "Adjust This Week with Coach prompt screen before previewing schedule changes",
+  },
+];
+
+const COACH_SCENARIOS = [
+  {
+    num: "01",
+    title: "Adjust a busy week",
+    desc: "Tell your coach when meetings, travel, or fatigue cut your time short—then review the proposed session swaps before applying them.",
+  },
+  {
+    num: "02",
+    title: "Review a completed workout",
+    desc: "Break down how a run or ride played out against the planned effort, interval targets, and pacing structure.",
+  },
+  {
+    num: "03",
+    title: "Plan around your races",
+    desc: "Anchor your calendar to A and B races and see how volume, taper, and post-race recovery fit across the season.",
+  },
+];
+
+const ANALYTICS_SCREENS = [
+  {
+    label: "Ride",
+    src: "/screenshots/app/ride-analytics.png",
+    alt: "Synchronized cycling charts for power, heart rate, core temperature, and cadence",
+  },
+  {
+    label: "Run",
+    src: "/screenshots/app/run-analytics.png",
+    alt: "Synchronized running charts for pace, heart rate, core temperature, and cadence",
+  },
+  {
+    label: "Zones & laps",
+    src: "/screenshots/app/zones-laps.png",
+    alt: "Plan vs actual zone distribution, lap bars, and per-kilometer split breakdown",
+  },
+];
+
+const ANALYTICS_SIGNALS = [
+  { label: "Power / Pace", dotClass: "bg-brand" },
+  { label: "Heart rate", dotClass: "bg-rose-400" },
+  { label: "Core temp", dotClass: "bg-amber-400" },
+  { label: "Cadence", dotClass: "bg-sky-400" },
+];
+
+const STUDIO_SCREENS = [
+  {
+    label: "Mobility",
+    src: "/screenshots/app/mobility-guided.png",
+    alt: "Pre-Run Dynamic Primer guided mobility player with Hip Flexor Lunge with Reach",
+  },
+  {
+    label: "Strength",
+    src: "/screenshots/app/strength-guided.png",
+    alt: "Guided Full-Body Circuit strength player with Tall-Kneeling Pallof Press and set tracking",
+  },
+  {
+    label: "Mobility test",
+    src: "/screenshots/app/mobility-test.png",
+    alt: "Overhead Squat mobility assessment scoring range, comfort, and asymmetry",
+  },
+];
+
+const ENGINE_PILLARS = [
+  {
+    num: "01.",
+    title: "Dynamic Compression",
+    desc: "When your schedule shrinks from a long block to a short window, sessions compress around the primary physiological target instead of losing the main stimulus.",
+  },
+  {
+    num: "02.",
+    title: "Biomechanical Buffering",
+    desc: "Strength and mobility sit inside the same weekly load budget as swim, bike, and run—so lower-body lifting and key speed sessions stay properly spaced.",
+  },
+  {
+    num: "03.",
+    title: "Autoregulation",
+    desc: "Your readiness check-ins, completed workouts, and schedule feedback inform how upcoming days are shaped before fatigue stacks up.",
+  },
+];
+
+const SPORTS = [
+  {
+    href: "/triathlon",
+    title: "Triathlon",
+    desc: "Swim, bike, run, and structural strength coordinated around your A and B races with AI coach adjustments when weeks get tight.",
+  },
+  {
+    href: "/hyrox",
+    title: "HYROX",
+    desc: "Compromise running, erg conditioning, and sled-ready strength planned in one calendar and guided session by session.",
+  },
+  {
+    href: "/running",
+    title: "Hybrid Running",
+    desc: "Run fast and lift heavy without collision—your AI coach helps separate key track work from heavy lower-body strength.",
+  },
+];
 
 const landingFaqs = [
   {
-    question: "What makes RESILIENTO an adaptive training plan?",
-    answer: "Unlike static PDF plans, RESILIENTO is a dynamic engine. It monitors your daily HRV, subjective readiness, and past training load. If you are fatigued or miss a session, the system automatically recalculates your upcoming workouts, compressing intervals or shifting rest days to keep you on tracking without overtraining."
+    question: "What does the Resiliento AI coach actually do?",
+    answer:
+      "The AI coach works directly inside your training calendar. When your schedule changes, you feel fatigued, or you want to move a session, you describe what changed in plain language and review the proposed schedule adjustments before applying them to your week.",
   },
   {
-    question: "Can it handle hybrid training (running and lifting together)?",
-    answer: "Yes. RESILIENTO was built specifically for concurrent training. It mathematically buffers your high-intensity track days away from heavy lower-body lifts, reducing interference and allowing you to build aerobic capacity while maintaining strength."
+    question: "How does season planning handle multiple races?",
+    answer:
+      "You set a primary A-race alongside B-race checkpoints on your annual timeline. Resiliento lays out weekly volume across swim, bike, run, and strength through base, build, peak, taper, race week, and post-race recovery.",
   },
   {
-    question: "Does it work for Triathlon and HYROX?",
-    answer: "Absolutely. We have specific modules for both. The Triathlon module coordinates swim, bike, and run while injecting structural maintenance strength. The HYROX module focuses on sled conditioning, compromise running, and wall balls, preparing you specifically for the race demands."
-  }
+    question: "What can I inspect in workout analytics?",
+    answer:
+      "You can scrub through synchronized charts for power or pace, heart rate, core body temperature (with a compatible sensor), and cadence at the exact same timestamp, and compare planned time-in-zone against your actual laps and splits.",
+  },
+  {
+    question: "Are strength and mobility guided inside the app?",
+    answer:
+      "Yes. Movement Studio provides guided warm-up, mobility, and strength sessions straight from your daily plan—complete with exercise demonstration videos, built-in timers, side cues, set tracking, and periodic mobility assessments.",
+  },
+  {
+    question: "Which sports and athletes is Resiliento built for?",
+    answer:
+      "Resiliento is built for triathlon, running, HYROX, and hybrid athletes who combine endurance training with strength and mobility in one coordinated plan.",
+  },
+  {
+    question: "Is Resiliento available now?",
+    answer:
+      "The full training app is in closed testing, and spots are opened through the waitlist. Meanwhile, our free web tools—including the Hybrid Split Builder, Race Nutrition Calculator, HR Zones Calculator, and FIT Analyzer—are live with no signup required.",
+  },
 ];
+
 export default function Home() {
   return (
     <div className="flex flex-col">
-      <SoftwareApplicationJsonLd specificDescription="The adaptive training app for modern athletes. Unifying triathlon, running, HYROX, strength, and mobility into one single framework." />
+      <SoftwareApplicationJsonLd specificDescription="AI coach and adaptive hybrid training engine for triathlon, running, and HYROX. Plan your season, adjust busy weeks, analyze workouts, and follow guided strength and mobility." />
       <FAQJsonLd faqs={landingFaqs} />
-      {/* Hero Section */}
-      <section className="relative pt-40 pb-20 sm:pt-48 sm:pb-32 overflow-hidden border-b border-border">
-        {/* Abstract structural graphics */}
-        <div className="absolute top-1/4 right-[10%] w-[1px] h-screen bg-gradient-to-b from-brand/20 to-transparent transform rotate-45 opacity-50 pointer-events-none" />
-        <div className="absolute top-1/3 right-[15%] w-[1px] h-screen bg-gradient-to-b from-brand/20 to-transparent transform rotate-45 opacity-20 pointer-events-none" />
-        
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
-          <div className="max-w-5xl">
-            <div className="flex items-center gap-4 mb-16">
-              <div className="h-[2px] w-16 bg-brand"></div>
-              <span className="text-brand text-[11px] font-mono tracking-[0.3em] uppercase">Free tools live · App waitlist open</span>
+
+      {/* 1. Hero Section */}
+      <section className="relative overflow-hidden border-b border-border bg-black pt-36 pb-16 sm:pt-40 sm:pb-20 lg:pt-44 lg:pb-24">
+        {/* 4-sport backdrop with radial scrim toward #050B14 / black */}
+        <div className="pointer-events-none absolute inset-0 z-0">
+          <Image
+            src="/media/brand/hero-4sport.jpg"
+            alt=""
+            fill
+            preload
+            sizes="100vw"
+            className="object-cover object-center opacity-55"
+          />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(5,11,20,0.45)_0%,rgba(5,11,20,0.84)_58%,#000000_92%)]" />
+          <div className="absolute inset-0 bg-gradient-to-b from-black/75 via-transparent to-black" />
+        </div>
+
+        <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-4xl animate-fade-in-up">
+            <div className="mb-8 flex items-center gap-4">
+              <div className="h-[2px] w-12 sm:w-16 bg-brand" />
+              <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.28em] text-brand">
+                AI coaching for triathlon, running &amp; HYROX
+              </span>
             </div>
-            
-            <h1 className="text-5xl sm:text-7xl lg:text-[8rem] font-bold tracking-tighter text-white mb-6 leading-[0.9] uppercase">
-              The Hybrid <br className="hidden sm:block"/> Training Engine.
+
+            <h1 className="mb-6 text-5xl sm:text-7xl lg:text-[6.75rem] font-bold uppercase leading-[0.9] tracking-tighter text-white">
+              The Hybrid <br className="hidden sm:block" /> Training Engine<span className="text-brand">.</span>
             </h1>
-            
-            <p className="text-xl sm:text-3xl lg:text-4xl text-white mb-6 leading-[1.4] max-w-4xl font-semibold tracking-tight">
-              Adaptive training app for triathlon, HYROX, running, and hybrid athletes.
+
+            <p className="mb-4 max-w-3xl text-xl sm:text-3xl font-semibold tracking-tight leading-[1.3] text-white">
+              Plan your season. Know what to do today.
             </p>
-            <p className="text-lg sm:text-xl text-slate-400 mb-10 sm:mb-16 leading-[1.6] max-w-3xl font-light tracking-tight">
-              Plan your training week, race pace and fueling with our free tools today. Join the waitlist for an app that brings endurance, strength and recovery into one coordinated plan.
+            <p className="mb-10 max-w-2xl text-base sm:text-lg font-light leading-[1.65] text-slate-300">
+              Build your season around your races. Ask your AI coach to adjust a busy week, follow a guided warm-up and see how your workout matched the plan.
             </p>
-            
-            <div className="flex flex-col sm:flex-row items-center gap-8">
-              <Link 
-                href="#waitlist" 
-                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand/5 px-8 py-5 w-full sm:w-auto hover:bg-brand transition-colors"
+
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 sm:gap-6">
+              <Link
+                href="#waitlist"
+                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand/10 px-8 py-4 hover:bg-brand transition-colors"
               >
-                <span className="text-[13px] font-bold tracking-[0.2em] text-white group-hover:text-black uppercase">
-                  Join Waitlist
+                <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-white group-hover:text-black">
+                  Join the waitlist
                 </span>
-                <span className="text-brand group-hover:text-black ml-4 transform group-hover:translate-x-1 transition-all">→</span>
+                <span className="ml-4 text-brand group-hover:text-black transform group-hover:translate-x-1 transition-all">
+                  →
+                </span>
               </Link>
-              <Link href="/tools" className="text-brand text-sm font-semibold underline underline-offset-8 hover:text-white transition-colors">Try the free training tools →</Link>
+
+              <Link
+                href="#coach"
+                className="inline-flex items-center justify-center border border-white/20 bg-black/60 backdrop-blur-sm px-7 py-4 text-[12px] font-mono uppercase tracking-[0.18em] text-white hover:border-brand hover:text-brand transition-colors"
+              >
+                Explore the app →
+              </Link>
+
+              <Link
+                href="/tools"
+                className="text-center sm:text-left text-sm font-semibold text-brand underline underline-offset-8 hover:text-white transition-colors sm:ml-2"
+              >
+                Try the free training tools →
+              </Link>
             </div>
           </div>
-        </div>
-      </section>
 
-      <ToolsSpotlight />
-
-      {/* Gateway Section - Sport Specific Intents */}
-      <section className="py-20 sm:py-32 bg-[#050505] border-b border-border">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-16">
-          <h2 className="text-[10px] sm:text-xs font-mono tracking-[0.3em] uppercase text-brand mb-4">
-            Specialized Modalities
-          </h2>
-          <h3 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white uppercase">
-            Built For Your Sport
-          </h3>
-        </div>
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
-          <Link href="/triathlon" className="border border-border p-10 hover:border-brand transition-colors group">
-            <h4 className="text-2xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-brand transition-colors">Triathlon</h4>
-            <p className="text-slate-400 font-light mb-8">An adaptive plan coordinating swim, bike, run, and structural strength without breaking your body.</p>
-            <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-brand">View Module →</span>
-          </Link>
-          <Link href="/hyrox" className="border border-border p-10 hover:border-brand transition-colors group">
-            <h4 className="text-2xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-brand transition-colors">HYROX</h4>
-            <p className="text-slate-400 font-light mb-8">Master the sleds and wall balls. Blending compromise running with heavy erg conditioning.</p>
-            <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-brand">View Module →</span>
-          </Link>
-          <Link href="/running" className="border border-border p-10 hover:border-brand transition-colors group">
-            <h4 className="text-2xl font-bold text-white uppercase tracking-tight mb-4 group-hover:text-brand transition-colors">Hybrid Running</h4>
-            <p className="text-slate-400 font-light mb-8">Run fast, lift heavy. A running plan that algorithmically separates track days from heavy lifting.</p>
-            <span className="text-[11px] font-mono tracking-[0.2em] uppercase text-brand">View Module →</span>
-          </Link>
-        </div>
-      </section>
-
-      {/* The Collision Section - Replaces Generic "Problem" Grid */}
-      <section id="architecture" className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-32 lg:py-40 border-b border-border">
-        <div className="grid lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 items-start">
-          <div className="lg:sticky lg:top-40">
-            <h2 className="text-5xl sm:text-7xl font-bold tracking-tighter text-white uppercase leading-[0.9]">
-              The <br/> Collision.
-            </h2>
-          </div>
-          
-          <div className="space-y-24">
-            <div>
-              <p className="text-2xl text-slate-300 leading-relaxed font-light mb-12">
-                Physical stress is systemic. When your endurance planner doesn&apos;t talk to your strength log, you absorb the collision. Fragmentation breaks athletes.
-              </p>
-              
-              <div className="space-y-12">
-                <ExpandableListItem 
-                  label="Failure Point 01"
-                  title="Blind Pacing"
-                  summary="Your HYROX or triathlon plan demands a high-intensity threshold run today. It has zero awareness of the structural damage from yesterday&apos;s heavy back squats."
-                  details={
-                    <>
-                      <p>
-                        Executing intensity domains blindly guarantees failure. The physiological cost of a heavy lower-body lifting session dramatically impairs your ability to hit VO2 Max or anaerobic threshold targets for roughly 36 to 48 hours. When you manually stack these workouts back-to-back, you aren&apos;t adapting—you are accumulating unrecoverable nervous system fatigue.
-                      </p>
-                      <p>
-                        Our algorithm intrinsically buffers your load. It tracks the specific neuromuscular taxation generated by the strength engine, and forces a structural separation before allowing the endurance engine to prescribe high-output sprints. It&apos;s concurrent training, solved.
-                      </p>
-                    </>
-                  }
-                />
-
-                <ExpandableListItem 
-                  label="Failure Point 02"
-                  title="Passive Readiness"
-                  summary="Your wearable spits out a low readiness score, but lacks the architectural capability to actually rebuild tomorrow&apos;s session to match it."
-                  details={
-                    <>
-                      <p>
-                        Most apps function as expensive mirrors. They gleefully tell you that your HRV is tanked and your sleep was poor, but the static PDF training plan on your calendar still tells you to go run 20 miles. Information without action is useless.
-                      </p>
-                      <p>
-                        RESILIENTO consumes this metabolic snapshot and immediately reacts. The engine downgrades total session volume, strips out the high-intensity intervals, and shifts the output entirely into a Zone 2 / Active Recovery protocol—automatically restructuring the remainder of your macrocycle to catch up safely on the missed load later.
-                      </p>
-                    </>
-                  }
-                />
-
-                <ExpandableListItem 
-                  label="Failure Point 03"
-                  title="Schedule Fragility"
-                  summary="If your 90-minute training block shrinks to 30 minutes, static plans fail. They don&apos;t know how to cleanly compress the daily physiological target."
-                  details={
-                    <>
-                      <p>
-                        A rigid plan shatters upon contact with the real world. When meetings run late and you only have 30 minutes left, blindly skipping the workout breaks your long-term periodization momentum. Chopping the end off the workout yourself means you miss the most critical speed intervals.
-                      </p>
-                      <p>
-                        The engine solves this via <strong>Dynamic Compression</strong>. It algorithmically reduces warm-up profiles and condenses work-to-rest ratio structures, attempting to preserve the primary physiological stimulus of the day within the new compressed timeframe footprint.
-                      </p>
-                    </>
-                  }
+          {/* 3-phone showcase on desktop; single centered phone on mobile */}
+          <div className="mt-14 lg:mt-20">
+            <div className="flex justify-center lg:hidden">
+              <div className="w-full max-w-[270px] rounded-[2.25rem] border border-white/15 bg-black/90 p-2 shadow-2xl shadow-brand/10">
+                <Image
+                  src="/screenshots/app/today.png"
+                  alt="Resiliento Today dashboard showing daily run and strength sessions"
+                  width={393}
+                  height={852}
+                  sizes="270px"
+                  className="h-auto w-full rounded-[1.85rem]"
                 />
               </div>
             </div>
-          </div>
-        </div>
-      </section>
 
-      {/* Engine Mechanics - Replaces "Solution" Checklist */}
-      <section className="bg-surface border-b border-border py-20 sm:py-32 lg:py-40">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-24 flex items-center justify-between border-b border-border pb-12">
-            <h2 className="text-5xl sm:text-7xl font-bold tracking-tighter text-white uppercase">
-              The Engine.
-            </h2>
-            <div className="text-brand font-mono text-xs tracking-[0.2em] uppercase text-right hidden sm:block">
-              Algorithmic Balancing <br/> Module Activated
-            </div>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
-            <div className="group">
-              <div className="text-brand text-4xl mb-6 font-light opacity-50 group-hover:opacity-100 transition-opacity">01.</div>
-              <h4 className="text-2xl text-white font-bold tracking-tight mb-4 uppercase">Dynamic Compression</h4>
-              <p className="text-slate-400 text-lg font-light leading-[1.6]">
-                When life abruptly halves your available time, the engine structurally compresses the session, preserving the physiological target rather than truncating it.
-              </p>
-            </div>
-            <div className="group">
-              <div className="text-brand text-4xl mb-6 font-light opacity-50 group-hover:opacity-100 transition-opacity">02.</div>
-              <h4 className="text-2xl text-white font-bold tracking-tight mb-4 uppercase">Biomechanical Buffering</h4>
-              <p className="text-slate-400 text-lg font-light leading-[1.6]">
-                Strength and mobility aren&apos;t optional bolt-ons. They are deployed tactically to counter the exact accumulated load of your primary discipline.
-              </p>
-            </div>
-            <div className="group">
-              <div className="text-brand text-4xl mb-6 font-light opacity-50 group-hover:opacity-100 transition-opacity">03.</div>
-              <h4 className="text-2xl text-white font-bold tracking-tight mb-4 uppercase">Autoregulation</h4>
-              <p className="text-slate-400 text-lg font-light leading-[1.6]">
-                Subjective fatigue and objective inputs immediately dictate load drops and rest days before your body breaks down physically.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 1: Autoregulation Engine */}
-      <section className="py-20 sm:py-32 lg:py-40 border-b border-border bg-black">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 items-start">
-            <div>
-              <div className="flex items-center gap-4 mb-10">
-                <div className="h-[1px] w-8 bg-brand" />
-                <span className="text-brand font-mono text-[11px] tracking-[0.3em] uppercase">Module 01 — Autoregulation</span>
-              </div>
-              <h2 className="text-5xl sm:text-7xl font-bold tracking-tighter text-white uppercase leading-[0.9] mb-10">
-                The Plan<br/>That Fights<br/>Back.
-              </h2>
-              <p className="text-xl text-slate-400 font-light leading-relaxed max-w-lg">
-                Every other app gives you a static plan and hopes life cooperates. RESILIENTO operates on a closed-loop autoregulation model — each training day is a <span className="text-white font-medium">live decision</span>, not a pre-printed prescription.
-              </p>
-            </div>
-
-            <div className="space-y-0">
-              {/* Step 1 */}
-              <div className="border-t border-border pt-10 pb-10 group cursor-default">
-                <div className="flex items-start gap-8">
-                  <div className="text-brand font-mono text-xs tracking-[0.2em] uppercase shrink-0 pt-1 opacity-60 group-hover:opacity-100 transition-opacity">01</div>
-                  <div>
-                    <h4 className="text-xl font-bold text-white uppercase mb-3 tracking-tight">Signal Acquisition</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">
-                      Each morning the engine reads incoming signals — subjective fatigue score, resting HR variance, HRV trend, and last 7-day load vector. These aren&apos;t visualized for you to manually interpret. They are fed directly into the next decision.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Step 2 */}
-              <div className="border-t border-border pt-10 pb-10 group cursor-default">
-                <div className="flex items-start gap-8">
-                  <div className="text-brand font-mono text-xs tracking-[0.2em] uppercase shrink-0 pt-1 opacity-60 group-hover:opacity-100 transition-opacity">02</div>
-                  <div>
-                    <h4 className="text-xl font-bold text-white uppercase mb-3 tracking-tight">Load Decision</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">
-                      Based on the incoming signal state, today&apos;s session is classified as Go, Compress, Downgrade, or Recovery. This isn&apos;t a notification. This is a structural output that dictates which specific workout blocks are assembled for today.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Step 3 */}
-              <div className="border-t border-border pt-10 pb-10 group cursor-default">
-                <div className="flex items-start gap-8">
-                  <div className="text-brand font-mono text-xs tracking-[0.2em] uppercase shrink-0 pt-1 opacity-60 group-hover:opacity-100 transition-opacity">03</div>
-                  <div>
-                    <h4 className="text-xl font-bold text-white uppercase mb-3 tracking-tight">Disruption Resolution</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">
-                      A missed session is not skipped. It is deterministically resolved — the remaining week is algorithmically redistributed to preserve weekly TSS targets without violating acute load thresholds or over-stacking the following day.
-                    </p>
-                  </div>
-                </div>
-              </div>
-              {/* Step 4 */}
-              <div className="border-t border-b border-border pt-10 pb-10 group cursor-default">
-                <div className="flex items-start gap-8">
-                  <div className="text-brand font-mono text-xs tracking-[0.2em] uppercase shrink-0 pt-1 opacity-60 group-hover:opacity-100 transition-opacity">04</div>
-                  <div>
-                    <h4 className="text-xl font-bold text-white uppercase mb-3 tracking-tight">Horizon Re-Projection</h4>
-                    <p className="text-slate-500 font-light leading-relaxed">
-                      If accumulated disruption pushes the training block materially off-course, the macrocycle re-projects automatically. Peak week position, volume ramp rate, and race-day proximity windows are recalculated. The long-game is always protected.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Stat callouts */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-0 mt-24 border border-border">
-            <div className="p-10 border-r border-border">
-              <div className="text-5xl font-bold text-brand mb-3 tracking-tighter">72h</div>
-              <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-slate-500">Disruption Re-computation Window</div>
-            </div>
-            <div className="p-10 border-r border-border">
-              <div className="text-5xl font-bold text-white mb-3 tracking-tighter">4</div>
-              <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-slate-500">Daily Load States — Go / Compress / Downgrade / Recover</div>
-            </div>
-            <div className="p-10">
-              <div className="text-5xl font-bold text-white mb-3 tracking-tighter">0</div>
-              <div className="text-[11px] font-mono tracking-[0.2em] uppercase text-slate-500">Manual re-planning required from the athlete</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section 2: Race Architecture & Peaking */}
-      <section className="py-20 sm:py-32 lg:py-40 border-b border-border bg-[#030303]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 mb-12">
-            <div className="h-[1px] w-8 bg-brand" />
-            <span className="text-brand font-mono text-[11px] tracking-[0.3em] uppercase">Module 02 — Race Architecture</span>
-          </div>
-
-          <div className="mb-20">
-            <h2 className="text-5xl sm:text-7xl font-bold tracking-tighter text-white uppercase leading-[0.9] mb-8">
-              Built For<br/>Race Day.
-            </h2>
-            <p className="text-xl text-slate-400 font-light leading-relaxed max-w-2xl">
-              Most planning tools let you enter a race date and call it structure. RESILIENTO reverse-engineers your Ironman, 70.3, or marathon build from A-Race to today — then enforces periodization, taper logic, and volume caps with mathematical precision.
-            </p>
-          </div>
-
-          <div className="grid lg:grid-cols-3 gap-0 border border-border mb-24">
-            <div className="p-12 border-r border-border hover:bg-surface transition-colors group">
-              <div className="text-brand font-mono text-xs tracking-[0.3em] uppercase mb-6 opacity-60 group-hover:opacity-100 transition-opacity">A-Race Priority</div>
-              <h4 className="text-2xl font-bold text-white uppercase tracking-tight mb-4">Primary Target</h4>
-              <p className="text-slate-500 font-light leading-relaxed">
-                Your A-Race is the fixed structural anchor. All training blocks, volume peaks, and taper sequences are calculated backward from this single non-negotiable date. The entire mesocycle is shaped by proximity to it.
-              </p>
-            </div>
-            <div className="p-12 border-r border-border hover:bg-surface transition-colors group">
-              <div className="text-brand font-mono text-xs tracking-[0.3em] uppercase mb-6 opacity-60 group-hover:opacity-100 transition-opacity">B/C Race Injection</div>
-              <h4 className="text-2xl font-bold text-white uppercase tracking-tight mb-4">Race-As-Stimulus</h4>
-              <p className="text-slate-500 font-light leading-relaxed">
-                Secondary and tertiary races are treated as high-intensity stimulus events, not disruptions. The engine integrates them into the load curve — using them to drive specificity peaks without blowing the taper window for the A-Race.
-              </p>
-            </div>
-            <div className="p-12 hover:bg-surface transition-colors group">
-              <div className="text-brand font-mono text-xs tracking-[0.3em] uppercase mb-6 opacity-60 group-hover:opacity-100 transition-opacity">Automated Tapering</div>
-              <h4 className="text-2xl font-bold text-white uppercase tracking-tight mb-4">Peak Expression</h4>
-              <p className="text-slate-500 font-light leading-relaxed">
-                The taper is not a manual cutback. Volume, intensity, and density are reduced according to sport-specific physiological decay curves — engineered to land you at race morning with maximum freshness and retained fitness.
-              </p>
-            </div>
-          </div>
-
-          {/* Race countdown visual element */}
-          <div className="border border-border bg-black p-10 sm:p-16">
-            <div className="flex items-center gap-4 mb-10">
-              <span className="text-[10px] font-mono tracking-[0.3em] text-brand uppercase">Macrocycle Snapshot — Example 20-Week Build</span>
-            </div>
-            <div className="grid grid-cols-4 sm:grid-cols-8 gap-2">
-              {['Base I', 'Base II', 'Build I', 'Build II', 'Build III', 'Peak', 'Taper', 'RACE'].map((phase, i) => (
-                <div key={i} className={`border p-3 sm:p-4 text-center ${i === 7 ? 'border-brand bg-brand/10' : i === 6 ? 'border-white/20' : 'border-border'}`}>
-                  <div className={`text-[9px] sm:text-[10px] font-mono tracking-[0.15em] uppercase ${i === 7 ? 'text-brand' : i === 6 ? 'text-slate-300' : 'text-slate-600'}`}>{phase}</div>
+            <div className="hidden lg:grid grid-cols-3 gap-8 items-end max-w-5xl mx-auto">
+              {HERO_PHONES.map((phone) => (
+                <div
+                  key={phone.src}
+                  className={`mx-auto w-full max-w-[275px] rounded-[2.5rem] border border-white/15 bg-black/95 p-2 shadow-2xl shadow-brand/10 transition-transform duration-500 hover:-translate-y-2 ${phone.tiltClass}`}
+                >
+                  <Image
+                    src={phone.src}
+                    alt={phone.alt}
+                    width={393}
+                    height={852}
+                    sizes="275px"
+                    className="h-auto w-full rounded-[2rem]"
+                  />
                 </div>
               ))}
             </div>
@@ -347,82 +311,228 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Section 3: Strength & Mobility as First-Class Citizens */}
-      <section className="py-20 sm:py-32 lg:py-40 border-b border-border bg-black">
+      {/* 2. Your AI Coach */}
+      <section id="coach" className="border-b border-border bg-black py-20 sm:py-28 lg:py-36 scroll-mt-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-4 mb-12">
-            <div className="h-[1px] w-8 bg-brand" />
-            <span className="text-brand font-mono text-[11px] tracking-[0.3em] uppercase">Module 03 — Structural Integration</span>
-          </div>
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 space-y-8 animate-fade-in-up">
+              <div className="flex items-center gap-4">
+                <div className="h-[1px] w-8 bg-brand" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-brand">
+                  AI Coach
+                </span>
+              </div>
 
-          <div className="grid lg:grid-cols-2 gap-12 sm:gap-16 lg:gap-24 mb-24">
-            <div>
-              <h2 className="text-5xl sm:text-7xl font-bold tracking-tighter text-white uppercase leading-[0.9] mb-8">
-                Strength<br/>Is Not<br/>Optional.
+              <h2 className="text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tighter text-white">
+                Plans change.<br />So can your week<span className="text-brand">.</span>
               </h2>
-              <p className="text-xl text-slate-400 font-light leading-relaxed">
-                Most triathlon and running apps treat strength as a sidebar. RESILIENTO runs the strength engine in parallel with the endurance planner — both systems share the same load budget, recovery model, and adaptation timeline.
+
+              <p className="text-lg sm:text-xl font-light leading-relaxed text-slate-300 max-w-xl">
+                You have 80 minutes of training on the calendar and only 45 minutes left today. Tell your coach what changed, then review the proposed schedule adjustments before applying them.
               </p>
+
+              <blockquote className="border-l-2 border-brand bg-surface/80 p-6">
+                <p className="text-base sm:text-lg font-medium leading-relaxed text-white">
+                  “I only have 45 minutes today. Can I keep the tempo intervals and move strength to tomorrow?”
+                </p>
+                <footer className="mt-3 text-[10px] font-mono uppercase tracking-[0.24em] text-brand">
+                  Example request
+                </footer>
+              </blockquote>
+
+              <div>
+                <Link
+                  href="/ai-training-coach"
+                  className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors"
+                >
+                  How the AI coach works →
+                </Link>
+              </div>
             </div>
-            <div className="space-y-8 pt-4">
-              <div className="border-l-2 border-brand pl-8">
-                <h4 className="text-xl font-bold text-white uppercase mb-2 tracking-tight">Dedicated Strength Archetypes</h4>
-                <p className="text-slate-500 font-light leading-relaxed">
-                  Sessions are classified by archetype: Hypertrophy, Strength-Endurance, Neuromuscular Activation, or Maintenance. Each archetype is deployed based on where you sit in the endurance periodization cycle — not random.
-                </p>
-              </div>
-              <div className="border-l-2 border-border hover:border-brand pl-8 transition-colors">
-                <h4 className="text-xl font-bold text-white uppercase mb-2 tracking-tight">Concurrent Training Logic</h4>
-                <p className="text-slate-500 font-light leading-relaxed">
-                  The engine explicitly models interference effects — heavy leg strength sessions are automatically buffered from high-intensity endurance sessions. No more destroying your track workout with the residual fatigue of yesterday&apos;s deadlifts.
-                </p>
-              </div>
-              <div className="border-l-2 border-border hover:border-brand pl-8 transition-colors">
-                <h4 className="text-xl font-bold text-white uppercase mb-2 tracking-tight">Load Ceiling Enforcement</h4>
-                <p className="text-slate-500 font-light leading-relaxed">
-                  During peak endurance blocks, strength sessions are automatically compressed and de-loaded by the engine. During base phase, strength volume ramps alongside endurance. The two systems are permanently synchronized.
-                </p>
-              </div>
+
+            <div className="lg:col-span-6">
+              <PhoneTabs
+                items={COACH_SCREENS}
+                caption="Switch between your daily plan, session detail, and coach request."
+              />
             </div>
           </div>
 
-          {/* Mobility subsection */}
-          <div className="border border-border bg-[#030303] grid lg:grid-cols-2 gap-0">
-            <div className="p-12 border-r border-border">
-              <div className="text-brand font-mono text-xs tracking-[0.3em] uppercase mb-8">Mobility — Corrective Architecture</div>
-              <h3 className="text-3xl font-bold text-white uppercase tracking-tight mb-6 leading-tight">
-                Corrective Work<br/>Stitched Into Training.
-              </h3>
-              <p className="text-slate-400 font-light leading-relaxed mb-8">
-                Mobility is not a recovery section at the bottom of your plan. RESILIENTO performs a structural asymmetry assessment during onboarding — then continuously injects targeted corrective protocols into daily sessions based on your specific imbalances and accumulated sport-specific stress.
+          {/* Three real coach scenarios */}
+          <div className="mt-20 grid md:grid-cols-3 border border-border bg-[#030303]">
+            {COACH_SCENARIOS.map((scenario, idx) => (
+              <div
+                key={scenario.num}
+                className={`p-8 sm:p-10 transition-colors hover:bg-surface ${
+                  idx < COACH_SCENARIOS.length - 1 ? "border-b md:border-b-0 md:border-r border-border" : ""
+                }`}
+              >
+                <div className="mb-4 text-xs font-mono tracking-[0.25em] text-brand">
+                  {scenario.num}
+                </div>
+                <h3 className="mb-3 text-xl font-bold uppercase tracking-tight text-white">
+                  {scenario.title}
+                </h3>
+                <p className="text-sm sm:text-base font-light leading-relaxed text-slate-400">
+                  {scenario.desc}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Your entire season, connected */}
+      <section id="season" className="border-b border-border bg-[#030303] py-20 sm:py-28 lg:py-36 scroll-mt-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-8 items-end mb-14">
+            <div className="lg:col-span-6">
+              <div className="mb-6 flex items-center gap-4">
+                <div className="h-[1px] w-8 bg-brand" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-brand">
+                  Season Planning
+                </span>
+              </div>
+              <h2 className="text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tighter text-white">
+                Two races.<br />One season<span className="text-brand">.</span>
+              </h2>
+            </div>
+            <div className="lg:col-span-6 space-y-5">
+              <p className="text-lg font-light leading-relaxed text-slate-400">
+                Set your primary A-race and B-race checkpoints along the way. See how swim, bike, run, and strength distribute across the build, the taper, and the recovery weeks after race day.
               </p>
-              <div className="space-y-3">
-                {['Hip Capsule Mobility', 'Thoracic Rotation', 'Ankle Dorsiflexion', 'Posterior Chain Lengthening', 'Shoulder Blade Control'].map((item) => (
-                  <div key={item} className="flex items-center gap-3 text-slate-500 font-light text-sm">
-                    <span className="w-1 h-1 bg-brand shrink-0" />
-                    {item}
+              <Link
+                href="/season-planner"
+                className="inline-block text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors"
+              >
+                Explore the season planner →
+              </Link>
+            </div>
+          </div>
+
+          <div className="grid lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-9">
+              {/* Desktop season view on md+ */}
+              <div className="hidden md:block rounded-2xl border border-white/10 bg-[#050B14] p-2 sm:p-3 shadow-2xl shadow-brand/10">
+                <Image
+                  src="/screenshots/app/season-desktop.png"
+                  alt="Resiliento annual season volume chart showing A and B races and sport distribution"
+                  width={1440}
+                  height={940}
+                  sizes="(max-width: 1280px) 75vw, 920px"
+                  className="h-auto w-full rounded-xl border border-white/5"
+                />
+              </div>
+              {/* Mobile season view on small screens */}
+              <div className="flex justify-center md:hidden">
+                <div className="w-full max-w-[320px] rounded-[2.5rem] border border-white/10 bg-black p-2 shadow-2xl shadow-brand/10">
+                  <Image
+                    src="/screenshots/app/season-mobile.png"
+                    alt="Resiliento mobile season volume chart across the year"
+                    width={393}
+                    height={852}
+                    sizes="320px"
+                    className="h-auto w-full rounded-[2rem]"
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div className="hidden lg:flex lg:col-span-3 flex-col items-center">
+              <div className="w-full max-w-[260px] rounded-[2.25rem] border border-white/10 bg-black p-2 shadow-2xl shadow-brand/10">
+                <Image
+                  src="/screenshots/app/race-week.png"
+                  alt="Race week selected on the season timeline showing A-race volume breakdown"
+                  width={393}
+                  height={852}
+                  sizes="260px"
+                  className="h-auto w-full rounded-[1.85rem]"
+                />
+              </div>
+              <p className="mt-3 text-center text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">
+                Race week breakdown
+              </p>
+            </div>
+          </div>
+
+          <PhaseStrip />
+        </div>
+      </section>
+
+      {/* 4. Every workout, understood */}
+      <section id="analytics" className="border-b border-border bg-black py-20 sm:py-28 lg:py-36 scroll-mt-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 order-2 lg:order-1">
+              <PhoneTabs items={ANALYTICS_SCREENS} />
+            </div>
+
+            <div className="lg:col-span-6 order-1 lg:order-2 space-y-8">
+              <div className="flex items-center gap-4">
+                <div className="h-[1px] w-8 bg-brand" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-brand">
+                  Workout Analytics
+                </span>
+              </div>
+
+              <h2 className="text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tighter text-white">
+                Read the ride<span className="text-brand">.</span>
+              </h2>
+
+              <p className="text-lg sm:text-xl font-light leading-relaxed text-slate-300 max-w-xl">
+                Follow power or pace, heart rate, core temperature, and cadence at the exact same instant. Compare your recorded effort against the session you planned across zones, laps, and per-kilometer splits.
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                {ANALYTICS_SIGNALS.map((signal) => (
+                  <div
+                    key={signal.label}
+                    className="inline-flex items-center gap-2.5 border border-white/10 bg-surface px-4 py-2.5 text-[11px] font-mono uppercase tracking-[0.18em] text-slate-200"
+                  >
+                    <span className={`h-2 w-2 rounded-full ${signal.dotClass}`} />
+                    <span>{signal.label}</span>
                   </div>
                 ))}
               </div>
-            </div>
-            <div className="p-12">
-              <div className="text-brand font-mono text-xs tracking-[0.3em] uppercase mb-8">Readiness-Gated Deployment</div>
-              <h3 className="text-3xl font-bold text-white uppercase tracking-tight mb-6 leading-tight">
-                Context-Aware<br/>Each Day.
-              </h3>
-              <p className="text-slate-400 font-light leading-relaxed mb-8">
-                Corrective work is not static. On high-readiness days, mobility protocols stay minimal and brief. On low-readiness, high-fatigue days, the engine promotes longer restoration sequences to front-load tissue quality work before the next hard block.
+
+              <p className="text-xs font-mono tracking-[0.14em] text-slate-500">
+                Core temperature requires a compatible sensor.
               </p>
-              <div className="grid grid-cols-2 gap-4">
-                <div className="border border-border p-5">
-                  <div className="text-2xl font-bold text-brand mb-1 tracking-tighter">High</div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-600">Readiness → Activation Focus</div>
-                </div>
-                <div className="border border-border p-5">
-                  <div className="text-2xl font-bold text-slate-300 mb-1 tracking-tighter">Low</div>
-                  <div className="text-[10px] font-mono uppercase tracking-[0.2em] text-slate-600">Readiness → Restoration Focus</div>
-                </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 5. Move better. Train stronger. */}
+      <section id="studio" className="border-b border-border bg-[#030303] py-20 sm:py-28 lg:py-36 scroll-mt-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-6 space-y-8">
+              <div className="flex items-center gap-4">
+                <div className="h-[1px] w-8 bg-brand" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-brand">
+                  Movement Studio
+                </span>
               </div>
+
+              <h2 className="text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tighter text-white">
+                Eight minutes<br />before your run<span className="text-brand">.</span>
+              </h2>
+
+              <p className="text-lg sm:text-xl font-light leading-relaxed text-slate-300 max-w-xl">
+                Open your guided warm-up or strength circuit straight from today’s plan. Follow demonstration videos, an automatic timer, and cues for each side—then track mobility assessments as you progress.
+              </p>
+
+              <div>
+                <ExerciseVideoButton />
+              </div>
+            </div>
+
+            <div className="lg:col-span-6">
+              <PhoneTabs
+                items={STUDIO_SCREENS}
+                caption="Guided warm-up, strength tracking, and mobility assessments in one studio."
+              />
             </div>
           </div>
 
@@ -430,172 +540,174 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Telemetry & Interface Section */}
-      <section className="py-20 sm:py-32 lg:py-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 border-b border-border">
-        <div className="mb-24">
-          <h2 className="text-[10px] sm:text-xs font-mono tracking-[0.3em] uppercase text-brand mb-6">
-            System Telemetry
-          </h2>
-          <h3 className="text-4xl sm:text-6xl font-bold tracking-tighter text-white uppercase leading-[0.9]">
-            The Interface.
-          </h3>
-        </div>
-
-        <div className="space-y-32">
-          {/* Screenshot 1: Dashboard */}
-          <div className="grid lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-5 order-2 lg:order-1">
-              <h4 className="text-2xl font-bold text-white uppercase mb-4 tracking-tight">Adaptive Dashboard</h4>
-              <p className="text-slate-400 font-light leading-relaxed mb-6">
-                The central command. Instantly surface today&apos;s structural focus—from decreasing run intervals to your proximity to the next major objective. The engine synthesizes your entire load progression into actionable daily directives.
+      {/* 6. Race with a plan */}
+      <section className="border-b border-border bg-black py-20 sm:py-28 lg:py-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-5 flex flex-col items-center">
+              <div className="w-full max-w-[310px] sm:max-w-[330px] rounded-[2.5rem] border border-white/10 bg-black p-2 shadow-2xl shadow-brand/10">
+                <Image
+                  src="/screenshots/app/race-forecast.png"
+                  alt="Resiliento Race Forecast showing projected finish, course, and wind scenario"
+                  width={393}
+                  height={852}
+                  sizes="(max-width: 640px) 85vw, 330px"
+                  className="h-auto w-full rounded-[2rem]"
+                />
+              </div>
+              <p className="mt-4 text-center text-[11px] font-mono tracking-[0.14em] text-slate-500">
+                Example athlete profile — volumes are individual.
               </p>
-              <div className="flex items-center gap-3 text-[10px] font-mono text-brand uppercase tracking-[0.2em]">
-                <span className="w-1 h-px bg-brand"></span>
-                <span>Active Modules: CTL Forecasting, Session Cues</span>
-              </div>
             </div>
-            <div className="lg:col-span-7 order-1 lg:order-2">
-              <div className="bg-[#050505] border border-border flex flex-col items-center justify-center relative overlow-hidden rounded-xl shadow-2xl shadow-brand/10 p-2 sm:p-4">
-                <img src="/screenshots/dashboard.png" alt="RESILIENTO Dashboard showing overall CTL readiness and training focus" className="object-cover w-full h-auto rounded-lg border border-border/50" />
-              </div>
-            </div>
-          </div>
 
-          {/* Screenshot 2: Readiness & Recovery */}
-          <div className="grid lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-7">
-              <div className="bg-[#050505] border border-border flex flex-col items-center justify-center relative rounded-xl shadow-2xl shadow-brand/10 p-2 sm:p-4">
-                <img src="/screenshots/recovery.png" alt="Recovery Insights showing Acute-to-Chronic Workload Ratio and Injury Risk" className="object-cover w-full h-auto rounded-lg border border-border/50" />
+            <div className="lg:col-span-7 space-y-8">
+              <div className="flex items-center gap-4">
+                <div className="h-[1px] w-8 bg-brand" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-brand">
+                  Race Forecast
+                </span>
               </div>
-            </div>
-            <div className="lg:col-span-5">
-              <h4 className="text-2xl font-bold text-white uppercase mb-4 tracking-tight">Recovery & Risk Insights</h4>
-              <p className="text-slate-400 font-light leading-relaxed mb-6">
-                Passive metric dashboards are dead. The Recovery matrix tracks your Acute-to-Chronic Workload Ratio (ACWR), Load Progression, and Biomechanical Stress levels. The engine uses this exact data to algorithmically adjust tomorrow&apos;s intervals.
-              </p>
-              <div className="flex items-center gap-3 text-[10px] font-mono text-brand uppercase tracking-[0.2em]">
-                <span className="w-1 h-px bg-brand"></span>
-                <span>Active Modules: ACWR, Injury Risk Detection</span>
-              </div>
-            </div>
-          </div>
 
-          {/* Screenshot 3: Calendar */}
-          <div className="grid lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-5 order-2 lg:order-1">
-              <h4 className="text-2xl font-bold text-white uppercase mb-4 tracking-tight">Tactical Calendar</h4>
-              <p className="text-slate-400 font-light leading-relaxed mb-6">
-                A unified grid for endurance, strength, and structural mobility sessions. View exact load scores, target TSS, and completed actuals. When a session is missed, the calendar dynamically rebuilds the remaining week to preserve the physiological target.
-              </p>
-              <div className="flex items-center gap-3 text-[10px] font-mono text-brand uppercase tracking-[0.2em]">
-                <span className="w-1 h-px bg-brand"></span>
-                <span>Active Modules: Schedule Friction Adjustment</span>
-              </div>
-            </div>
-            <div className="lg:col-span-7 order-1 lg:order-2">
-              <div className="bg-[#050505] border border-border flex flex-col items-center justify-center relative rounded-xl shadow-2xl shadow-brand/10 p-2 sm:p-4">
-                <img src="/screenshots/calendar.png" alt="Calendar View showing tactical training schedule and missed session adjustment" className="object-cover w-full h-auto rounded-lg border border-border/50" />
-              </div>
-            </div>
-          </div>
+              <h2 className="text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tighter text-white">
+                Race with a plan<span className="text-brand">.</span>
+              </h2>
 
-           {/* Screenshot 4: Session Detail */}
-           <div className="grid lg:grid-cols-12 gap-16 items-center">
-            <div className="lg:col-span-7">
-              <div className="bg-[#050505] border border-border flex flex-col items-center justify-center relative rounded-xl shadow-2xl shadow-brand/10 p-2 sm:p-4">
-                <img src="/screenshots/session_run.png" alt="Structured Session Detail highlighting exact main set pacing and coach technical focus" className="object-cover w-full h-auto rounded-lg border border-border/50" />
-              </div>
-            </div>
-            <div className="lg:col-span-5">
-              <h4 className="text-2xl font-bold text-white uppercase mb-4 tracking-tight">Structured Session Detail</h4>
-              <p className="text-slate-400 font-light leading-relaxed mb-6">
-                Execution requires precision. Dive into exact session timelines with warmup breakdowns, main set pacing targets, and coach-level session notes detailing the &apos;why&apos;, technical focus, and mistakes to avoid.
+              <p className="text-lg sm:text-xl font-light leading-relaxed text-slate-300 max-w-2xl">
+                Preview your projected finish around the real course profile and race-day conditions. When no live forecast is available, wind is modeled as a scenario—answering questions like “How much does a headwind cost?” before race morning.
               </p>
-              <div className="flex items-center gap-3 text-[10px] font-mono text-brand uppercase tracking-[0.2em]">
-                <span className="w-1 h-px bg-brand"></span>
-                <span>Active Modules: Pacing Execution, Technical Focus</span>
+
+              <div className="flex flex-wrap gap-4 pt-2">
+                <Link
+                  href="/tools/triathlon-pace-predictor"
+                  className="border border-border bg-surface px-6 py-3.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white hover:border-brand hover:text-brand transition-colors"
+                >
+                  Triathlon Pace Predictor →
+                </Link>
+                <Link
+                  href="/tools/hyrox-pace-calculator"
+                  className="border border-border bg-surface px-6 py-3.5 text-[11px] font-mono uppercase tracking-[0.2em] text-white hover:border-brand hover:text-brand transition-colors"
+                >
+                  HYROX Pace Calculator →
+                </Link>
               </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Target Athlete Directive - Raw and Aggressive */}
-      <section className="py-20 sm:py-32 lg:py-40 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 border-b border-border">
-        <h2 className="text-[10px] sm:text-xs font-mono tracking-[0.3em] uppercase text-brand mb-12 text-center">
-          Target Execution Profiles
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-16">
-          <ExpandableCard 
-            title="The Hybrid Athlete"
-            summary="You refuse to choose between a 500lb deadlift and a sub-3 marathon. You require a system that understands concurrent training interference."
-            details={
-              <>
-                <p>
-                  Most programs fail hybrid athletes by blindly stacking a running plan on top of a strength program. This leads to massive cumulative fatigue and physiological interference—your body doesn&apos;t know if it&apos;s supposed to build muscle or endurance.
-                </p>
-                <p>
-                  RESILIENTO actively monitors the interference effect. It strategically buffers high-intensity interval runs away from heavy squat days, ensuring neuromuscular recovery. Furthermore, it shifts your lifting volume into maintenance mode precisely when your endurance blocks peak, preventing structural breakdown while allowing you to preserve absolute strength.
-                </p>
-              </>
-            }
-          />
-          <ExpandableCard 
-            title="The Self-Coached"
-            summary="You demand systematic logic, not blind compliance to a PDF template. You want the capability of a high-end coach, automated."
-            details={
-              <>
-                <p>
-                  You know enough about training to know that pre-written 12-week templates are fundamentally flawed because they don&apos;t respond to real life. When you get sick, travel, or miss a workout, a PDF can&apos;t recalculate your macrocycle.
-                </p>
-                <p>
-                  The engine serves as a responsive algorithm that thinks like a master coach. It tracks your Acute-to-Chronic Workload Ratio (ACWR), predicts injury risk probabilities, and auto-regulates your daily prescribed TSS based precisely on the physiological data it ingests from your connected devices and subjective feedback loop.
-                </p>
-              </>
-            }
-          />
-        </div>
-      </section>
+      {/* 7. Engine Block */}
+      <section className="border-b border-border bg-surface py-20 sm:py-28 lg:py-36">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-16 flex flex-col sm:flex-row sm:items-end justify-between gap-6 border-b border-border pb-10">
+            <div>
+              <div className="mb-4 flex items-center gap-4">
+                <div className="h-[1px] w-8 bg-brand" />
+                <span className="text-[11px] font-mono uppercase tracking-[0.3em] text-brand">
+                  Training Logic
+                </span>
+              </div>
+              <h2 className="text-4xl sm:text-6xl font-bold uppercase leading-[0.95] tracking-tighter text-white">
+                The engine behind your AI coach<span className="text-brand">.</span>
+              </h2>
+            </div>
 
-      {/* FAQ Section */}
-      <section className="py-20 sm:py-32 border-b border-border">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white uppercase">
-              Frequently Asked Questions
-            </h2>
+            <Link
+              href="/hybrid-training-engine"
+              className="text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors whitespace-nowrap"
+            >
+              Read the methodology →
+            </Link>
           </div>
-          <div className="space-y-8">
-            {landingFaqs.map((faq, idx) => (
-              <div key={idx} className="border border-border p-8">
-                <h4 className="text-xl font-bold text-white mb-4">{faq.question}</h4>
-                <p className="text-slate-400 font-light leading-relaxed">{faq.answer}</p>
+
+          <div className="grid md:grid-cols-3 gap-12 lg:gap-16">
+            {ENGINE_PILLARS.map((pillar) => (
+              <div key={pillar.title} className="group">
+                <div className="mb-5 text-3xl font-light text-brand opacity-60 group-hover:opacity-100 transition-opacity">
+                  {pillar.num}
+                </div>
+                <h3 className="mb-4 text-2xl font-bold uppercase tracking-tight text-white">
+                  {pillar.title}
+                </h3>
+                <p className="text-base sm:text-lg font-light leading-[1.6] text-slate-400">
+                  {pillar.desc}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Terminal Waitlist Section */}
-      <section id="waitlist" className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 sm:py-32 lg:py-40">
-        <div className="border border-border bg-[#030303] p-8 sm:p-16 relative">
-          {/* Corner accents */}
-          <div className="absolute top-0 left-0 w-4 h-4 border-t border-l border-brand"></div>
-          <div className="absolute top-0 right-0 w-4 h-4 border-t border-r border-brand"></div>
-          <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-brand"></div>
-          <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-brand"></div>
-          
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white mb-6 uppercase">
-              Secure Access.
+      {/* 8. Built for your sport */}
+      <section className="border-b border-border bg-[#050505] py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center mb-16">
+          <h2 className="mb-4 text-[10px] sm:text-xs font-mono uppercase tracking-[0.3em] text-brand">
+            Specialized Modalities
+          </h2>
+          <h3 className="text-3xl sm:text-5xl font-bold uppercase tracking-tighter text-white">
+            Built For Your Sport<span className="text-brand">.</span>
+          </h3>
+        </div>
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
+          {SPORTS.map((sport) => (
+            <Link
+              key={sport.href}
+              href={sport.href}
+              className="group border border-border bg-black/40 p-10 hover:border-brand transition-colors"
+            >
+              <h4 className="mb-4 text-2xl font-bold uppercase tracking-tight text-white group-hover:text-brand transition-colors">
+                {sport.title}
+              </h4>
+              <p className="mb-8 font-light leading-relaxed text-slate-400">
+                {sport.desc}
+              </p>
+              <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-brand">
+                View Module →
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      {/* 9. Free Training Tools */}
+      <ToolsSpotlight />
+
+      {/* 10. FAQ Section */}
+      <section className="border-b border-border py-20 sm:py-28">
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-14 text-center">
+            <h2 className="text-3xl sm:text-5xl font-bold uppercase tracking-tighter text-white">
+              Frequently Asked Questions
             </h2>
-            <p className="text-lg text-slate-400 font-light max-w-xl mx-auto">
-              RESILIENTO is undergoing strict closed-cohort testing. We sequence onboarding based on athlete profile relevance and waitlist positioning.
+          </div>
+          <div className="space-y-6">
+            {landingFaqs.map((faq) => (
+              <div key={faq.question} className="border border-border bg-[#030303] p-8">
+                <h3 className="mb-3 text-xl font-bold text-white">{faq.question}</h3>
+                <p className="font-light leading-relaxed text-slate-400">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 11. Waitlist Section */}
+      <section id="waitlist" className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-36 scroll-mt-24">
+        <div className="relative border border-border bg-[#030303] p-8 sm:p-16">
+          <div className="absolute top-0 left-0 h-4 w-4 border-t border-l border-brand" />
+          <div className="absolute top-0 right-0 h-4 w-4 border-t border-r border-brand" />
+          <div className="absolute bottom-0 left-0 h-4 w-4 border-b border-l border-brand" />
+          <div className="absolute bottom-0 right-0 h-4 w-4 border-b border-r border-brand" />
+
+          <div className="mb-14 text-center">
+            <h2 className="mb-5 text-3xl sm:text-5xl font-bold uppercase tracking-tighter text-white">
+              Get early access<span className="text-brand">.</span>
+            </h2>
+            <p className="mx-auto max-w-xl text-base sm:text-lg font-light text-slate-400">
+              Resiliento is currently in closed testing. Join the waitlist to receive an invite as we open spots by sport and training profile.
             </p>
           </div>
-          
-          <div className="max-w-2xl mx-auto">
+
+          <div className="mx-auto max-w-2xl">
             <WaitlistForm />
           </div>
         </div>

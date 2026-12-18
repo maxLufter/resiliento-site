@@ -4,6 +4,7 @@ import { WaitlistForm } from "@/components/WaitlistForm";
 import { MovementVisualizer } from "@/components/MovementVisualizer";
 import { ExpandableListItem } from "@/components/ExpandableListItem";
 import { SoftwareApplicationJsonLd } from "@/components/StructuredData";
+import { AppShowcaseSection } from "@/components/home/AppShowcaseSection";
 
 export const metadata = {
   title: "HYROX Training Planner | Running, Strength & Race Prep",
@@ -57,6 +58,38 @@ export default function HyroxPage() {
       </section>
 
       <ToolsSpotlight />
+
+      <AppShowcaseSection
+        label="Inside the app"
+        title={
+          <>
+            Strength and running
+            <br />
+            in one plan<span className="text-brand">.</span>
+          </>
+        }
+        body="Manage today's running and strength work in one calendar, follow guided strength circuits with set and rest timers, and open pre-run mobility right from your daily plan."
+        items={[
+          {
+            label: "Today",
+            src: "/screenshots/app/today.png",
+            alt: "Resiliento Today dashboard showing daily running and strength sessions together",
+          },
+          {
+            label: "Strength",
+            src: "/screenshots/app/strength-guided.png",
+            alt: "Guided Full-Body Circuit strength session with Tall-Kneeling Pallof Press and set timers",
+          },
+          {
+            label: "Mobility",
+            src: "/screenshots/app/mobility-guided.png",
+            alt: "Pre-Run Dynamic Primer guided mobility player with exercise video and timer",
+          },
+        ]}
+        caption="Example athlete profile — volumes are individual."
+        cta={{ href: "/ai-training-coach", label: "Meet your AI coach →" }}
+        className="bg-[#030303]"
+      />
 
       <aside className="max-w-7xl mx-auto px-6 py-8 text-slate-300"><Link href="/guides/hyrox-world-triathlon" className="text-brand underline underline-offset-4">HYROX × World Triathlon: what the new partnership means for your training →</Link></aside>
 

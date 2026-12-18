@@ -3,6 +3,7 @@ import Link from "next/link";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { ExpandableListItem } from "@/components/ExpandableListItem";
 import { SoftwareApplicationJsonLd } from "@/components/StructuredData";
+import { AppShowcaseSection } from "@/components/home/AppShowcaseSection";
 
 export const metadata = {
   title: "Adaptive Running Training Program & Plan",
@@ -55,6 +56,38 @@ export default function RunningPage() {
       </section>
 
       <ToolsSpotlight slugs={["running-pace-calculator", "hr-zones-calculator", "hybrid-split-builder"]} />
+
+      <AppShowcaseSection
+        label="Inside the app"
+        title={
+          <>
+            Every run,
+            <br />
+            understood<span className="text-brand">.</span>
+          </>
+        }
+        body="Follow structured interval targets and warmup drills before you head out, scrub pace, heart rate, core temperature, and cadence together, and compare planned time-in-zone against your actual splits."
+        items={[
+          {
+            label: "Run details",
+            src: "/screenshots/app/run-details.png",
+            alt: "Structured Tempo Intervals running session with planned effort bars and pacing",
+          },
+          {
+            label: "Run analytics",
+            src: "/screenshots/app/run-analytics.png",
+            alt: "Synchronized running charts for pace, heart rate, core temperature, and cadence",
+          },
+          {
+            label: "Zones & laps",
+            src: "/screenshots/app/zones-laps.png",
+            alt: "Plan vs actual running pace zones, lap bars, and per-kilometer splits",
+          },
+        ]}
+        caption="Example athlete profile — volumes are individual."
+        cta={{ href: "/ai-training-coach", label: "Meet your AI coach →" }}
+        className="bg-[#030303]"
+      />
 
       {/* The Collision Section */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-32 lg:py-40 border-b border-border">

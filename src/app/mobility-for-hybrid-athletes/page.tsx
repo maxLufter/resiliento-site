@@ -1,6 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
 import { SoftwareApplicationJsonLd, FAQJsonLd } from "@/components/StructuredData";
+import { PhoneTabs } from "@/components/home/PhoneTabs";
+import { ExerciseVideoButton } from "@/components/home/ExerciseVideoButton";
 
 export const metadata = {
   title: "Structural Mobility for Hybrid Athletes",
@@ -73,13 +74,28 @@ export default function MobilityPage() {
               </div>
             </div>
             
-             <div className="space-y-6">
-                <div className="bg-[#050505] border border-border flex flex-col items-center justify-center relative overlow-hidden rounded-xl shadow-2xl p-2 sm:p-4 hover:border-brand/50 transition-colors">
-                  <img src="/screenshots/movement.png" alt="Detailed neuromuscular breakdown for corrective exercise, engine-prescribed" className="object-cover w-full h-auto rounded-lg border border-border/50" />
-                  <div className="mt-4 pb-2 text-[10px] font-mono text-slate-500 uppercase tracking-widest text-center">
-                    Engine-Prescribed Corrective Breakdown
-                  </div>
-                </div>
+            <div className="flex flex-col items-center space-y-6">
+              <PhoneTabs
+                items={[
+                  {
+                    label: "Guided warm-up",
+                    src: "/screenshots/app/mobility-guided.png",
+                    alt: "Pre-Run Dynamic Primer guided mobility session with Hip Flexor Lunge with Reach",
+                  },
+                  {
+                    label: "Mobility test",
+                    src: "/screenshots/app/mobility-test.png",
+                    alt: "Overhead Squat mobility assessment scoring range, comfort, and asymmetry",
+                  },
+                  {
+                    label: "Strength",
+                    src: "/screenshots/app/strength-guided.png",
+                    alt: "Guided Full-Body Circuit strength session inside Movement Studio",
+                  },
+                ]}
+                caption="From a movement self-assessment to a guided session."
+              />
+              <ExerciseVideoButton />
             </div>
           </div>
         </div>

@@ -1,6 +1,15 @@
 import Link from "next/link";
 import Image from "next/image";
 
+const NAV_LINKS = [
+  { href: "/hyrox-tracker", label: "Garmin App", highlight: true },
+  { href: "/#coach", label: "AI Coach", highlight: false },
+  { href: "/#season", label: "Season", highlight: false },
+  { href: "/#analytics", label: "Analytics", highlight: false },
+  { href: "/#studio", label: "Studio", highlight: false },
+  { href: "/tools", label: "Free Tools", highlight: false },
+];
+
 export function Navigation() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 w-full bg-black/90 backdrop-blur-md border-b border-white/5">
@@ -8,9 +17,9 @@ export function Navigation() {
         <div className="flex items-center">
           <Link href="/" className="flex items-center gap-2 sm:gap-4 group">
             <div className="relative w-10 h-10 sm:w-16 sm:h-16 lg:w-[84px] lg:h-[84px] flex-shrink-0">
-              <Image 
-                src="/resiliento_icon_light.svg" 
-                alt="RESILIENTO Icon" 
+              <Image
+                src="/resiliento_icon_light.svg"
+                alt="RESILIENTO Icon"
                 fill
                 className="object-contain opacity-100 group-hover:scale-105 transition-transform duration-500 drop-shadow-xl"
               />
@@ -23,29 +32,24 @@ export function Navigation() {
         </div>
 
         <nav className="hidden lg:flex items-center gap-6 xl:gap-10 text-[11px] font-mono tracking-[0.26em] text-slate-500 uppercase">
-          <Link href="/hyrox-tracker" className="text-[#FFED00]/90 hover:text-[#FFED00] transition-colors">
-            Garmin App
-          </Link>
-          <Link href="/tools/fit-analyzer" className="hover:text-brand transition-colors">
-            FIT Card
-          </Link>
-          <Link href="/tools" className="hover:text-brand transition-colors">
-            Free Tools
-          </Link>
-          <Link href="/hybrid-training-engine" className="hover:text-brand transition-colors">
-            Theory
-          </Link>
-          <Link href="/adaptive-training-planner" className="hover:text-brand transition-colors">
-            Adaptation
-          </Link>
-          <Link href="/mobility-for-hybrid-athletes" className="hover:text-brand transition-colors">
-            Mobility
-          </Link>
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={
+                item.highlight
+                  ? "text-[#FFED00]/90 hover:text-[#FFED00] transition-colors"
+                  : "hover:text-brand transition-colors"
+              }
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
 
         <div className="flex items-center">
-          <Link 
-            href="/waitlist" 
+          <Link
+            href="/waitlist"
             className="group flex items-center gap-2 border border-border bg-black hover:border-brand px-4 py-2 sm:px-6 sm:py-3 text-[10px] sm:text-[11px] font-mono tracking-[0.2em] uppercase text-white hover:text-brand transition-colors"
           >
             <span>Waitlist</span>
@@ -55,13 +59,20 @@ export function Navigation() {
 
       {/* Mobile Nav Row */}
       <div className="lg:hidden border-t border-white/5 bg-black/40 backdrop-blur-md">
-        <nav className="flex items-center justify-center gap-5 px-4 py-3 text-[9px] font-mono tracking-[0.2em] text-slate-400 uppercase overflow-x-auto hide-scrollbar">
-          <Link href="/hyrox-tracker" className="text-[#FFED00]/90 hover:text-[#FFED00] transition-colors whitespace-nowrap">Garmin App</Link>
-          <Link href="/tools/fit-analyzer" className="hover:text-brand transition-colors whitespace-nowrap">FIT Card</Link>
-          <Link href="/tools" className="hover:text-brand transition-colors whitespace-nowrap">Free Tools</Link>
-          <Link href="/hybrid-training-engine" className="hover:text-brand transition-colors whitespace-nowrap">Theory</Link>
-          <Link href="/adaptive-training-planner" className="hover:text-brand transition-colors whitespace-nowrap">Adaptation</Link>
-          <Link href="/mobility-for-hybrid-athletes" className="hover:text-brand transition-colors whitespace-nowrap">Mobility</Link>
+        <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-2.5 text-[9px] font-mono tracking-[0.18em] text-slate-400 uppercase">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={
+                item.highlight
+                  ? "text-[#FFED00]/90 hover:text-[#FFED00] transition-colors whitespace-nowrap"
+                  : "hover:text-brand transition-colors whitespace-nowrap"
+              }
+            >
+              {item.label}
+            </Link>
+          ))}
         </nav>
       </div>
     </header>

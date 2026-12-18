@@ -4,6 +4,7 @@ import { WaitlistForm } from "@/components/WaitlistForm";
 import { ExpandableCard } from "@/components/ExpandableCard";
 import { ExpandableListItem } from "@/components/ExpandableListItem";
 import { SoftwareApplicationJsonLd } from "@/components/StructuredData";
+import { AppShowcaseSection } from "@/components/home/AppShowcaseSection";
 
 export const metadata = {
   title: "Adaptive Triathlon Training Program & Coaching App",
@@ -56,6 +57,38 @@ export default function TriathlonPage() {
       </section>
 
       <ToolsSpotlight slugs={["triathlon-pace-predictor", "race-nutrition-calculator", "triathlon-checklist"]} />
+
+      <AppShowcaseSection
+        label="Inside the app"
+        title={
+          <>
+            Swim, bike, run.
+            <br />
+            One season<span className="text-brand">.</span>
+          </>
+        }
+        body="See your entire triathlon season on one timeline, preview race-day finish scenarios around course and wind, and inspect synchronized cycling power, heart rate, core temperature, and cadence."
+        items={[
+          {
+            label: "Season",
+            src: "/screenshots/app/season-mobile.png",
+            alt: "Resiliento mobile season volume view across swim, bike, run, and strength",
+          },
+          {
+            label: "Race forecast",
+            src: "/screenshots/app/race-forecast.png",
+            alt: "Resiliento Race Forecast showing projected finish range and wind scenario",
+          },
+          {
+            label: "Ride analytics",
+            src: "/screenshots/app/ride-analytics.png",
+            alt: "Synchronized cycling telemetry for power, heart rate, core temp, and cadence",
+          },
+        ]}
+        caption="Example athlete profile — volumes are individual."
+        cta={{ href: "/season-planner", label: "Explore the season planner →" }}
+        className="bg-[#030303]"
+      />
 
       {/* The Collision Section */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-32 lg:py-40 border-b border-border">

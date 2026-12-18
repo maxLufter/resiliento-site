@@ -39,10 +39,25 @@ Navigate to [http://localhost:3000](http://localhost:3000) to view the live envi
 
 ## Content Pillars & SEO
 
+The homepage (`src/app/page.tsx`) showcases the product across 11 sections:
+1. Hero (4-sport backdrop, AI coaching positioning, 3-phone preview)
+2. Your AI Coach (`#coach` — interactive Today / Run details / Ask Coach tabs + 3 coach scenarios)
+3. Season Planning (`#season` — desktop & mobile annual chart + race week + macrocycle phase strip)
+4. Workout Analytics (`#analytics` — synchronized Ride / Run / Zones & laps tabs)
+5. Movement Studio (`#studio` — Mobility / Strength / Mobility test tabs, exercise video modal, and `MovementVisualizer`)
+6. Race Forecast (course & wind-cost projection + links to pace predictors)
+7. The Engine Behind Your AI Coach (Dynamic Compression, Biomechanical Buffering, Autoregulation)
+8. Built For Your Sport (Triathlon, HYROX, Hybrid Running)
+9. Free Training Tools (`ToolsSpotlight`)
+10. Frequently Asked Questions (`FAQJsonLd`)
+11. Waitlist (`#waitlist`)
+
 The site topology generates deeply indexable landing hubs calibrated for key cohorts:
-- Triathlon Mastery
-- Hyrox Performance
-- Hybrid Running & Mobility
+- AI Training Coach (`/ai-training-coach`)
+- Multi-Race Season Planner (`/season-planner`)
+- Triathlon Mastery (`/triathlon`, with interactive `AppShowcaseSection`)
+- Hyrox Performance (`/hyrox`, with interactive `AppShowcaseSection`)
+- Hybrid Running (`/running`, with interactive `AppShowcaseSection`) & Mobility (`/mobility-for-hybrid-athletes`)
 
 All sub-segments employ robust metadata and generate unified `sitemap.ts` structures natively.
 

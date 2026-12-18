@@ -34,14 +34,24 @@ export const WebSiteJsonLd = () => {
   );
 };
 
-export const SoftwareApplicationJsonLd = ({ sport, specificDescription }: { sport?: string, specificDescription?: string }) => {
+export const SoftwareApplicationJsonLd = ({
+  sport,
+  specificDescription,
+  name,
+  url,
+}: {
+  sport?: string;
+  specificDescription?: string;
+  name?: string;
+  url?: string;
+}) => {
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": sport ? `RESILIENTO | ${sport}` : "RESILIENTO Adaptive Training Planner",
+    "name": name || (sport ? `RESILIENTO | ${sport}` : "RESILIENTO Adaptive Training Planner"),
     "applicationCategory": "HealthAndFitnessApplication",
     "operatingSystem": "Web",
-    "url": sport ? `https://resiliento.app/${sport.toLowerCase()}` : "https://resiliento.app",
+    "url": url || (sport ? `https://resiliento.app/${sport.toLowerCase()}` : "https://resiliento.app"),
     "description": specificDescription || "The adaptive training planner for hybrid athletes.",
     "offers": {
       "@type": "Offer",

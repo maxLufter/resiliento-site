@@ -11,9 +11,21 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: 'https://resiliento.app/guides/hyrox-world-triathlon', lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
     {
       url: 'https://resiliento.app',
-      lastModified: today,
+      lastModified: '2026-12-18',
       changeFrequency: 'weekly',
       priority: 1,
+    },
+    {
+      url: 'https://resiliento.app/ai-training-coach',
+      lastModified: '2026-12-18',
+      changeFrequency: 'monthly',
+      priority: 0.9,
+    },
+    {
+      url: 'https://resiliento.app/season-planner',
+      lastModified: '2026-12-18',
+      changeFrequency: 'monthly',
+      priority: 0.9,
     },
     {
       url: 'https://resiliento.app/waitlist',
@@ -35,25 +47,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://resiliento.app/mobility-for-hybrid-athletes',
-      lastModified: landingUpdate,
+      lastModified: '2026-12-18',
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: 'https://resiliento.app/hyrox',
-      lastModified: today,
+      lastModified: '2026-12-18',
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: 'https://resiliento.app/triathlon',
-      lastModified: today,
+      lastModified: '2026-12-18',
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: 'https://resiliento.app/running',
-      lastModified: today,
+      lastModified: '2026-12-18',
       changeFrequency: 'weekly',
       priority: 0.9,
     },
