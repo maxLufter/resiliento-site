@@ -44,9 +44,13 @@ export function heartRateZones(lthr: number, sport: 'running' | 'cycling') {
   if (!Number.isFinite(lthr) || !Number.isInteger(lthr) || lthr < 60 || lthr > 230) return [];
   // Joe Friel: whole-bpm intervals use ceil at each lower boundary, no gaps.
   const boundaries = sport === 'running' ? [0.85, 0.90, 0.95, 1, 1.03, 1.07] : [0.81, 0.90, 0.94, 1, 1.03, 1.07];
+  const pcts = sport === 'running'
+    ? ['< 85%', '85–89%', '90–94%', '95–99%', '100–102%', '103–106%', '≥ 107%']
+    : ['< 81%', '81–89%', '90–93%', '94–99%', '100–102%', '103–106%', '≥ 107%'];
   const names = ['Recovery', 'Aerobic Base', 'Tempo', 'Subthreshold', 'Superthreshold', 'Aerobic Capacity', 'Anaerobic Capacity'];
   const labels = ['1', '2', '3', '4', '5a', '5b', '5c'];
   return names.map((name, i) => ({ zone: `Zone ${labels[i]}`, name,
+    pct: pcts[i],
     min: i === 0 ? null : Math.ceil(lthr * boundaries[i - 1]),
     max: i === boundaries.length ? null : Math.ceil(lthr * boundaries[i]) - 1,
     desc: i < 2 ? 'Easy, conversational effort.' : i < 4 ? 'Steady to hard effort; match your planned session.' : 'High intensity; use sparingly within your plan.' }));

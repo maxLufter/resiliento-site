@@ -249,7 +249,7 @@ export default function Calculator() {
                 <select 
                   value={surfaceType}
                   onChange={(e) => setSurfaceType(e.target.value as SurfaceType)}
-                  className="w-full bg-black/40 border border-neutral-800 rounded px-3 py-2 pr-8 text-sm text-white focus:border-brand outline-none appearance-none cursor-pointer"
+                  className="w-full bg-black/40 border border-neutral-800 rounded px-3 py-2 pr-8 text-sm text-white focus:border-brand outline-none appearance-none [-webkit-appearance:none] [-moz-appearance:none] cursor-pointer"
                 >
                   {(Object.entries(surfaceData) as [SurfaceType, typeof surfaceData[SurfaceType]][]).map(([key, data]) => (
                     <option key={key} value={key}>{data.label}</option>
@@ -267,7 +267,7 @@ export default function Calculator() {
                 <select 
                   value={paceType}
                   onChange={(e) => setPaceType(e.target.value as PaceType)}
-                  className="w-full bg-black/40 border border-neutral-800 rounded px-3 py-2 pr-8 text-sm text-white focus:border-brand outline-none appearance-none cursor-pointer"
+                  className="w-full bg-black/40 border border-neutral-800 rounded px-3 py-2 pr-8 text-sm text-white focus:border-brand outline-none appearance-none [-webkit-appearance:none] [-moz-appearance:none] cursor-pointer"
                 >
                   {(Object.entries(paceData) as [PaceType, typeof paceData[PaceType]][]).map(([key, data]) => (
                     <option key={key} value={key}>{data.label}</option>
@@ -285,7 +285,7 @@ export default function Calculator() {
                 <select 
                   value={systemType}
                   onChange={(e) => setSystemType(e.target.value as SystemType)}
-                  className="w-full bg-black/40 border border-neutral-800 rounded px-3 py-2 pr-8 text-sm text-white focus:border-brand outline-none appearance-none cursor-pointer mb-2"
+                  className="w-full bg-black/40 border border-neutral-800 rounded px-3 py-2 pr-8 text-sm text-white focus:border-brand outline-none appearance-none [-webkit-appearance:none] [-moz-appearance:none] cursor-pointer mb-2"
                 >
                   {(Object.entries(systemData) as [SystemType, typeof systemData[SystemType]][]).map(([key, data]) => (
                     <option key={key} value={key}>{data.label}</option>

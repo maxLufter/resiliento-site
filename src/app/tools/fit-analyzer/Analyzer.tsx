@@ -99,6 +99,7 @@ export default function Analyzer() {
   const [filter, setFilter] = useState(-1);
   const [title, setTitle] = useState('');
   const [notice, setNotice] = useState('');
+  const [copiedKey, setCopiedKey] = useState<'title' | 'description' | null>(null);
   const [exporting, setExporting] = useState(false);
   const [canShare, setCanShare] = useState(false);
   const [cardOptions, setCardOptions] = useState<CardState>({
@@ -113,6 +114,7 @@ export default function Analyzer() {
   const request = useRef(0);
   const prevTab = useRef<Tab>('Card');
   const bgUrlRef = useRef<string | null>(null);
+  const copyTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function stop() { worker.current?.terminate(); worker.current = null; if (timer.current) { clearTimeout(timer.current); timer.current = null; } }
   useEffect(() => {
@@ -123,6 +125,7 @@ export default function Analyzer() {
     return () => {
       worker.current?.terminate();
       if (timer.current) clearTimeout(timer.current);
+      if (copyTimer.current) clearTimeout(copyTimer.current);
       if (bgUrlRef.current) URL.revokeObjectURL(bgUrlRef.current);
     };
   }, []);
@@ -204,8 +207,19 @@ export default function Analyzer() {
   }
 
   async function copy(value: string, label: string) {
-    try { await navigator.clipboard.writeText(value); setNotice(`${label} copied.`); }
-    catch { setNotice('Copy is unavailable. Select and copy the text below.'); }
+    try {
+      await navigator.clipboard.writeText(value);
+      setNotice(`${label} copied.`);
+      const key = label.toLowerCase() === 'title' ? 'title' : label.toLowerCase() === 'description' ? 'description' : null;
+      if (key) {
+        setCopiedKey(key);
+        if (copyTimer.current) clearTimeout(copyTimer.current);
+        copyTimer.current = setTimeout(() => setCopiedKey(null), 2000);
+      }
+    } catch {
+      setCopiedKey(null);
+      setNotice('Copy is unavailable. Select and copy the text below.');
+    }
   }
 
   async function image() {
@@ -282,9 +296,9 @@ export default function Analyzer() {
     {a && <>
       <div ref={report} className="mb-7 scroll-mt-40 flex flex-wrap items-start justify-between gap-5"><div className="min-w-0"><p className="mb-2 flex items-center gap-2 text-sm text-brand"><Check size={16} />Activity ready · {a.splits.length} {a.splits.length === 1 ? 'lap' : 'laps'}{a.date ? ` · ${new Date(a.date).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })}` : ''}</p><h2 className="break-words text-2xl font-semibold sm:text-3xl">{brandedTitle(title)}</h2><p className="mt-2 text-sm text-slate-400">{a.recognized ? 'Resiliento stage data' : 'Native FIT data'}{a.division ? ` · ${a.division}` : ''}{fileSize ? ` · ${(fileSize / 1024).toFixed(0)} KB` : ' · sample preview'} · local report</p></div><button className={button} onClick={clear}><X size={17} />Clear report</button></div>
       {a.warnings.map(w => <p key={w} className="mb-5 rounded-xl border border-amber-300/20 bg-amber-300/5 p-4 text-sm leading-relaxed text-amber-100">{w}</p>)}
-      <div ref={sectionNav} role="tablist" aria-label="Report sections" className="scroll-mt-40 mb-8 flex gap-1 overflow-x-auto border-b border-white/10">{TABS.map((t, i) => <button key={t} id={`fit-tab-${t}`} role="tab" aria-selected={tab === t} aria-controls={`fit-panel-${t}`} tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)} onKeyDown={e => onTabKeyDown(e, i)} className={`shrink-0 border-b-2 px-5 py-4 text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand ${tab === t ? 'border-brand text-brand' : 'border-transparent text-slate-400 hover:text-white'}`}>{tabLabel(t)}</button>)}</div>
+      <div ref={sectionNav} role="tablist" aria-label="Report sections" className="scroll-mt-40 mb-8 flex gap-0.5 sm:gap-1 overflow-x-auto border-b border-white/10 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">{TABS.map((t, i) => <button key={t} id={`fit-tab-${t}`} role="tab" aria-selected={tab === t} aria-controls={`fit-panel-${t}`} tabIndex={tab === t ? 0 : -1} onClick={() => setTab(t)} onKeyDown={e => onTabKeyDown(e, i)} className={`shrink-0 whitespace-nowrap border-b-2 px-2.5 sm:px-5 py-3.5 sm:py-4 text-xs sm:text-sm font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-brand ${tab === t ? 'border-brand text-brand' : 'border-transparent text-slate-400 hover:text-white'}`}>{tabLabel(t)}</button>)}</div>
       {notice && <p role="status" className="mb-6 rounded-lg border border-brand/25 bg-brand/5 p-4 text-sm text-brand">{notice}</p>}
-      {tab === 'Card' && <div id="fit-panel-Card" role="tabpanel" aria-labelledby="fit-tab-Card" className="space-y-7">{headlineMetrics}<ShareWorkout a={a} title={title} setTitle={setTitle} options={cardOptions} setOptions={setCardOptions} exporting={exporting} canShare={canShare} hasFitBytes={Boolean(fitBytes)} notice={notice} onImage={() => void image()} onShare={() => void shareImage()} onCopy={(value, label) => void copy(value, label)} onFit={() => fitBytes && save(new Blob([fitBytes], { type: 'application/octet-stream' }), `${fileName(brandedTitle(title))}.fit`)} onJson={() => save(new Blob([JSON.stringify({ ...a, title: brandedTitle(title) }, null, 2)], { type: 'application/json' }), `${fileName(brandedTitle(title))}.json`)} onBackground={selectBackground} onClearBackground={clearBackground} /></div>}
+      {tab === 'Card' && <div id="fit-panel-Card" role="tabpanel" aria-labelledby="fit-tab-Card" className="space-y-7">{headlineMetrics}<ShareWorkout a={a} title={title} setTitle={setTitle} options={cardOptions} setOptions={setCardOptions} exporting={exporting} canShare={canShare} hasFitBytes={Boolean(fitBytes)} notice={notice} copiedKey={copiedKey} onImage={() => void image()} onShare={() => void shareImage()} onCopy={(value, label) => void copy(value, label)} onFit={() => fitBytes && save(new Blob([fitBytes], { type: 'application/octet-stream' }), `${fileName(brandedTitle(title))}.fit`)} onJson={() => save(new Blob([JSON.stringify({ ...a, title: brandedTitle(title) }, null, 2)], { type: 'application/json' }), `${fileName(brandedTitle(title))}.json`)} onBackground={selectBackground} onClearBackground={clearBackground} /></div>}
       {tab === 'Overview' && <div id="fit-panel-Overview" role="tabpanel" aria-labelledby="fit-tab-Overview" className="space-y-7">
         {headlineMetrics}
         {(a.halfSplits || a.compromisedPace || a.slowestStation) && (

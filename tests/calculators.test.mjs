@@ -32,7 +32,9 @@ test('triathlon rejects malformed times and mass affects the bike power balance'
 
 test('LTHR zones have sport-specific known results and no overlaps or gaps', () => {
   assert.deepEqual([heartRateZones(165, 'running')[1].min, heartRateZones(165, 'running')[1].max], [141, 148]);
+  assert.equal(heartRateZones(165, 'running')[1].pct, '85–89%');
   assert.equal(heartRateZones(165, 'cycling')[1].min, 134);
+  assert.equal(heartRateZones(165, 'cycling')[1].pct, '81–89%');
   for (const sport of ['running', 'cycling']) for (let lthr = 60; lthr <= 230; lthr++) {
     const zones = heartRateZones(lthr, sport);
     for (let i = 1; i < zones.length; i++) assert.equal(zones[i].min, zones[i - 1].max + 1);

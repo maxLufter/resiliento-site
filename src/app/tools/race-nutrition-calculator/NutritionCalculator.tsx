@@ -207,6 +207,11 @@ export default function NutritionCalculator() {
     : { carbs: carbsPerBar, sodium: sodiumPerBar, caffeine: caffeinePerBar };
   const bikeLeg = plan.find(l => l.name === 'Bike' && l.canFuel);
   const runLeg = plan.find(l => l.name === 'Run' && l.canFuel);
+  const hasBike = Boolean(bikeLeg);
+  const hasRun = Boolean(runLeg);
+  const showGels = (hasBike && bikeFuelType === 'gels') || (hasRun && runFuelType === 'gels');
+  const showDrinkMix = (hasBike && bikeFuelType === 'drink_mix') || (hasRun && runFuelType === 'drink_mix');
+  const showBars = (hasBike && bikeFuelType === 'bars') || (hasRun && runFuelType === 'bars');
   const caffeineBudgetMg = Math.round(bodyMass * STRATEGY_CAFFEINE_DOSE[strategy]);
   const preRaceCaffeineMg = useCaffeine ? coffeeCaffeine + caffeineTablet : 0;
   const bikeServings = planFuel(bikeLeg?.carbTotal ?? 0, productFor(bikeFuelType));
@@ -246,6 +251,9 @@ export default function NutritionCalculator() {
   // --- Warnings engine (P0) ---
   const warnings = (() => {
     const w: { type: 'danger' | 'caution' | 'info'; text: string }[] = [];
+    if (totalRaceMin > 0 && totalRaceMin < 60) {
+      w.push({ type: 'info', text: 'Events under 60 minutes typically do not require in-race carbohydrates; focus on your pre-race meal and drinking to thirst.' });
+    }
     // Caffeine threshold
     if (useCaffeine) {
       const { totalCaffeineMgPerKg } = caffeineAccounting;
@@ -429,47 +437,53 @@ export default function NutritionCalculator() {
           <h2 className="text-xs font-bold uppercase tracking-widest text-white mb-6 flex items-center gap-2"><span className="text-brand">3.</span> Gear & Nutrition Products</h2>
           
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2">Bike Fuel Type</label>
-              <select value={bikeFuelType} onChange={e => setBikeFuelType(e.target.value as NutritionType)}
-                className="w-full bg-black border border-neutral-800 rounded-lg px-3 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer">
-                {(Object.entries(NUTRITION_LABELS) as [NutritionType, string][]).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2">Bike Bottles Setup</label>
-              <div className="flex gap-2">
-                <input type="number" aria-label="Bike bottle count" min={1} max={20} value={bikeBottleCount} onChange={e => setBikeBottleCount(Math.max(1, Math.round(nonNegative(Number(e.target.value), 20))))}
-                    className="w-16 bg-black border border-neutral-800 rounded-lg px-3 h-10 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
-                <div className="relative flex-1">
-                  <select value={bikeBottleVolume} onChange={e => setBikeBottleVolume(Number(e.target.value) || 500)}
-                    className="w-full bg-black border border-neutral-800 rounded-lg pl-3 pr-6 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer appearance-none">
-                    <option value={500}>500 mL</option>
-                    <option value={600}>600 mL</option>
-                    <option value={700}>700 mL</option>
-                    <option value={750}>750 mL</option>
-                    <option value={900}>900 mL</option>
-                    <option value={1000}>1000 mL</option>
+            {hasBike && (
+              <>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2">Bike Fuel Type</label>
+                  <select value={bikeFuelType} onChange={e => setBikeFuelType(e.target.value as NutritionType)}
+                    className="w-full bg-black border border-neutral-800 rounded-lg px-3 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer">
+                    {(Object.entries(NUTRITION_LABELS) as [NutritionType, string][]).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
                   </select>
-                  <div className="absolute right-2 top-0 bottom-0 flex items-center pointer-events-none">
-                    <svg className="w-3 h-3 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2">Bike Bottles Setup</label>
+                  <div className="flex gap-2">
+                    <input type="number" aria-label="Bike bottle count" min={1} max={20} value={bikeBottleCount} onChange={e => setBikeBottleCount(Math.max(1, Math.round(nonNegative(Number(e.target.value), 20))))}
+                        className="w-16 bg-black border border-neutral-800 rounded-lg px-3 h-10 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                    <div className="relative flex-1">
+                      <select value={bikeBottleVolume} onChange={e => setBikeBottleVolume(Number(e.target.value) || 500)}
+                        className="w-full bg-black border border-neutral-800 rounded-lg pl-3 pr-7 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer appearance-none [-webkit-appearance:none] [-moz-appearance:none]">
+                        <option value={500}>500 mL</option>
+                        <option value={600}>600 mL</option>
+                        <option value={700}>700 mL</option>
+                        <option value={750}>750 mL</option>
+                        <option value={900}>900 mL</option>
+                        <option value={1000}>1000 mL</option>
+                      </select>
+                      <div className="absolute right-2.5 top-0 bottom-0 flex items-center pointer-events-none">
+                        <svg className="w-3.5 h-3.5 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                      </div>
+                    </div>
                   </div>
                 </div>
+              </>
+            )}
+            {hasRun && (
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2">Run Fuel Type</label>
+                <select value={runFuelType} onChange={e => setRunFuelType(e.target.value as NutritionType)}
+                  className="w-full bg-black border border-neutral-800 rounded-lg px-3 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer">
+                  {(Object.entries(NUTRITION_LABELS) as [NutritionType, string][]).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+                </select>
               </div>
-            </div>
-            <div>
-              <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-2">Run Fuel Type</label>
-              <select value={runFuelType} onChange={e => setRunFuelType(e.target.value as NutritionType)}
-                className="w-full bg-black border border-neutral-800 rounded-lg px-3 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer">
-                {(Object.entries(NUTRITION_LABELS) as [NutritionType, string][]).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
-              </select>
-            </div>
+            )}
           </div>
 
           <div className="pt-6 border-t border-neutral-800/50">
             <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-4">Product Nutrition Profiles (per unit)</label>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap gap-4">
-              {(bikeFuelType === 'gels' || runFuelType === 'gels') && (
+              {showGels && (
                 <div className="flex-1 min-w-[180px]">
                   <span className="text-xs text-neutral-500 mb-2 block uppercase tracking-wider font-bold">Regular Gel</span>
                   <div className="flex gap-1">
@@ -498,7 +512,7 @@ export default function NutritionCalculator() {
                 </div>
               )}
 
-              {(bikeFuelType === 'gels' || runFuelType === 'gels') && useCaffeine && (
+              {showGels && hasRun && runFuelType === 'gels' && useCaffeine && (
                 <div className="flex-1 min-w-[180px]">
                   <span className="text-xs text-green-400/80 mb-2 block uppercase tracking-wider font-bold">Caffeinated Gel ☕</span>
                   <div className="flex gap-1">
@@ -527,7 +541,7 @@ export default function NutritionCalculator() {
                 </div>
               )}
 
-              {(bikeFuelType === 'drink_mix' || runFuelType === 'drink_mix') && (
+              {showDrinkMix && (
                 <div className="flex-1 min-w-[180px]">
                   <span className="text-xs text-neutral-500 mb-2 block uppercase tracking-wider font-bold">Drink Mix (scoop)</span>
                   <div className="flex gap-1">
@@ -556,41 +570,54 @@ export default function NutritionCalculator() {
                 </div>
               )}
 
-              {(bikeFuelType === 'bars' || runFuelType === 'bars') && (
-                <div className="flex-1 min-w-[120px]">
+              {showBars && (
+                <div className="flex-1 min-w-[180px]">
                   <span className="text-xs text-neutral-500 mb-2 block uppercase tracking-wider font-bold">Bar / Solid</span>
-                  <span className="text-[9px] text-amber-400/70 font-bold uppercase block mb-0.5 text-center">Carbs</span>
-                  <div className="relative w-full">
-                    <input type="number" aria-label="Carbohydrates per bar" min={0} value={carbsPerBar} onChange={e => setCarbsPerBar(nonNegative(Number(e.target.value), 10000))} className="w-full bg-black border border-neutral-800 rounded-lg px-2 h-9 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
-                    <span className="absolute right-3 top-2 text-[10px] text-neutral-400 font-mono pointer-events-none">g</span>
+                  <div className="flex gap-1">
+                    <div className="w-1/3">
+                      <span className="text-[9px] text-amber-400/70 font-bold uppercase block mb-0.5 text-center">Carbs</span>
+                      <div className="relative">
+                        <input type="number" aria-label="Carbohydrates per bar" min={0} value={carbsPerBar} onChange={e => setCarbsPerBar(nonNegative(Number(e.target.value), 10000))} className="w-full bg-black border border-neutral-800 rounded-lg px-1 pr-3 h-9 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                        <span className="absolute right-1.5 top-2 text-[10px] text-neutral-400 font-mono pointer-events-none">g</span>
+                      </div>
+                    </div>
+                    <div className="w-1/3">
+                      <span className="text-[9px] text-rose-400/70 font-bold uppercase block mb-0.5 text-center">Sodium</span>
+                      <div className="relative">
+                        <input type="number" aria-label="Sodium per bar" min={0} max={10000} value={sodiumPerBar} onChange={e => setSodiumPerBar(nonNegative(Number(e.target.value), 10000))} className="w-full bg-black border border-neutral-800 rounded-lg px-1 pr-4 h-9 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                        <span className="absolute right-1.5 top-2 text-[10px] text-neutral-400 font-mono pointer-events-none">mg</span>
+                      </div>
+                    </div>
+                    <div className="w-1/3">
+                      <span className="text-[9px] text-green-400/70 font-bold uppercase block mb-0.5 text-center">Caffeine</span>
+                      <div className="relative">
+                        <input type="number" aria-label="Caffeine per bar" min={0} max={1000} disabled={!useCaffeine} value={caffeinePerBar} onChange={e => setCaffeinePerBar(nonNegative(Number(e.target.value), 1000))} className="w-full bg-black border border-neutral-800 rounded-lg px-1 pr-5 h-9 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                        <span className="absolute right-1.5 top-2 text-[10px] text-neutral-400 font-mono pointer-events-none">mg</span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
 
-              <div className="flex-1 min-w-[120px]">
+              <div className="flex-1 min-w-[120px] sm:max-w-[150px]">
                 <span className="text-xs text-neutral-400 mb-2 block uppercase tracking-wider font-bold">Salt Cap</span>
                 <span className="text-[9px] text-rose-400/70 font-bold uppercase block mb-0.5 text-center">Sodium</span>
                 <div className="relative w-full">
-                  <input type="number" aria-label="Sodium per salt capsule" min={0} value={sodiumPerCap} onChange={e => setSodiumPerCap(nonNegative(Number(e.target.value), 10000))} className="w-full bg-black border border-neutral-800 rounded-lg px-2 h-9 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
-                  <span className="absolute right-3 top-2 text-[10px] text-neutral-400 font-mono pointer-events-none">mg</span>
+                  <input type="number" aria-label="Sodium per salt capsule" min={0} value={sodiumPerCap} onChange={e => setSodiumPerCap(nonNegative(Number(e.target.value), 10000))} className="w-full bg-black border border-neutral-800 rounded-lg px-2 pr-7 h-9 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
+                  <span className="absolute right-2.5 top-2 text-[10px] text-neutral-400 font-mono pointer-events-none">mg</span>
                 </div>
               </div>
             </div>
           </div>
 
-          {(bikeFuelType === 'bars' || runFuelType === 'bars') && <div className="flex flex-wrap gap-4 text-sm text-neutral-400">
-        <label>Bar sodium (mg)<input aria-label="Sodium per bar" type="number" min="0" max="10000" value={sodiumPerBar} onChange={e => setSodiumPerBar(nonNegative(Number(e.target.value), 10000))} className="block bg-black border border-neutral-700 p-2" /></label>
-        {useCaffeine && <label>Bar caffeine (mg)<input aria-label="Caffeine per bar" type="number" min="0" max="1000" value={caffeinePerBar} onChange={e => setCaffeinePerBar(nonNegative(Number(e.target.value), 1000))} className="block bg-black border border-neutral-700 p-2" /></label>}
-      </div>}
-
           {/* Run caffeinated gel pattern */}
-          {useCaffeine && plan.some(l => l.name === 'Run' && l.canFuel) && runFuelType === 'gels' && (
-            <div className="pt-6 border-t border-neutral-800/50">
+          {useCaffeine && hasRun && runFuelType === 'gels' && (
+            <div className="pt-6 mt-6 border-t border-neutral-800/50">
               <label className="block text-xs font-bold uppercase tracking-widest text-neutral-400 mb-3">Run Caffeinated Gel Strategy</label>
-              <div className="flex gap-1 h-10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {([['none', 'No Caf Gels'], ['first_half', 'First Half'], ['alternate', 'Alternate'], ['all', 'All Caffeinated']] as [CafGelPattern, string][]).map(([k, v]) => (
                   <button key={k} onClick={() => setRunCafGelPattern(k)}
-                    className={`flex-1 text-xs font-bold uppercase tracking-widest rounded-lg transition-all border ${runCafGelPattern === k ? 'bg-green-500/20 border-green-500/50 text-green-400' : 'bg-black/40 border-neutral-800 text-neutral-500 hover:border-neutral-600'}`}>
+                    className={`py-2.5 px-2 text-xs font-bold uppercase tracking-wider rounded-lg transition-all border leading-tight ${runCafGelPattern === k ? 'bg-green-500/20 border-green-500/50 text-green-400' : 'bg-black/40 border-neutral-800 text-neutral-500 hover:border-neutral-600'}`}>
                     {v}
                   </button>
                 ))}

@@ -10,13 +10,13 @@ const button = 'inline-flex min-h-12 items-center justify-center gap-2 rounded-l
 const chip = (active: boolean) => `rounded-lg border px-3 py-2 text-xs font-semibold transition ${active ? 'border-brand bg-brand/15 text-brand' : 'border-white/15 text-slate-300 hover:border-white/35'}`;
 
 export default function ShareWorkout({
-  a, title, setTitle, options, setOptions, exporting, canShare, hasFitBytes, notice,
+  a, title, setTitle, options, setOptions, exporting, canShare, hasFitBytes, notice, copiedKey,
   onImage, onShare, onCopy, onFit, onJson, onBackground, onClearBackground,
 }: {
   a: Analysis; title: string; setTitle: (value: string) => void;
   options: Required<Omit<CardOptions, 'backgroundUrl'>> & { backgroundUrl: string | null };
   setOptions: (next: (prev: Required<Omit<CardOptions, 'backgroundUrl'>> & { backgroundUrl: string | null }) => Required<Omit<CardOptions, 'backgroundUrl'>> & { backgroundUrl: string | null }) => void;
-  exporting: boolean; canShare: boolean; hasFitBytes: boolean; notice?: string;
+  exporting: boolean; canShare: boolean; hasFitBytes: boolean; notice?: string; copiedKey?: 'title' | 'description' | null;
   onImage: () => void; onShare: () => void; onCopy: (value: string, label: string) => void;
   onFit: () => void; onJson: () => void; onBackground: (file: File | undefined) => void; onClearBackground: () => void;
 }) {
@@ -94,10 +94,10 @@ export default function ShareWorkout({
         {notice && <p aria-hidden="true" className="mb-5 rounded-lg border border-brand/25 bg-brand/5 p-3.5 text-sm text-brand">{notice}</p>}
         <label htmlFor="workout-title" className="mb-2 block text-sm text-slate-400">Activity title</label>
         <input id="workout-title" value={title} maxLength={200} onChange={e => setTitle(e.target.value)} onBlur={() => setTitle(brandedTitle(title))} className="mb-4 w-full rounded-lg border border-white/20 bg-black p-3 text-base focus:outline-brand" />
-        <button className={button} onClick={() => onCopy(brandedTitle(title), 'Title')}><Copy size={17} />Copy title</button>
+        <button className={`${button} ${copiedKey === 'title' ? '!border-brand !text-brand' : ''}`} onClick={() => onCopy(brandedTitle(title), 'Title')}><Copy size={17} />{copiedKey === 'title' ? 'Title copied ✓' : 'Copy title'}</button>
         <label htmlFor="strava-text" className="mb-2 mt-7 block text-sm text-slate-400">Description · all recorded stations</label>
         <textarea id="strava-text" readOnly value={stravaDescription({ ...a, title: brandedTitle(title) }, descOpts)} rows={9} className="mb-4 w-full rounded-lg border border-white/15 bg-black p-4 text-sm leading-relaxed text-slate-300" />
-        <button className={button} onClick={() => onCopy(stravaDescription({ ...a, title: brandedTitle(title) }, descOpts), 'Description')}><Copy size={17} />Copy description</button>
+        <button className={`${button} ${copiedKey === 'description' ? '!border-brand !text-brand' : ''}`} onClick={() => onCopy(stravaDescription({ ...a, title: brandedTitle(title) }, descOpts), 'Description')}><Copy size={17} />{copiedKey === 'description' ? 'Description copied ✓' : 'Copy description'}</button>
       </div>
       <div className={panel}>
         <h3 className="mb-5 text-xl font-semibold">Publish it your way.</h3>

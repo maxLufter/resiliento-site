@@ -83,7 +83,7 @@ export default function RootLayout({
         <OrganizationJsonLd />
         <WebSiteJsonLd />
       </head>
-      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-brand selection:text-black">
+      <body className="min-h-full flex flex-col bg-background text-foreground selection:bg-brand selection:text-black overflow-x-clip">
         <div className="fixed inset-0 bg-noise -z-10" />
         <Navigation />
         <main className="flex-1 relative z-10">{children}</main>

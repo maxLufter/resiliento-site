@@ -5,21 +5,56 @@ import { heartRateZones } from '@/lib/calculators';
 
 export default function HRZonesCalculator() {
   const [lthr, setLthr] = useState<number>(165);
-
   const [sport, setSport] = useState<'running' | 'cycling'>('running');
+  const [copied, setCopied] = useState(false);
   const zones = heartRateZones(lthr, sport);
+
+  async function copyZones() {
+    if (!zones.length) return;
+    const lines = [
+      `LTHR Heart Rate Zones (${sport === 'running' ? 'Running' : 'Cycling'} · Joe Friel · LTHR ${lthr} bpm)`,
+      ...zones.map(z => {
+        const range = z.min === null ? `≤ ${z.max} bpm` : z.max === null ? `≥ ${z.min} bpm` : `${z.min}–${z.max} bpm`;
+        return `${z.zone} — ${z.name} (${z.pct} LTHR): ${range}`;
+      }),
+      '',
+      'Calculated at https://resiliento.app/tools/hr-zones-calculator',
+    ];
+    try {
+      await navigator.clipboard.writeText(lines.join('\n'));
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setCopied(false);
+    }
+  }
 
   return (
     <div className="max-w-3xl mx-auto font-inter">
       {/* Input Section */}
       <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-6 shadow-2xl mb-8">
-        <h2 className="text-xl font-bold text-white mb-6 tracking-tight">Heart Rate Profile</h2>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <h2 className="text-xl font-bold text-white tracking-tight">Heart Rate Profile</h2>
+          <div className="inline-flex rounded-lg border border-neutral-800 bg-black/60 p-1" role="group" aria-label="Heart rate zone sport">
+            {(['running', 'cycling'] as const).map(option => {
+              const active = sport === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setSport(option)}
+                  className={`rounded-md px-4 py-1.5 text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer ${
+                    active ? 'bg-brand text-black' : 'text-neutral-400 hover:text-white'
+                  }`}
+                >
+                  {option === 'running' ? 'Running' : 'Cycling'}
+                </button>
+              );
+            })}
+          </div>
+        </div>
 
-        <label className="block text-sm text-neutral-300 mb-4">Sport
-          <select aria-label="Heart rate zone sport" value={sport} onChange={e => setSport(e.target.value as 'running' | 'cycling')} className="ml-4 bg-black border border-neutral-700 p-2 rounded">
-            <option value="running">Running</option><option value="cycling">Cycling</option>
-          </select>
-        </label>
         <div className="p-6 bg-black/40 rounded-xl border border-neutral-800/50">
           <label className="block text-[10px] font-bold uppercase tracking-widest text-brand mb-2">Lactate Threshold HR (LTHR)</label>
           <div className="relative max-w-sm">
@@ -44,9 +79,24 @@ export default function HRZonesCalculator() {
 
       {/* Output Zones Section */}
       <div className="bg-neutral-900 border border-neutral-800 rounded-2xl overflow-hidden shadow-2xl">
-        <div className="px-6 py-4 bg-black/40 border-b border-neutral-800 flex justify-between items-center">
-          <h3 className="text-sm font-bold text-white uppercase tracking-widest">Calculated Training Zones</h3>
-          <span className="text-xs text-brand font-mono font-bold">FRIEL / {sport.toUpperCase()}</span>
+        <div className="px-6 py-4 bg-black/40 border-b border-neutral-800 flex flex-wrap justify-between items-center gap-3">
+          <div className="flex items-center gap-3">
+            <h3 className="text-sm font-bold text-white uppercase tracking-widest">Calculated Training Zones</h3>
+            <span className="text-xs text-brand font-mono font-bold">FRIEL / {sport.toUpperCase()}</span>
+          </div>
+          {zones.length > 0 && (
+            <button
+              type="button"
+              onClick={() => void copyZones()}
+              className={`rounded-lg border px-3 py-1.5 text-xs font-semibold uppercase tracking-wider transition-colors cursor-pointer ${
+                copied
+                  ? 'border-brand bg-brand/15 text-brand'
+                  : 'border-white/15 bg-black/50 text-slate-300 hover:border-brand/60 hover:text-brand'
+              }`}
+            >
+              {copied ? 'Copied ✓' : 'Copy zones'}
+            </button>
+          )}
         </div>
         
         <div className="divide-y divide-neutral-800/30">
@@ -71,11 +121,16 @@ export default function HRZonesCalculator() {
                 {/* Left Colored Indicator Bar */}
                 <div className={`absolute left-0 top-0 bottom-0 w-1 ${barColor} opacity-50 group-hover:opacity-100 transition-opacity`}></div>
                 
-                {/* Zone Name & Badge */}
+                {/* Zone Name, Badge & %LTHR */}
                 <div className="w-full sm:w-1/3 flex flex-col gap-1 pl-2">
-                  <span className={`self-start text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm border ${badgeColor}`}>
-                    {z.zone}
-                  </span>
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className={`self-start text-[10px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-sm border ${badgeColor}`}>
+                      {z.zone}
+                    </span>
+                    <span className="text-[11px] font-mono text-neutral-400">
+                      {z.pct} LTHR
+                    </span>
+                  </div>
                   <span className="text-sm font-bold text-white tracking-tight">{z.name}</span>
                 </div>
                 

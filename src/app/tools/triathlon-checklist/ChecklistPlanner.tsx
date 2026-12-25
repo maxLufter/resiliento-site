@@ -391,24 +391,24 @@ export default function ChecklistPlanner() {
 
       {/* Progress Bar */}
       <div className="bg-neutral-900 border border-neutral-800 rounded-2xl p-5 shadow-2xl mb-6">
-        <div className="flex justify-between items-center mb-3">
+        <div className="flex flex-wrap justify-between items-center gap-x-4 gap-y-2 mb-3">
           <div className="flex items-center gap-3">
-            <span className="text-sm font-bold text-white font-mono">{totalChecked} / {totalVisible}</span>
-            <span className="text-[10px] uppercase tracking-widest text-neutral-500">items packed</span>
+            <span className="text-sm font-bold text-white font-mono whitespace-nowrap">{totalChecked} / {totalVisible}</span>
+            <span className="text-[10px] uppercase tracking-widest text-neutral-500 whitespace-nowrap">items packed</span>
           </div>
-          <div className="flex items-center gap-4">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className={`text-sm font-bold font-mono ${progressPct === 100 ? 'text-green-400' : 'text-brand'}`}>{progressPct}%</span>
             {hiddenItems.size > 0 && (
               <button
                 onClick={resetHiddenItems}
-                className="text-[10px] uppercase tracking-widest text-neutral-600 hover:text-neutral-300 transition-colors mr-2"
+                className="text-[10px] uppercase tracking-widest text-neutral-500 hover:text-neutral-200 transition-colors whitespace-nowrap"
               >
                 Restore Hidden ({hiddenItems.size})
               </button>
             )}
             <button
               onClick={resetChecklist}
-              className="text-[10px] uppercase tracking-widest text-neutral-600 hover:text-red-400 transition-colors"
+              className="text-[10px] uppercase tracking-widest text-neutral-500 hover:text-red-400 transition-colors whitespace-nowrap"
             >
               Reset
             </button>
@@ -522,7 +522,7 @@ export default function ChecklistPlanner() {
                         {/* Hide button */}
                         <button
                           onClick={(e) => hideItem(item.id, e)}
-                          className="opacity-0 group-hover:opacity-100 text-neutral-600 hover:text-red-400 transition-all text-xs flex-shrink-0 ml-1"
+                          className="opacity-60 hover:opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-visible:opacity-100 text-neutral-400 hover:text-red-400 transition-all text-xs flex-shrink-0 ml-1 p-1"
                           aria-label="Remove item"
                           title="Remove item from list"
                         >
