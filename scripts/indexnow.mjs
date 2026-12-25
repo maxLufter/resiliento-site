@@ -13,14 +13,18 @@ const KEY_LOCATION = `https://${HOST}/${KEY}.txt`;
 
 const URLS = [
   `https://${HOST}`,
+  `https://${HOST}/ai-training-coach`,
+  `https://${HOST}/season-planner`,
   `https://${HOST}/waitlist`,
   `https://${HOST}/hybrid-training-engine`,
   `https://${HOST}/adaptive-training-planner`,
   `https://${HOST}/mobility-for-hybrid-athletes`,
   `https://${HOST}/hyrox`,
+  `https://${HOST}/hyrox-tracker`,
   `https://${HOST}/triathlon`,
   `https://${HOST}/running`,
   `https://${HOST}/tools`,
+  `https://${HOST}/tools/fit-analyzer`,
   ...toolCatalog.map(tool => `https://${HOST}/tools/${tool.slug}`),
   `https://${HOST}/guides/hyrox-world-triathlon`,
 ];

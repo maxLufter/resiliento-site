@@ -3,15 +3,15 @@ import { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   const today = '2026-11-04';
   const toolsUpdate = '2026-11-05';
-  const landingUpdate = '2026-05-15';
+  const releaseDate = '2026-12-25';
   const staticDate = '2025-12-01';
 
   return [
-    { url: 'https://resiliento.app/tools/fit-analyzer', lastModified: '2026-11-25', changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://resiliento.app/tools/fit-analyzer', lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://resiliento.app/guides/hyrox-world-triathlon', lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
     {
       url: 'https://resiliento.app',
-      lastModified: '2026-12-18',
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 1,
     },
@@ -29,43 +29,43 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://resiliento.app/waitlist',
-      lastModified: today,
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: 'https://resiliento.app/hybrid-training-engine',
-      lastModified: landingUpdate,
+      lastModified: releaseDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: 'https://resiliento.app/adaptive-training-planner',
-      lastModified: landingUpdate,
+      lastModified: releaseDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: 'https://resiliento.app/mobility-for-hybrid-athletes',
-      lastModified: '2026-12-18',
+      lastModified: releaseDate,
       changeFrequency: 'monthly',
       priority: 0.7,
     },
     {
       url: 'https://resiliento.app/hyrox',
-      lastModified: '2026-12-18',
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: 'https://resiliento.app/triathlon',
-      lastModified: '2026-12-18',
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
     {
       url: 'https://resiliento.app/running',
-      lastModified: '2026-12-18',
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.9,
     },
@@ -83,12 +83,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://resiliento.app/hyrox-tracker',
+      lastModified: releaseDate,
       changeFrequency: 'monthly',
       priority: 0.8,
     },
     {
       url: 'https://resiliento.app/tools',
-      lastModified: toolsUpdate,
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -112,7 +113,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://resiliento.app/tools/hyrox-pace-calculator',
-      lastModified: '2026-12-03',
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
@@ -136,13 +137,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: 'https://resiliento.app/tools/race-nutrition-calculator',
-      lastModified: toolsUpdate,
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },
     {
       url: 'https://resiliento.app/tools/hr-zones-calculator',
-      lastModified: toolsUpdate,
+      lastModified: releaseDate,
       changeFrequency: 'weekly',
       priority: 0.8,
     },

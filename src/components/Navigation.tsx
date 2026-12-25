@@ -2,12 +2,10 @@ import Link from "next/link";
 import Image from "next/image";
 
 const NAV_LINKS = [
-  { href: "/hyrox-tracker", label: "Garmin App", highlight: true },
-  { href: "/#coach", label: "AI Coach", highlight: false },
-  { href: "/#season", label: "Season", highlight: false },
-  { href: "/#analytics", label: "Analytics", highlight: false },
-  { href: "/#studio", label: "Studio", highlight: false },
+  { href: "/ai-training-coach", label: "AI Coach", highlight: false },
+  { href: "/season-planner", label: "Season", highlight: false },
   { href: "/tools", label: "Free Tools", highlight: false },
+  { href: "/hyrox-tracker", label: "Garmin App", highlight: true },
 ];
 
 export function Navigation() {
@@ -31,7 +29,7 @@ export function Navigation() {
           </Link>
         </div>
 
-        <nav className="hidden lg:flex items-center gap-6 xl:gap-10 text-[11px] font-mono tracking-[0.26em] text-slate-500 uppercase">
+        <nav className="hidden lg:flex items-center gap-8 xl:gap-10 text-[11px] font-mono tracking-[0.26em] text-slate-400 uppercase">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -50,24 +48,24 @@ export function Navigation() {
         <div className="flex items-center">
           <Link
             href="/waitlist"
-            className="group flex items-center gap-2 border border-border bg-black hover:border-brand px-4 py-2 sm:px-6 sm:py-3 text-[10px] sm:text-[11px] font-mono tracking-[0.2em] uppercase text-white hover:text-brand transition-colors"
+            className="group flex items-center gap-2 border border-brand bg-brand/15 hover:bg-brand px-4 py-2 sm:px-6 sm:py-3 text-[10px] sm:text-[11px] font-mono font-semibold tracking-[0.2em] uppercase text-brand hover:text-black transition-colors"
           >
             <span>Waitlist</span>
           </Link>
         </div>
       </div>
 
-      {/* Mobile Nav Row */}
-      <div className="lg:hidden border-t border-white/5 bg-black/40 backdrop-blur-md">
-        <nav className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 px-4 py-2.5 text-[9px] font-mono tracking-[0.18em] text-slate-400 uppercase">
+      {/* Single-row Mobile Nav */}
+      <div className="lg:hidden border-t border-white/5 bg-black/60 backdrop-blur-md">
+        <nav className="flex items-center justify-center gap-x-4 px-3 py-2 text-[9px] font-mono tracking-[0.16em] text-slate-400 uppercase overflow-x-auto">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={
                 item.highlight
-                  ? "text-[#FFED00]/90 hover:text-[#FFED00] transition-colors whitespace-nowrap"
-                  : "hover:text-brand transition-colors whitespace-nowrap"
+                  ? "text-[#FFED00]/90 hover:text-[#FFED00] transition-colors whitespace-nowrap shrink-0"
+                  : "hover:text-brand transition-colors whitespace-nowrap shrink-0"
               }
             >
               {item.label}

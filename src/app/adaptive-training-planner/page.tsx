@@ -5,10 +5,18 @@ import { SoftwareApplicationJsonLd, FAQJsonLd } from "@/components/StructuredDat
 export const metadata = {
   title: "Adaptive Training Planner Algorithm",
   description: "Adaptive training planner that reschedules missed workouts and compresses sessions when time is short. No more anxiety from broken static plans.",
+  alternates: { canonical: "/adaptive-training-planner" },
   openGraph: {
     title: "Adaptive Training Planner Algorithm",
     description: "Adaptive training planner that reschedules missed workouts and compresses sessions when time is short. No more anxiety from broken static plans.",
     url: "https://resiliento.app/adaptive-training-planner",
+    images: ["/og-image.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Adaptive Training Planner Algorithm",
+    description: "Adaptive training planner that reschedules missed workouts and compresses sessions when time is short. No more anxiety from broken static plans.",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -48,6 +56,14 @@ export default function AdaptiveTrainingPlannerPage() {
             <p className="text-xl sm:text-2xl text-slate-400 leading-[1.6] font-light max-w-3xl">
               Real life disrupts ideal schedules. Trying to perfectly execute a rigid 16-week template usually leads to acute injury or systemic burnout. Here is how dynamic algorithmic adaptation overrules arbitrary calendars.
             </p>
+            <div className="mt-8 flex flex-wrap gap-6">
+              <Link href="/ai-training-coach" className="text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors">
+                See the AI Training Coach →
+              </Link>
+              <Link href="/season-planner" className="text-xs font-mono uppercase tracking-[0.22em] text-slate-300 hover:text-brand transition-colors">
+                Explore the Season Planner →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -110,26 +126,34 @@ export default function AdaptiveTrainingPlannerPage() {
       </section>
 
       {/* Visual Proof / UI Context */}
-      <section className="py-24 border-b border-border bg-black overflow-hidden hidden md:block">
+      <section className="py-24 border-b border-border bg-black overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-12 gap-16 items-center">
-             <div className="lg:col-span-7 relative z-10">
-               {/* Decorative elements behind image */}
-              <div className="absolute inset-0 bg-gradient-to-r from-brand/20 to-transparent blur-3xl opacity-20 -z-10 -translate-x-10 translate-y-10"></div>
-              <div className="bg-[#050505] border border-border p-2 sm:p-4 rounded-xl shadow-2xl">
-                <img src="/screenshots/calendar.png" alt="Adaptive tactical calendar showing dynamic rescheduling of a missed training session." className="w-full h-auto rounded-lg border border-border/30" />
+            <div className="lg:col-span-5 flex justify-center relative z-10">
+              <div className="w-full max-w-[300px] rounded-[2.5rem] border border-white/10 bg-black p-2 shadow-2xl shadow-brand/10">
+                <Image
+                  src="/screenshots/app/ask-coach.png"
+                  alt="Resiliento AI coach screen allowing athletes to adjust their training week and preview changes before applying."
+                  width={393}
+                  height={852}
+                  sizes="300px"
+                  className="h-auto w-full rounded-[2rem]"
+                />
               </div>
             </div>
-             <div className="lg:col-span-5 relative z-10">
-              <h2 className="text-3xl font-bold text-white uppercase mb-6 tracking-tight">Tactical Schedule UI</h2>
+            <div className="lg:col-span-7 relative z-10">
+              <h2 className="text-3xl font-bold text-white uppercase mb-6 tracking-tight">Adjust Your Week With a Preview</h2>
               <p className="text-slate-400 font-light leading-relaxed mb-6">
-                The calendar in RESILIENTO is not a static PDF. It is a live calculation. When a session is missed, or a day is marked as &quot;Low Readiness,&quot; the interface instantly rebuilds the remainder of the week&apos;s tactical grid to safely absorb the disruption. 
+                The calendar in RESILIENTO is not a static PDF. When a session is missed or time gets cut short, tell your AI coach what changed and review the proposed schedule updates before applying them to your week.
               </p>
-              <ul className="space-y-3 font-mono text-[10px] tracking-widest uppercase text-slate-500">
-                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Automatic CSS Volume Redistribution</li>
-                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Conflict Avoidance Mechanics</li>
-                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Acute/Chronic Load Preservation</li>
+              <ul className="space-y-3 font-mono text-[10px] tracking-widest uppercase text-slate-500 mb-8">
+                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Quick Scenario Chips &amp; Plain-Language Requests</li>
+                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Preview Proposed Swaps Before Saving</li>
+                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Connected to Your Multi-Race Season</li>
               </ul>
+              <Link href="/ai-training-coach" className="text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors">
+                How the AI Coach works →
+              </Link>
             </div>
           </div>
         </div>

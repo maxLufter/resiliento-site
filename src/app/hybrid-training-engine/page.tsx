@@ -5,10 +5,18 @@ import { SoftwareApplicationJsonLd, FAQJsonLd } from "@/components/StructuredDat
 export const metadata = {
   title: "Hybrid Training Engine Architecture",
   description: "Why fragmented training apps fail hybrid athletes and how a unified engine coordinates endurance, strength, and recovery in one macrocycle.",
+  alternates: { canonical: "/hybrid-training-engine" },
   openGraph: {
     title: "Hybrid Training Engine Architecture",
     description: "Why fragmented training apps fail hybrid athletes and how a unified engine coordinates endurance, strength, and recovery in one macrocycle.",
     url: "https://resiliento.app/hybrid-training-engine",
+    images: ["/og-image.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hybrid Training Engine Architecture",
+    description: "Why fragmented training apps fail hybrid athletes and how a unified engine coordinates endurance, strength, and recovery in one macrocycle.",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -48,6 +56,14 @@ export default function HybridTrainingEnginePage() {
             <p className="text-xl sm:text-2xl text-slate-400 leading-[1.6] font-light max-w-3xl">
               When software treats strength, endurance, and systemic recovery as parallel universes, your body pays the toll. Here is why fragmentation breaks athletes—and what structural integration actually solves.
             </p>
+            <div className="mt-8 flex flex-wrap gap-6">
+              <Link href="/ai-training-coach" className="text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors">
+                See the AI Training Coach →
+              </Link>
+              <Link href="/season-planner" className="text-xs font-mono uppercase tracking-[0.22em] text-slate-300 hover:text-brand transition-colors">
+                Explore the Season Planner →
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -184,25 +200,33 @@ export default function HybridTrainingEnginePage() {
       </section>
 
       {/* Visual Proof / UI Context */}
-      <section className="py-24 border-b border-border bg-surface overflow-hidden hidden md:block">
+      <section className="py-24 border-b border-border bg-surface overflow-hidden">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-16 items-center">
-             <div className="lg:col-span-5 relative z-10">
-              <h2 className="text-3xl font-bold text-white uppercase mb-6 tracking-tight">Command Center Clarity</h2>
+          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+            <div className="lg:col-span-5 relative z-10">
+              <h2 className="text-3xl font-bold text-white uppercase mb-6 tracking-tight">One Season, Every Discipline</h2>
               <p className="text-slate-400 font-light leading-relaxed mb-6">
-                A hybrid engine lives and dies by its interface. The RESILIENTO dashboard synthesizes the chaotic data of concurrent training into a single, decisive output stream: Fitness (CTL), Fatigue (ATL), and Form (TSB) mapped perfectly against your upcoming race targets.
+                The RESILIENTO season view keeps swim, bike, run, and strength in the same weekly volume chart—mapped directly to your A and B races, build weeks, taper, and recovery.
               </p>
-              <ul className="space-y-3 font-mono text-[10px] tracking-widest uppercase text-slate-500">
-                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Continuous Load Tracking</li>
-                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Multi-Discipline Aggregation</li>
-                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Physiological Forecasting</li>
+              <ul className="space-y-3 font-mono text-[10px] tracking-widest uppercase text-slate-500 mb-8">
+                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Swim, Bike, Run &amp; Strength Together</li>
+                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> A-Race &amp; B-Race Timeline Anchors</li>
+                <li className="flex items-center gap-3"><span className="w-1 h-1 bg-brand rounded-full"></span> Synced Workout &amp; Zone Analytics</li>
               </ul>
+              <Link href="/season-planner" className="text-xs font-mono uppercase tracking-[0.22em] text-brand hover:text-white transition-colors">
+                Explore the Season Planner →
+              </Link>
             </div>
             <div className="lg:col-span-7 relative">
-              {/* Decorative elements behind image */}
-              <div className="absolute inset-0 bg-gradient-to-r from-brand/20 to-transparent blur-3xl opacity-20 -z-10 translate-x-10 translate-y-10"></div>
-              <div className="bg-[#050505] border border-border p-2 sm:p-4 rounded-xl shadow-2xl">
-                <img src="/screenshots/dashboard.png" alt="RESILIENTO engine dashboard displaying aggregated acute and chronic workload ratios for concurrent training." className="w-full h-auto rounded-lg border border-border/30" />
+              <div className="rounded-2xl border border-white/10 bg-[#050B14] p-2 sm:p-3 shadow-2xl shadow-brand/10">
+                <Image
+                  src="/screenshots/app/season-desktop.png"
+                  alt="RESILIENTO annual season volume chart balancing swim, bike, run, and strength around A and B races."
+                  width={1440}
+                  height={940}
+                  sizes="(max-width: 1024px) 92vw, 680px"
+                  className="h-auto w-full rounded-xl border border-white/5"
+                />
               </div>
             </div>
           </div>

@@ -1,7 +1,7 @@
 "use server";
 import { createHash } from 'node:crypto';
 import { Resend } from 'resend';
-import { deliverWaitlist, validateWaitlist } from '@/lib/waitlist';
+import { deliverWaitlist, normalizeWaitlistSource, validateWaitlist } from '@/lib/waitlist';
 import { isToolSlug } from '@/lib/tool-catalog';
 
 export async function joinWaitlist(formData: FormData) {
@@ -10,7 +10,7 @@ export async function joinWaitlist(formData: FormData) {
   if (parsed.error || !parsed.lead) return { success: false, error: parsed.error };
   if (!process.env.RESEND_API_KEY) return { success: false, error: 'Signup is temporarily unavailable. Please try again later.' };
   const lead = parsed.lead;
-  if (!isToolSlug(lead.source) && !['/', '/waitlist', '/hyrox', '/triathlon', '/running', '/adaptive-training-planner', '/hybrid-training-engine', '/mobility-for-hybrid-athletes'].includes(lead.source)) lead.source = 'unknown';
+  lead.source = normalizeWaitlistSource(lead.source, isToolSlug);
   const key = createHash('sha256').update(JSON.stringify(lead)).digest('hex');
   const resend = new Resend(process.env.RESEND_API_KEY);
   return deliverWaitlist(lead, (mail, options) => resend.emails.send(mail, options), key);

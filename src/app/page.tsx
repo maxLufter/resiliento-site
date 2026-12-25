@@ -249,12 +249,12 @@ export default function Home() {
             <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-4 sm:gap-6">
               <Link
                 href="#waitlist"
-                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand/10 px-8 py-4 hover:bg-brand transition-colors"
+                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand px-8 py-4 hover:bg-brand-hover transition-colors"
               >
-                <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-white group-hover:text-black">
+                <span className="text-[12px] font-bold uppercase tracking-[0.2em] text-black">
                   Join the waitlist
                 </span>
-                <span className="ml-4 text-brand group-hover:text-black transform group-hover:translate-x-1 transition-all">
+                <span className="ml-4 font-bold text-black transform group-hover:translate-x-1 transition-all">
                   →
                 </span>
               </Link>
@@ -306,6 +306,52 @@ export default function Home() {
                   />
                 </div>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Live Free Tools Quick Strip */}
+      <section aria-label="Free tools available now" className="border-b border-border bg-[#040706] py-6 sm:py-8">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+            <div className="shrink-0">
+              <p className="text-[10px] font-mono uppercase tracking-[0.24em] text-brand">
+                Live now · No signup
+              </p>
+              <p className="mt-1 text-sm font-semibold text-white">
+                Free tools &amp; Garmin app
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 flex-1 lg:max-w-4xl">
+              <Link
+                href="/tools/hyrox-pace-calculator"
+                className="rounded-lg border border-white/10 bg-black/70 px-4 py-3 text-sm font-medium text-white hover:border-brand/60 hover:text-brand transition-colors flex items-center justify-between gap-2"
+              >
+                <span>HYROX Pace Calculator</span>
+                <span className="text-brand text-xs">→</span>
+              </Link>
+              <Link
+                href="/tools/fit-analyzer"
+                className="rounded-lg border border-white/10 bg-black/70 px-4 py-3 text-sm font-medium text-white hover:border-brand/60 hover:text-brand transition-colors flex items-center justify-between gap-2"
+              >
+                <span>FIT &amp; Strava Card</span>
+                <span className="text-brand text-xs">→</span>
+              </Link>
+              <Link
+                href="/hyrox-tracker"
+                className="rounded-lg border border-[#FFED00]/25 bg-black/70 px-4 py-3 text-sm font-medium text-[#FFED00] hover:border-[#FFED00]/60 transition-colors flex items-center justify-between gap-2"
+              >
+                <span>Garmin Watch App</span>
+                <span className="text-xs">→</span>
+              </Link>
+              <Link
+                href="/tools"
+                className="rounded-lg border border-white/10 bg-black/70 px-4 py-3 text-sm font-medium text-slate-300 hover:border-brand/60 hover:text-brand transition-colors flex items-center justify-between gap-2"
+              >
+                <span>LTHR &amp; Fueling Tools</span>
+                <span className="text-brand text-xs">→</span>
+              </Link>
             </div>
           </div>
         </div>
@@ -669,7 +715,7 @@ export default function Home() {
       </section>
 
       {/* 9. Free Training Tools */}
-      <ToolsSpotlight />
+      <ToolsSpotlight slugs={['hybrid-split-builder', 'hr-zones-calculator', 'race-nutrition-calculator']} />
 
       {/* 10. FAQ Section */}
       <section className="border-b border-border py-20 sm:py-28">

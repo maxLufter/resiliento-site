@@ -25,9 +25,9 @@ export function Footer() {
               Engineering resilience for the hybrid athlete. Systematic planning over chaotic effort.
             </p>
           </div>
-          <div className="mt-16 grid grid-cols-1 sm:grid-cols-3 gap-12 xl:col-span-2 xl:mt-0">
+          <div className="mt-16 grid grid-cols-2 sm:grid-cols-4 gap-10 xl:col-span-2 xl:mt-0">
             <div>
-              <h3 className="text-[10px] font-mono tracking-[0.2em] uppercase text-brand mb-6">Engine</h3>
+              <h3 className="text-[10px] font-mono tracking-[0.2em] uppercase text-brand mb-6">Product</h3>
               <ul role="list" className="space-y-4">
                 <li>
                   <Link href="/ai-training-coach" className="text-sm text-slate-400 hover:text-white transition-colors">
@@ -40,23 +40,54 @@ export function Footer() {
                   </Link>
                 </li>
                 <li>
-                  <Link href="/tools" className="text-sm text-slate-400 hover:text-white transition-colors">
-                    Calculators &amp; Tools
-                  </Link>
-                </li>
-                <li>
                   <Link href="/hybrid-training-engine" className="text-sm text-slate-400 hover:text-white transition-colors">
-                    Theory
+                    Engine Architecture
                   </Link>
                 </li>
                 <li>
                   <Link href="/adaptive-training-planner" className="text-sm text-slate-400 hover:text-white transition-colors">
-                    Adaptation
+                    Adaptive Logic
                   </Link>
                 </li>
                 <li>
                   <Link href="/mobility-for-hybrid-athletes" className="text-sm text-slate-400 hover:text-white transition-colors">
-                    Mobility
+                    Mobility Studio
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-[10px] font-mono tracking-[0.2em] uppercase text-brand mb-6">Free Tools &amp; Garmin</h3>
+              <ul role="list" className="space-y-4">
+                <li>
+                  <Link href="/tools" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    All Free Tools
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/hyrox-tracker" className="text-sm text-[#FFED00]/90 hover:text-[#FFED00] transition-colors">
+                    Garmin HYROX App
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tools/fit-analyzer" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    FIT &amp; Strava Analyzer
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tools/hyrox-pace-calculator" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    HYROX Pace Calculator
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tools/hr-zones-calculator" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    LTHR Zones Calculator
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/tools/race-nutrition-calculator" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    Race Nutrition Calculator
                   </Link>
                 </li>
               </ul>
@@ -85,7 +116,7 @@ export function Footer() {
             
             <div className="space-y-12">
               <div>
-                <h3 className="text-[10px] font-mono tracking-[0.2em] uppercase text-brand mb-6">CommHQ</h3>
+                <h3 className="text-[10px] font-mono tracking-[0.2em] uppercase text-brand mb-6">Early Access</h3>
                 <ul role="list" className="space-y-4">
                   <li>
                     <Link href="/waitlist" className="text-sm text-white hover:text-brand transition-colors flex items-center gap-2 group">
@@ -94,7 +125,7 @@ export function Footer() {
                     </Link>
                   </li>
                   <li className="text-sm text-slate-500 font-mono">
-                    SYS: support@resiliento.app
+                    support@resiliento.app
                   </li>
                 </ul>
               </div>

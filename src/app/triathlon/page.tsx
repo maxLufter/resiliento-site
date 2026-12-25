@@ -7,12 +7,20 @@ import { SoftwareApplicationJsonLd } from "@/components/StructuredData";
 import { AppShowcaseSection } from "@/components/home/AppShowcaseSection";
 
 export const metadata = {
-  title: "Adaptive Triathlon Training Program & Coaching App",
-  description: "Adaptive triathlon training app that coordinates swim, bike, run, and strength into one system. Dynamically adjusts when life disrupts your schedule.",
+  title: "Triathlon Training App & AI Season Planner | Swim, Bike, Run & Strength",
+  description: "Plan your triathlon season around A and B races, balance swim, bike, run, and strength, and ask your AI coach to adjust busy weeks before applying changes.",
+  alternates: { canonical: "/triathlon" },
   openGraph: {
-    title: "Adaptive Triathlon Training Program & Coaching App",
-    description: "Adaptive triathlon training app that coordinates swim, bike, run, and strength into one system. Dynamically adjusts when life disrupts your schedule.",
+    title: "Triathlon Training App & AI Season Planner | Swim, Bike, Run & Strength",
+    description: "Plan your triathlon season around A and B races, balance swim, bike, run, and strength, and ask your AI coach to adjust busy weeks before applying changes.",
     url: "https://resiliento.app/triathlon",
+    images: ["/og-image.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Triathlon Training App & AI Season Planner | Swim, Bike, Run & Strength",
+    description: "Plan your triathlon season around A and B races, balance swim, bike, run, and strength, and ask your AI coach to adjust busy weeks before applying changes.",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -21,34 +29,34 @@ export default function TriathlonPage() {
     <div className="flex flex-col">
       <SoftwareApplicationJsonLd sport="Triathlon" specificDescription="The adaptive triathlon training program that balances swim, bike, run, and heavy strength training simultaneously." />
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col justify-end pb-32 overflow-hidden border-b border-border">
+      <section className="relative pt-36 pb-20 sm:pt-44 sm:pb-24 overflow-hidden border-b border-border">
         <div className="absolute top-1/4 right-[10%] w-[1px] h-screen bg-gradient-to-b from-brand/20 to-transparent transform rotate-45 opacity-50 pointer-events-none" />
         <div className="absolute top-1/3 right-[15%] w-[1px] h-screen bg-gradient-to-b from-brand/20 to-transparent transform rotate-45 opacity-20 pointer-events-none" />
         
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full mt-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="max-w-5xl">
-            <div className="flex items-center gap-4 mb-16">
+            <div className="flex items-center gap-4 mb-10">
               <div className="h-[2px] w-16 bg-brand"></div>
               <span className="text-brand text-[11px] font-mono tracking-[0.3em] uppercase">Free tools live · App waitlist open</span>
             </div>
             
-            <h1 className="text-5xl sm:text-7xl lg:text-[8rem] font-bold tracking-tighter text-white mb-10 leading-[0.9] uppercase">
-              Adaptive <br className="hidden sm:block"/> Triathlon Coaching.
+            <h1 className="text-5xl sm:text-7xl lg:text-[7.25rem] font-bold tracking-tighter text-white mb-8 leading-[0.9] uppercase">
+              Triathlon <br className="hidden sm:block"/> Season &amp; AI Coach.
             </h1>
             
-            <p className="text-lg sm:text-2xl lg:text-3xl text-slate-400 mb-10 sm:mb-16 leading-[1.6] sm:leading-[1.4] max-w-3xl font-light tracking-tight">
-              Swim, Bike, Run, and Heavy Strength. Finally unified into a single intelligent system that adapts when life disrupts your schedule.
+            <p className="text-lg sm:text-2xl lg:text-3xl text-slate-400 mb-10 leading-[1.5] sm:leading-[1.4] max-w-3xl font-light tracking-tight">
+              Swim, bike, run, and strength unified around your A and B races—with an AI coach that previews schedule adjustments when weeks get tight.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center gap-8">
+            <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
               <Link 
                 href="#waitlist" 
-                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand/5 px-8 py-5 w-full sm:w-auto hover:bg-brand transition-colors"
+                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand px-8 py-4 w-full sm:w-auto hover:bg-brand-hover transition-colors"
               >
-                <span className="text-[13px] font-bold tracking-[0.2em] text-white group-hover:text-black uppercase">
+                <span className="text-[13px] font-bold tracking-[0.2em] text-black uppercase">
                   Join Triathlon Waitlist
                 </span>
-                <span className="text-brand group-hover:text-black ml-4 transform group-hover:translate-x-1 transition-all">→</span>
+                <span className="text-black font-bold ml-4 transform group-hover:translate-x-1 transition-all">→</span>
               </Link>
               <Link href="/tools" className="text-brand text-sm font-semibold underline underline-offset-8 hover:text-white transition-colors">Try the free training tools →</Link>
             </div>
@@ -189,10 +197,13 @@ export default function TriathlonPage() {
           <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-brand"></div>
           <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-brand"></div>
           
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white mb-6 uppercase">
-              Secure Access.
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white mb-5 uppercase">
+              Get early access<span className="text-brand">.</span>
             </h2>
+            <p className="text-base sm:text-lg text-slate-400 font-light max-w-xl mx-auto">
+              Resiliento is in closed testing. Join the waitlist to receive an invite as we open spots by sport and training profile.
+            </p>
           </div>
           
           <div className="max-w-2xl mx-auto">

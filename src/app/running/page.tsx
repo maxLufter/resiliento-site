@@ -6,12 +6,20 @@ import { SoftwareApplicationJsonLd } from "@/components/StructuredData";
 import { AppShowcaseSection } from "@/components/home/AppShowcaseSection";
 
 export const metadata = {
-  title: "Adaptive Running Training Program & Plan",
-  description: "Adaptive running plan for athletes who also lift heavy. Algorithmically buffers track sessions from strength days to prevent interference and injury.",
+  title: "Hybrid Running & Strength Training App | AI Running Coach",
+  description: "AI running coach for athletes who also lift. Coordinate track work, marathon mileage, and heavy strength in one calendar—previewing every weekly adjustment.",
+  alternates: { canonical: "/running" },
   openGraph: {
-    title: "Adaptive Running Training Program & Plan",
-    description: "Adaptive running plan for athletes who also lift heavy. Algorithmically buffers track sessions from strength days to prevent interference and injury.",
+    title: "Hybrid Running & Strength Training App | AI Running Coach",
+    description: "AI running coach for athletes who also lift. Coordinate track work, marathon mileage, and heavy strength in one calendar—previewing every weekly adjustment.",
     url: "https://resiliento.app/running",
+    images: ["/og-image.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Hybrid Running & Strength Training App | AI Running Coach",
+    description: "AI running coach for athletes who also lift. Coordinate track work, marathon mileage, and heavy strength in one calendar—previewing every weekly adjustment.",
+    images: ["/og-image.jpg"],
   },
 };
 
@@ -20,34 +28,34 @@ export default function RunningPage() {
     <div className="flex flex-col">
       <SoftwareApplicationJsonLd sport="Running" specificDescription="The adaptive running training program for hybrid athletes who want to run fast and lift heavy." />
       {/* Hero Section */}
-      <section className="relative min-h-screen flex flex-col justify-end pb-32 overflow-hidden border-b border-border">
+      <section className="relative pt-36 pb-20 sm:pt-44 sm:pb-24 overflow-hidden border-b border-border">
         <div className="absolute top-1/4 right-[10%] w-[1px] h-screen bg-gradient-to-b from-brand/20 to-transparent transform rotate-45 opacity-50 pointer-events-none" />
         <div className="absolute top-1/3 right-[15%] w-[1px] h-screen bg-gradient-to-b from-brand/20 to-transparent transform rotate-45 opacity-20 pointer-events-none" />
         
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full mt-32">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 relative z-10 w-full">
           <div className="max-w-5xl">
-            <div className="flex items-center gap-4 mb-16">
+            <div className="flex items-center gap-4 mb-10">
               <div className="h-[2px] w-16 bg-brand"></div>
               <span className="text-brand text-[11px] font-mono tracking-[0.3em] uppercase">Free tools live · App waitlist open</span>
             </div>
             
-            <h1 className="text-5xl sm:text-7xl lg:text-[8rem] font-bold tracking-tighter text-white mb-10 leading-[0.9] uppercase">
+            <h1 className="text-5xl sm:text-7xl lg:text-[7.25rem] font-bold tracking-tighter text-white mb-8 leading-[0.9] uppercase">
               The Hybrid <br className="hidden sm:block"/> Running Plan.
             </h1>
             
-            <p className="text-lg sm:text-2xl lg:text-3xl text-slate-400 mb-10 sm:mb-16 leading-[1.6] sm:leading-[1.4] max-w-3xl font-light tracking-tight">
-              Built for runners who refuse to choose between a 500lb deadlift and a sub-3 marathon. A running program that aggressively models concurrent training interference.
+            <p className="text-lg sm:text-2xl lg:text-3xl text-slate-400 mb-10 leading-[1.5] sm:leading-[1.4] max-w-3xl font-light tracking-tight">
+              Built for runners who refuse to choose between a 500lb deadlift and a sub-3 marathon. A running and strength calendar coordinated around recovery.
             </p>
             
-            <div className="flex flex-col sm:flex-row items-center gap-8">
+            <div className="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
               <Link 
                 href="#waitlist" 
-                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand/5 px-8 py-5 w-full sm:w-auto hover:bg-brand transition-colors"
+                className="group relative inline-flex items-center justify-between border-2 border-brand bg-brand px-8 py-4 w-full sm:w-auto hover:bg-brand-hover transition-colors"
               >
-                <span className="text-[13px] font-bold tracking-[0.2em] text-white group-hover:text-black uppercase">
+                <span className="text-[13px] font-bold tracking-[0.2em] text-black uppercase">
                   Join Waitlist
                 </span>
-                <span className="text-brand group-hover:text-black ml-4 transform group-hover:translate-x-1 transition-all">→</span>
+                <span className="text-black font-bold ml-4 transform group-hover:translate-x-1 transition-all">→</span>
               </Link>
               <Link href="/tools" className="text-brand text-sm font-semibold underline underline-offset-8 hover:text-white transition-colors">Try the free training tools →</Link>
             </div>
@@ -122,16 +130,16 @@ export default function RunningPage() {
                 />
 
                 <ExpandableListItem 
-                  label="Autoregulation"
-                  title="Dynamic Adjustments"
-                  summary="When HRV dips or subjective fatigue spikes, the plan adapts. A 6x800m track session might automatically downgrade to a Zone 2 recovery block before you damage your tissues."
+                  label="AI Coach Adjustments"
+                  title="Preview Before Applying"
+                  summary="When fatigue spikes or your schedule shrinks, tell your AI coach what changed and review a lighter or swapped session before it updates your calendar."
                   details={
                     <>
                       <p>
-                        Static PDF plans demand compliance without context. But your central nervous system fatigue changes daily. Our engine takes in your morning HRV markers, localized soreness reports, and resting heart rate data to determine if you are biologically primed for high intensity.
+                        Static PDF plans demand compliance without context. Inside Resiliento, your readiness check-ins, completed workouts, and plain-language requests sit right inside your training calendar.
                       </p>
                       <p>
-                        If you are displaying signs of overreaching, the system will not just skip a workout. It intelligently downgrades the session intensity, calculates the load debt, and re-optimizes the rest of your week to ensure you remain on track for your long-term goal without breaking yourself today.
+                        If you need to swap a hard interval session for an easier aerobic day or shorten a run to 45 minutes, the AI coach proposes the adjustment for the week so you can preview the change and decide whether to apply it.
                       </p>
                     </>
                   }
@@ -150,10 +158,13 @@ export default function RunningPage() {
           <div className="absolute bottom-0 left-0 w-4 h-4 border-b border-l border-brand"></div>
           <div className="absolute bottom-0 right-0 w-4 h-4 border-b border-r border-brand"></div>
           
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white mb-6 uppercase">
-              Secure Access.
+          <div className="text-center mb-12">
+            <h2 className="text-3xl sm:text-5xl font-bold tracking-tighter text-white mb-5 uppercase">
+              Get early access<span className="text-brand">.</span>
             </h2>
+            <p className="text-base sm:text-lg text-slate-400 font-light max-w-xl mx-auto">
+              Resiliento is in closed testing. Join the waitlist to receive an invite as we open spots by sport and training profile.
+            </p>
           </div>
           
           <div className="max-w-2xl mx-auto">

@@ -6,10 +6,18 @@ import { ExerciseVideoButton } from "@/components/home/ExerciseVideoButton";
 export const metadata = {
   title: "Structural Mobility for Hybrid Athletes",
   description: "Sport-specific mobility for hybrid athletes. Context-aware protocols that activate before lifting and restore after endurance — integrated into your plan.",
+  alternates: { canonical: "/mobility-for-hybrid-athletes" },
   openGraph: {
     title: "Structural Mobility for Hybrid Athletes",
     description: "Sport-specific mobility for hybrid athletes. Context-aware protocols that activate before lifting and restore after endurance — integrated into your plan.",
     url: "https://resiliento.app/mobility-for-hybrid-athletes",
+    images: ["/og-image.jpg"],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Structural Mobility for Hybrid Athletes",
+    description: "Sport-specific mobility for hybrid athletes. Context-aware protocols that activate before lifting and restore after endurance — integrated into your plan.",
+    images: ["/og-image.jpg"],
   },
 };
 

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { runningResult, parseMinutesSeconds, formatDuration, estimateBikeSpeed, heartRateZones, buildHybridWeek, estimateStress, calculateHyroxPlan, METERS_PER_MILE } from '../src/lib/calculators.ts';
 import { planFuel, fuelTotals, servingTimes } from '../src/lib/nutrition.ts';
 import { parseChecklistState } from '../src/lib/checklist.ts';
-import { validateWaitlist, deliverWaitlist } from '../src/lib/waitlist.ts';
+import { validateWaitlist, deliverWaitlist, normalizeWaitlistSource } from '../src/lib/waitlist.ts';
+import { isToolSlug } from '../src/lib/tool-catalog.ts';
 
 test('running calculations round-trip distance, pace and time in SI and miles', () => {
   assert.equal(runningResult('pace', 10000, 3000, 0), 300);
@@ -121,6 +122,30 @@ test('confirmation failure preserves accepted lead; payload is escaped and retry
   assert.equal(sent[0].options.idempotencyKey, 'lead/stable');
   assert.equal(sent[1].options.idempotencyKey, 'confirmation/stable');
   assert.ok(sent.every(s => s.mail.from.includes('support@resiliento.app')));
+});
+
+test('normalizeWaitlistSource preserves new pages, extra tool slugs and rejects unknown values', () => {
+  for (const valid of [
+    '/',
+    '/waitlist',
+    '/ai-training-coach',
+    '/season-planner',
+    '/hyrox-tracker',
+    '/tools',
+    '/hyrox',
+    '/triathlon',
+    '/running',
+    '/guides/hyrox-world-triathlon',
+    'fit-analyzer',
+    'hyrox-tracker',
+    'bikefit',
+    'hyrox-pace-calculator',
+    'hr-zones-calculator',
+  ]) {
+    assert.equal(normalizeWaitlistSource(valid, isToolSlug), valid);
+  }
+  assert.equal(normalizeWaitlistSource('/arbitrary-path', isToolSlug), 'unknown');
+  assert.equal(normalizeWaitlistSource('evil<script>', isToolSlug), 'unknown');
 });
 
 test('HYROX finish plan aggregates runs, 8 stations, Roxzone shares and watch pace step', () => {

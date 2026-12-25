@@ -199,7 +199,7 @@ export default function HybridTrackerPage() {
     installUrl: CONNECT_IQ_URL,
     applicationCategory: 'SportsApplication',
     operatingSystem: 'Garmin Connect IQ',
-    softwareVersion: '1.3.2',
+    softwareVersion: '1.3.4',
     image: 'https://resiliento.app/hybrid-tracker/hero-banner.jpg',
     offers: {
       '@type': 'Offer',
@@ -237,10 +237,10 @@ export default function HybridTrackerPage() {
         <div className="mt-7 flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2 rounded-full border border-[#FFED00]/35 bg-[#FFED00]/10 px-3.5 py-1 font-mono text-xs font-semibold uppercase tracking-wider text-[#FFED00]">
             <span className="h-2 w-2 rounded-full bg-[#FFED00]" />
-            Live on Connect IQ · v1.3.2
+            Live on Connect IQ · v1.3.4
           </span>
           <span className="rounded-full border border-white/15 bg-neutral-900 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-slate-300">
-            100% Free · Offline-First · 67 Watches
+            100+ Installs · 5.0★ · 67 Watches
           </span>
         </div>
 
@@ -571,6 +571,60 @@ export default function HybridTrackerPage() {
         </div>
       </section>
 
+      {/* Between Races: Full Resiliento App Conversion Bridge */}
+      <section className="my-14 rounded-2xl border border-brand/30 bg-gradient-to-br from-brand/10 via-[#040807] to-black p-7 sm:p-10">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7 space-y-5">
+            <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand">
+              Between races · The full Resiliento app
+            </p>
+            <h2 className="font-montserrat text-2xl font-bold tracking-tight text-white sm:text-4xl">
+              Your Garmin watch app stays free. Let our AI coach plan the weeks between races.
+            </h2>
+            <p className="max-w-2xl text-base leading-relaxed text-slate-300">
+              Resiliento unifies HYROX running, strength, and guided mobility in one training calendar. When work or fatigue compresses your week, ask your AI coach to rearrange sessions and preview every change before applying it.
+            </p>
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap sm:items-center">
+              <Link
+                href="/waitlist?from=hyrox-tracker"
+                className="inline-flex items-center justify-center rounded-lg bg-brand px-6 py-3.5 text-sm font-bold uppercase tracking-wider text-black transition-colors hover:bg-brand-hover"
+              >
+                Join App Early Access →
+              </Link>
+              <Link
+                href="/ai-training-coach"
+                className="inline-flex items-center justify-center rounded-lg border border-white/20 bg-black/50 px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:border-brand hover:text-brand"
+              >
+                Explore the AI Coach →
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-5 flex items-end justify-center gap-4">
+            <div className="w-[44%] max-w-[185px] rounded-[1.8rem] border border-white/15 bg-black p-1.5 shadow-2xl shadow-brand/10">
+              <Image
+                src="/screenshots/app/today.png"
+                alt="Resiliento Today screen combining daily running and strength sessions"
+                width={393}
+                height={852}
+                sizes="(max-width: 1024px) 42vw, 185px"
+                className="h-auto w-full rounded-[1.4rem]"
+              />
+            </div>
+            <div className="w-[44%] max-w-[185px] translate-y-3 rounded-[1.8rem] border border-white/15 bg-black p-1.5 shadow-2xl shadow-brand/10">
+              <Image
+                src="/screenshots/app/ask-coach.png"
+                alt="Resiliento AI coach prompt screen for adjusting a busy training week"
+                width={393}
+                height={852}
+                sizes="(max-width: 1024px) 42vw, 185px"
+                className="h-auto w-full rounded-[1.4rem]"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Privacy & Final CTA */}
       <section
         id="privacy"
@@ -634,6 +688,9 @@ export default function HybridTrackerPage() {
               <ArrowUpRight className="h-4 w-4" />
             </a>
             <div className="flex flex-wrap gap-x-5 gap-y-2 pt-2 text-sm font-semibold text-brand">
+              <Link href="/waitlist?from=hyrox-tracker" className="hover:underline">
+                Join full app waitlist →
+              </Link>
               <Link href="/tools/hyrox-pace-calculator" className="hover:underline">
                 HYROX pace calculator →
               </Link>

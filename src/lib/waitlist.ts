@@ -1,5 +1,34 @@
 export type WaitlistLead = { name: string; email: string; sport: string; frustration: string; source: string };
 
+export const EXTRA_WAITLIST_FROM_SOURCES = ['fit-analyzer', 'hyrox-tracker', 'bikefit'] as const;
+
+export const ALLOWED_WAITLIST_ROUTES = [
+  '/',
+  '/waitlist',
+  '/ai-training-coach',
+  '/season-planner',
+  '/hyrox',
+  '/triathlon',
+  '/running',
+  '/hyrox-tracker',
+  '/tools',
+  '/adaptive-training-planner',
+  '/hybrid-training-engine',
+  '/mobility-for-hybrid-athletes',
+  '/guides/hyrox-world-triathlon',
+] as const;
+
+export function isExtraWaitlistFromSource(value: string): boolean {
+  return (EXTRA_WAITLIST_FROM_SOURCES as readonly string[]).includes(value);
+}
+
+export function normalizeWaitlistSource(source: string, isKnownTool: (value: string) => boolean): string {
+  if (isKnownTool(source) || isExtraWaitlistFromSource(source) || (ALLOWED_WAITLIST_ROUTES as readonly string[]).includes(source)) {
+    return source;
+  }
+  return 'unknown';
+}
+
 export function validateWaitlist(formData: FormData): { lead: WaitlistLead; error?: never } | { error: string; lead?: never } {
   const read = (key: string) => { const value = formData.get(key); return typeof value === 'string' ? value.trim() : ''; };
   const lead = { name: read('name'), email: read('email'), sport: read('sport'), frustration: read('frustration'), source: read('source') };
