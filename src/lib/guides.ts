@@ -49,12 +49,12 @@ export const guidesCatalog: GuideEntry[] = [
   },
   {
     slug: 'hyrox-world-triathlon',
-    title: 'HYROX & World Triathlon: What It Means for Your Training',
+    title: 'HYROX & World Triathlon: The Olympic Pathway & Hybrid Crossover',
     description:
-      'The October 2026 partnership explained, plus a practical starting point for combining running, strength, and triathlon with free planning tools.',
-    category: 'Hybrid Racing',
-    readTime: '4 min read',
-    published: '2026-11-04',
+      'What the World Triathlon and HYROX partnership means for future Olympic ambitions, the Ultimate/Fast/Ultra formats, and why pro triathletes and marathoners are crossing into hybrid racing.',
+    category: 'Hybrid Racing · Governance',
+    readTime: '7 min read',
+    published: '2026-12-25',
     image: '/media/brand/hero-4sport.jpg',
     imageAlt: 'Athletes training across swim, bike, run, and hybrid strength',
     highlight: 'brand',

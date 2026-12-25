@@ -1,6 +1,6 @@
 export type WaitlistLead = { name: string; email: string; sport: string; frustration: string; source: string };
 
-export const EXTRA_WAITLIST_FROM_SOURCES = ['fit-analyzer', 'hyrox-tracker', 'bikefit'] as const;
+export const EXTRA_WAITLIST_FROM_SOURCES = ['fit-analyzer', 'hyrox-tracker', 'bikefit', 'hyrox-world-triathlon'] as const;
 
 export const ALLOWED_WAITLIST_ROUTES = [
   '/',
