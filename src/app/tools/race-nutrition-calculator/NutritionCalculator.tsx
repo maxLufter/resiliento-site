@@ -451,20 +451,15 @@ export default function NutritionCalculator() {
                   <div className="flex gap-2">
                     <input type="number" aria-label="Bike bottle count" min={1} max={20} value={bikeBottleCount} onChange={e => setBikeBottleCount(Math.max(1, Math.round(nonNegative(Number(e.target.value), 20))))}
                         className="w-16 bg-black border border-neutral-800 rounded-lg px-3 h-10 text-white font-mono text-sm text-center focus:border-brand outline-none [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none" />
-                    <div className="relative flex-1">
-                      <select value={bikeBottleVolume} onChange={e => setBikeBottleVolume(Number(e.target.value) || 500)}
-                        className="w-full bg-black border border-neutral-800 rounded-lg pl-3 pr-7 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer appearance-none [-webkit-appearance:none] [-moz-appearance:none]">
-                        <option value={500}>500 mL</option>
-                        <option value={600}>600 mL</option>
-                        <option value={700}>700 mL</option>
-                        <option value={750}>750 mL</option>
-                        <option value={900}>900 mL</option>
-                        <option value={1000}>1000 mL</option>
-                      </select>
-                      <div className="absolute right-2.5 top-0 bottom-0 flex items-center pointer-events-none">
-                        <svg className="w-3.5 h-3.5 text-neutral-500" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
-                      </div>
-                    </div>
+                    <select value={bikeBottleVolume} onChange={e => setBikeBottleVolume(Number(e.target.value) || 500)}
+                      className="flex-1 bg-black border border-neutral-800 rounded-lg px-3 h-10 text-neutral-300 text-sm focus:border-brand outline-none cursor-pointer">
+                      <option value={500}>500 mL</option>
+                      <option value={600}>600 mL</option>
+                      <option value={700}>700 mL</option>
+                      <option value={750}>750 mL</option>
+                      <option value={900}>900 mL</option>
+                      <option value={1000}>1000 mL</option>
+                    </select>
                   </div>
                 </div>
               </>
