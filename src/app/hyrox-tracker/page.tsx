@@ -700,6 +700,12 @@ export default function HybridTrackerPage() {
               <Link href="/tools/hybrid-split-builder" className="hover:underline">
                 Hybrid split builder →
               </Link>
+              <Link href="/guides/how-to-track-hyrox-on-garmin" className="hover:underline">
+                Garmin setup guide →
+              </Link>
+              <Link href="/guides/how-to-log-hyrox-on-strava" className="hover:underline">
+                Strava Hybrid Racing guide →
+              </Link>
             </div>
           </div>
         </aside>

@@ -90,6 +90,11 @@ export function Footer() {
                     Race Nutrition Calculator
                   </Link>
                 </li>
+                <li>
+                  <Link href="/guides" className="text-sm text-slate-400 hover:text-white transition-colors">
+                    Training Guides
+                  </Link>
+                </li>
               </ul>
             </div>
             

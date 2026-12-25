@@ -99,7 +99,41 @@ export default function HyroxPage() {
         className="bg-[#030303]"
       />
 
-      <aside className="max-w-7xl mx-auto px-6 py-8 text-slate-300"><Link href="/guides/hyrox-world-triathlon" className="text-brand underline underline-offset-4">HYROX × World Triathlon: what the new partnership means for your training →</Link></aside>
+      <section className="border-b border-border bg-black py-16 sm:py-20">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="mb-2 font-mono text-xs uppercase tracking-[0.24em] text-brand">HYROX Field Guides</p>
+              <h2 className="text-2xl font-bold tracking-tight text-white sm:text-3xl">Race-day setup &amp; pacing playbooks.</h2>
+            </div>
+            <Link href="/guides" className="text-sm font-semibold text-brand underline underline-offset-4 hover:text-white">
+              All training guides →
+            </Link>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            <Link href="/guides/how-to-track-hyrox-on-garmin" className="group rounded-xl border border-white/10 bg-[#080c0b] p-6 transition hover:border-[#FFED00]/50">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#FFED00]">Garmin setup</p>
+              <h3 className="mt-2 font-bold text-white group-hover:text-[#FFED00]">Track HYROX on a Garmin Watch →</h3>
+              <p className="mt-2 text-sm text-slate-400">Manual laps vs. Connect workouts vs. dedicated Connect IQ tracking.</p>
+            </Link>
+            <Link href="/guides/hyrox-weights-and-pacing-chart" className="group rounded-xl border border-white/10 bg-[#080c0b] p-6 transition hover:border-[#FFED00]/50">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-[#FFED00]">Weights &amp; splits</p>
+              <h3 className="mt-2 font-bold text-white group-hover:text-[#FFED00]">Division Weights &amp; Pacing Chart →</h3>
+              <p className="mt-2 text-sm text-slate-400">All 7 divisions plus 1:05, 1:15, and 1:30 benchmark breakdowns.</p>
+            </Link>
+            <Link href="/guides/how-to-log-hyrox-on-strava" className="group rounded-xl border border-white/10 bg-[#080c0b] p-6 transition hover:border-brand/50">
+              <p className="font-mono text-[10px] uppercase tracking-wider text-brand">Strava &amp; FIT</p>
+              <h3 className="mt-2 font-bold text-white group-hover:text-brand">Log HYROX as Hybrid Racing →</h3>
+              <p className="mt-2 text-sm text-slate-400">Avoid duplicate FIT errors and generate a clean split share card.</p>
+            </Link>
+          </div>
+          <p className="mt-6 text-sm text-slate-400">
+            <Link href="/guides/hyrox-world-triathlon" className="text-brand underline underline-offset-4 hover:text-white">
+              HYROX × World Triathlon: what the new partnership means for your training →
+            </Link>
+          </p>
+        </div>
+      </section>
 
       {/* The Collision Section - HYROX Specific */}
       <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-20 sm:py-32 lg:py-40 border-b border-border">

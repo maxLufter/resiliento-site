@@ -10,8 +10,9 @@ export const metadata: Metadata = { title, description, alternates: { canonical:
 
 export default function HybridRacingGuide() {
   return <>
-    <BreadcrumbJsonLd items={[{ name: 'Home', url: 'https://resiliento.app' }, { name: 'HYROX & World Triathlon', url }]} />
+    <BreadcrumbJsonLd items={[{ name: 'Home', url: 'https://resiliento.app' }, { name: 'Guides', url: 'https://resiliento.app/guides' }, { name: 'HYROX & World Triathlon', url }]} />
     <article className="max-w-3xl mx-auto px-6 pt-40 pb-16 text-slate-300">
+      <Link href="/guides" className="inline-flex items-center text-sm font-semibold text-brand hover:underline mb-6">← All training guides</Link>
       <p className="text-brand text-xs font-mono uppercase tracking-widest mb-5">Hybrid racing · November 4, 2026</p>
       <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-8">HYROX and World Triathlon: what changes for your training?</h1>
       <p className="text-xl leading-relaxed mb-8">For athletes who run, lift, swim or ride, the connection is familiar: different sports draw on the same training week. A shared sporting framework makes that conversation more visible. Your plan still needs to match your next race.</p>

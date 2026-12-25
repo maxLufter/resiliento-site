@@ -15,6 +15,10 @@ export const ALLOWED_WAITLIST_ROUTES = [
   '/adaptive-training-planner',
   '/hybrid-training-engine',
   '/mobility-for-hybrid-athletes',
+  '/guides',
+  '/guides/how-to-track-hyrox-on-garmin',
+  '/guides/how-to-log-hyrox-on-strava',
+  '/guides/hyrox-weights-and-pacing-chart',
   '/guides/hyrox-world-triathlon',
 ] as const;
 

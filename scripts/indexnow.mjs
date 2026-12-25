@@ -26,6 +26,10 @@ const URLS = [
   `https://${HOST}/tools`,
   `https://${HOST}/tools/fit-analyzer`,
   ...toolCatalog.map(tool => `https://${HOST}/tools/${tool.slug}`),
+  `https://${HOST}/guides`,
+  `https://${HOST}/guides/how-to-track-hyrox-on-garmin`,
+  `https://${HOST}/guides/how-to-log-hyrox-on-strava`,
+  `https://${HOST}/guides/hyrox-weights-and-pacing-chart`,
   `https://${HOST}/guides/hyrox-world-triathlon`,
 ];
 

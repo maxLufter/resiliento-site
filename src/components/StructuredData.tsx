@@ -89,6 +89,55 @@ export const FAQJsonLd = ({ faqs }: { faqs: { question: string; answer: string }
   );
 };
 
+export const ArticleJsonLd = ({
+  headline,
+  description,
+  url,
+  image,
+  datePublished,
+  dateModified,
+}: {
+  headline: string;
+  description: string;
+  url: string;
+  image: string;
+  datePublished: string;
+  dateModified?: string;
+}) => {
+  const absoluteImage = image.startsWith("http") ? image : `https://resiliento.app${image}`;
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": headline,
+    "description": description,
+    "url": url,
+    "image": [absoluteImage],
+    "datePublished": datePublished,
+    "dateModified": dateModified || datePublished,
+    "mainEntityOfPage": { "@type": "WebPage", "@id": url },
+    "author": {
+      "@type": "Organization",
+      "name": "RESILIENTO",
+      "url": "https://resiliento.app",
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "RESILIENTO",
+      "url": "https://resiliento.app",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://resiliento.app/favicon.svg",
+      },
+    },
+  };
+  return (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+    />
+  );
+};
+
 export const BreadcrumbJsonLd = ({ items }: { items: { name: string; url: string }[] }) => {
   const jsonLd = {
     "@context": "https://schema.org",

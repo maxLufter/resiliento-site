@@ -8,6 +8,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: 'https://resiliento.app/tools/fit-analyzer', lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://resiliento.app/guides', lastModified: releaseDate, changeFrequency: 'weekly', priority: 0.8 },
+    { url: 'https://resiliento.app/guides/how-to-track-hyrox-on-garmin', lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://resiliento.app/guides/how-to-log-hyrox-on-strava', lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
+    { url: 'https://resiliento.app/guides/hyrox-weights-and-pacing-chart', lastModified: releaseDate, changeFrequency: 'monthly', priority: 0.8 },
     { url: 'https://resiliento.app/guides/hyrox-world-triathlon', lastModified: today, changeFrequency: 'monthly', priority: 0.7 },
     {
       url: 'https://resiliento.app',
