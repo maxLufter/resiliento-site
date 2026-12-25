@@ -1,17 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  AlertCircle,
-  CheckCircle2,
-  Clock,
-  Download,
-  FileArchive,
-  ShieldCheck,
-  Smartphone,
-  Upload,
-  XCircle,
-} from 'lucide-react';
+import { GuideIcon, type GuideIconName } from '@/components/GuideIcons';
 import { ArticleJsonLd, BreadcrumbJsonLd, FAQJsonLd } from '@/components/StructuredData';
 
 const URL = 'https://resiliento.app/guides/how-to-log-hyrox-on-strava';
@@ -39,30 +29,35 @@ export const metadata: Metadata = {
   },
 };
 
-const workflowSteps = [
+const workflowSteps: Array<{
+  num: string;
+  title: string;
+  desc: string;
+  icon: GuideIconName;
+}> = [
   {
     num: '01',
     title: 'Record on Garmin',
     desc: 'Save your race or sim as one continuous activity with clear lap boundaries for runs, stations, and Roxzone.',
-    icon: CheckCircle2,
+    icon: 'check-node',
   },
   {
     num: '02',
     title: 'Export .zip via Web',
     desc: 'Open connect.garmin.com in a browser (not the mobile app), tap the gear icon, and pick Export File.',
-    icon: FileArchive,
+    icon: 'fit-archive',
   },
   {
     num: '03',
     title: 'Generate Split Card',
     desc: 'Drop the .zip directly into FIT Analyzer. Render your PNG card and station breakdown locally on your device.',
-    icon: Download,
+    icon: 'split-card',
   },
   {
     num: '04',
     title: 'Edit in Strava',
     desc: 'Switch Sport Type to Hybrid Racing, add the Race/Simulation/Training tag, paste splits, and attach the PNG.',
-    icon: Upload,
+    icon: 'strava-sync',
   },
 ];
 
@@ -71,18 +66,22 @@ const cardFormats = [
     ratio: '4:5',
     name: 'Strava Feed Card',
     dims: '1080 × 1350 px',
+    frameClass: 'w-14 aspect-[4/5] bg-gradient-to-b from-white/[0.06] to-[#070a09] border-white/20',
     best: 'Best default for Strava activity photos — fills vertical phone feeds cleanly without cropping station rows.',
   },
   {
     ratio: '9:16',
     name: 'Instagram / Story Card',
     dims: '1080 × 1920 px',
+    frameClass: 'w-11 aspect-[9/16] bg-gradient-to-b from-white/[0.06] to-[#070a09] border-white/20',
     best: 'Full-screen vertical export ready for Instagram Stories, WhatsApp Status, or race recap reels.',
   },
   {
     ratio: 'PNG',
     name: 'Transparent Overlay',
     dims: '1080 × 1350 px · Alpha',
+    frameClass:
+      'w-14 aspect-[4/5] border-[#FFED00]/40 bg-[linear-gradient(45deg,rgba(255,255,255,0.08)_25%,transparent_25%,transparent_75%,rgba(255,255,255,0.08)_75%),linear-gradient(45deg,rgba(255,255,255,0.08)_25%,transparent_25%,transparent_75%,rgba(255,255,255,0.08)_75%)] bg-[length:10px_10px] bg-[position:0_0,5px_5px]',
     best: 'Crisp white/yellow station stats with zero background — place directly over your own finish-line photo.',
   },
 ];
@@ -133,12 +132,13 @@ export default function LogHyroxOnStravaGuide() {
 
       {/* Header */}
       <header className="mt-6 max-w-3xl">
+        <div className="mb-6 h-px w-full bg-gradient-to-r from-brand/60 via-white/10 to-transparent" />
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">
             Strava &amp; FIT Analysis
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-            <Clock size={12} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-slate-400">
+            <GuideIcon name="chronograph" size={14} />
             5 min read · Updated Dec 25, 2026
           </span>
         </div>
@@ -150,32 +150,35 @@ export default function LogHyroxOnStravaGuide() {
           Strava supports the <strong className="text-white">Hybrid Racing</strong> sport type with Race, Simulation, and Training tags — but Garmin auto-syncs still arrive without the right sport type or readable station splits. Here is the exact 2-minute workflow to fix both without hitting duplicate-upload errors.
         </p>
 
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
-          <a href="#workflow" className="underline underline-offset-4 hover:text-brand">4-Step Workflow</a>
-          <a href="#hybrid-racing" className="underline underline-offset-4 hover:text-brand">Hybrid Racing Setup</a>
-          <a href="#garmin-export" className="underline underline-offset-4 hover:text-brand">Garmin Export</a>
-          <a href="#duplicates" className="underline underline-offset-4 hover:text-brand">Avoid Duplicates</a>
-          <a href="#cards" className="underline underline-offset-4 hover:text-brand">Card Formats</a>
-          <a href="#faq" className="underline underline-offset-4 hover:text-brand">FAQ</a>
+        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
+          <a href="#workflow" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">4-Step Workflow</a>
+          <a href="#hybrid-racing" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Hybrid Racing Setup</a>
+          <a href="#garmin-export" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Garmin Export</a>
+          <a href="#duplicates" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Avoid Duplicates</a>
+          <a href="#cards" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Card Formats</a>
+          <a href="#faq" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">FAQ</a>
         </nav>
       </header>
 
       {/* Infographic 1: 4-Step Visual Workflow */}
       <section id="workflow" className="mt-10 scroll-mt-28">
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {workflowSteps.map((step) => {
-            const Icon = step.icon;
-            return (
-              <div key={step.num} className="rounded-2xl border border-white/10 bg-[#080c0b] p-5">
-                <div className="flex items-center justify-between">
-                  <span className="font-mono text-xs font-bold text-brand">{step.num}</span>
-                  <Icon size={18} className="text-slate-400" />
-                </div>
-                <h2 className="mt-3 font-montserrat text-base font-bold text-white">{step.title}</h2>
-                <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.desc}</p>
+          {workflowSteps.map((step) => (
+            <div
+              key={step.num}
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-5"
+            >
+              <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand/70 via-brand/20 to-transparent" />
+              <div className="flex items-center justify-between">
+                <span className="font-mono text-xs font-bold text-brand">{step.num}</span>
+                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-brand/25 bg-brand/10 text-brand">
+                  <GuideIcon name={step.icon} size={17} />
+                </span>
               </div>
-            );
-          })}
+              <h2 className="mt-3 font-montserrat text-base font-bold text-white">{step.title}</h2>
+              <p className="mt-2 text-sm leading-relaxed text-slate-400">{step.desc}</p>
+            </div>
+          ))}
         </div>
       </section>
 
@@ -226,8 +229,8 @@ export default function LogHyroxOnStravaGuide() {
 
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           <div className="rounded-2xl border border-rose-500/25 bg-rose-500/5 p-6">
-            <div className="flex items-center gap-2 text-rose-300">
-              <XCircle size={19} />
+            <div className="flex items-center gap-2.5 text-rose-300">
+              <GuideIcon name="cross-node" size={19} />
               <span className="font-mono text-xs font-semibold uppercase tracking-wider">Garmin Connect Mobile App</span>
             </div>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
@@ -236,8 +239,8 @@ export default function LogHyroxOnStravaGuide() {
           </div>
 
           <div className="rounded-2xl border border-emerald-500/25 bg-emerald-500/5 p-6">
-            <div className="flex items-center gap-2 text-emerald-300">
-              <Smartphone size={19} />
+            <div className="flex items-center gap-2.5 text-emerald-300">
+              <GuideIcon name="landscape-phone" size={20} />
               <span className="font-mono text-xs font-semibold uppercase tracking-wider">connect.garmin.com (Phone or Desktop Browser)</span>
             </div>
             <ol className="mt-3 list-decimal space-y-1.5 pl-5 text-sm text-slate-200">
@@ -276,7 +279,7 @@ export default function LogHyroxOnStravaGuide() {
           </div>
         </div>
         <div className="mt-4 flex items-start gap-3 rounded-xl border border-amber-400/20 bg-amber-400/5 p-4 text-sm text-amber-100">
-          <AlertCircle size={18} className="mt-0.5 shrink-0 text-amber-300" />
+          <GuideIcon name="signal-warn" size={19} className="mt-0.5 text-amber-300" />
           <p>
             Manual uploads never alter your original Garmin FIT bytes. You always keep the full unmodified file, while your PNG card excludes GPS routes and raw heart-rate traces for cleaner sharing.
           </p>
@@ -290,20 +293,30 @@ export default function LogHyroxOnStravaGuide() {
         </h2>
         <div className="mt-6 grid gap-4 md:grid-cols-3">
           {cardFormats.map((fmt) => (
-            <div key={fmt.name} className="rounded-2xl border border-white/10 bg-[#080c0b] p-6">
-              <span className="inline-block rounded-lg border border-[#FFED00]/30 bg-[#FFED00]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#FFED00]">
-                {fmt.ratio}
-              </span>
-              <h3 className="mt-4 font-montserrat text-lg font-bold text-white">{fmt.name}</h3>
-              <p className="mt-1 font-mono text-xs text-slate-400">{fmt.dims}</p>
-              <p className="mt-3 text-sm leading-relaxed text-slate-300">{fmt.best}</p>
+            <div key={fmt.name} className="flex flex-col rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <span className="inline-block rounded-lg border border-[#FFED00]/30 bg-[#FFED00]/10 px-2.5 py-1 font-mono text-xs font-bold text-[#FFED00]">
+                    {fmt.ratio}
+                  </span>
+                  <h3 className="mt-4 font-montserrat text-lg font-bold text-white">{fmt.name}</h3>
+                  <p className="mt-1 font-mono text-xs tabular-nums text-slate-400">{fmt.dims}</p>
+                </div>
+                <div aria-hidden="true" className={`shrink-0 rounded-md border p-1.5 ${fmt.frameClass}`}>
+                  <div className="h-1.5 w-3/4 rounded-sm bg-[#FFED00]/75" />
+                  <div className="mt-1.5 h-1 w-full rounded-sm bg-white/25" />
+                  <div className="mt-1 h-1 w-5/6 rounded-sm bg-brand/60" />
+                  <div className="mt-1 h-1 w-2/3 rounded-sm bg-white/20" />
+                </div>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-slate-300">{fmt.best}</p>
             </div>
           ))}
         </div>
 
         <div className="mt-8 rounded-2xl border border-brand/30 bg-gradient-to-br from-brand/10 via-[#040807] to-black p-7 sm:p-9">
           <p className="flex items-center gap-2 font-mono text-xs uppercase tracking-widest text-brand">
-            <ShieldCheck size={15} /> 100% browser-local · No signup · No file uploads
+            <GuideIcon name="local-shield" size={16} /> 100% browser-local · No signup · No file uploads
           </p>
           <h3 className="mt-3 font-montserrat text-2xl font-bold text-white">
             Generate your HYROX Strava card in 10 seconds
@@ -331,11 +344,14 @@ export default function LogHyroxOnStravaGuide() {
       {/* FAQ */}
       <section id="faq" className="mt-16 scroll-mt-28 border-t border-white/10 pt-12">
         <h2 className="font-montserrat text-2xl font-bold text-white sm:text-3xl">Frequently asked questions</h2>
-        <div className="mt-6 space-y-5">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-white/10 bg-[#080c0b] p-6">
-              <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+        <div className="mt-6 space-y-4">
+          {faqs.map((faq, i) => (
+            <div key={faq.question} className="rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+              <div className="flex items-baseline gap-3">
+                <span className="shrink-0 font-mono text-xs font-bold text-brand">Q{i + 1}</span>
+                <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
+              </div>
+              <p className="mt-2.5 pl-7 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
             </div>
           ))}
         </div>

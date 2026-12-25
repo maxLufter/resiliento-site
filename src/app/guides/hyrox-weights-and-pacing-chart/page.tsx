@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
-import { Clock, Info } from 'lucide-react';
+import { GuideIcon } from '@/components/GuideIcons';
 import { StationIcon } from '@/components/StationIcon';
 import { ArticleJsonLd, BreadcrumbJsonLd, FAQJsonLd } from '@/components/StructuredData';
 
@@ -159,12 +159,13 @@ export default function HyroxWeightsAndPacingGuide() {
 
       {/* Header */}
       <header className="mt-6 max-w-3xl">
+        <div className="mb-6 h-px w-full bg-gradient-to-r from-[#FFED00]/60 via-white/10 to-transparent" />
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-[#FFED00]/30 bg-[#FFED00]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FFED00]">
             Race Pacing &amp; Rules
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-            <Clock size={12} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-slate-400">
+            <GuideIcon name="chronograph" size={14} />
             6 min read · Updated Dec 25, 2026
           </span>
         </div>
@@ -176,30 +177,33 @@ export default function HyroxWeightsAndPacingGuide() {
           Bookmark this sheet before race week: official station weights for all 7 Singles and Doubles divisions, exact time-share breakdowns for ~1:30, ~1:15, and ~1:05 finishes, and station-by-station targets synced directly with our free pace calculator and Garmin watch app.
         </p>
 
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
-          <a href="#weights" className="underline underline-offset-4 hover:text-[#FFED00]">Division Weights</a>
-          <a href="#time-share" className="underline underline-offset-4 hover:text-[#FFED00]">Time Share Visual</a>
-          <a href="#splits" className="underline underline-offset-4 hover:text-[#FFED00]">Station Splits</a>
-          <a href="#rules" className="underline underline-offset-4 hover:text-[#FFED00]">4 Pacing Rules</a>
-          <a href="#faq" className="underline underline-offset-4 hover:text-[#FFED00]">FAQ</a>
+        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
+          <a href="#weights" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">Division Weights</a>
+          <a href="#time-share" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">Time Share Visual</a>
+          <a href="#splits" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">Station Splits</a>
+          <a href="#rules" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">4 Pacing Rules</a>
+          <a href="#faq" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">FAQ</a>
         </nav>
       </header>
 
       {/* Format Summary Cards */}
       <section className="mt-9 grid gap-4 sm:grid-cols-3">
-        <div className="rounded-xl border border-white/10 bg-[#080c0b] p-5">
+        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-5">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#5CC8FF]" />
           <p className="font-mono text-xs uppercase tracking-wider text-[#5CC8FF]">Running · ~50%</p>
-          <p className="mt-1 font-montserrat text-2xl font-bold text-white">8 × 1 km</p>
+          <p className="mt-1 font-montserrat text-2xl font-bold tabular-nums text-white">8 × 1 km</p>
           <p className="mt-1 text-xs text-slate-400">Alternated before every station — always compromised after Run 1.</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#080c0b] p-5">
+        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-5">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#FFED00]" />
           <p className="font-mono text-xs uppercase tracking-wider text-[#FFED00]">Stations · ~40%</p>
-          <p className="mt-1 font-montserrat text-2xl font-bold text-white">8 Functional</p>
+          <p className="mt-1 font-montserrat text-2xl font-bold tabular-nums text-white">8 Functional</p>
           <p className="mt-1 text-xs text-slate-400">Identical distances/reps across all divisions; weights vary.</p>
         </div>
-        <div className="rounded-xl border border-white/10 bg-[#080c0b] p-5">
+        <div className="relative overflow-hidden rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-5">
+          <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-[#4ADE80]" />
           <p className="font-mono text-xs uppercase tracking-wider text-[#4ADE80]">Roxzone · ~10%</p>
-          <p className="mt-1 font-montserrat text-2xl font-bold text-white">15 Transitions</p>
+          <p className="mt-1 font-montserrat text-2xl font-bold tabular-nums text-white">15 Transitions</p>
           <p className="mt-1 text-xs text-slate-400">The quietest 5–10 minutes on the race clock for most age-groupers.</p>
         </div>
       </section>
@@ -222,7 +226,7 @@ export default function HyroxWeightsAndPacingGuide() {
             </thead>
             <tbody className="divide-y divide-white/10">
               {weightRows.map((row) => (
-                <tr key={row.id}>
+                <tr key={row.id} className="transition-colors hover:bg-white/[0.02]">
                   <th scope="row" className="p-4">
                     <div className="flex items-center gap-3">
                       <StationIcon station={row.id} size={22} className="shrink-0 text-[#FFED00]" />
@@ -232,9 +236,9 @@ export default function HyroxWeightsAndPacingGuide() {
                       </div>
                     </div>
                   </th>
-                  <td className="p-4 font-mono text-slate-200">{row.womenOpen}</td>
-                  <td className="p-4 font-mono font-semibold text-white">{row.openMiddle}</td>
-                  <td className="p-4 font-mono text-slate-200">{row.menPro}</td>
+                  <td className="p-4 font-mono tabular-nums text-slate-200">{row.womenOpen}</td>
+                  <td className="p-4 font-mono font-semibold tabular-nums text-white">{row.openMiddle}</td>
+                  <td className="p-4 font-mono tabular-nums text-slate-200">{row.menPro}</td>
                 </tr>
               ))}
             </tbody>
@@ -266,7 +270,7 @@ export default function HyroxWeightsAndPacingGuide() {
 
         <div className="mt-6 space-y-5">
           {timeShareProfiles.map((p) => (
-            <div key={p.label} className="rounded-2xl border border-white/10 bg-[#080c0b] p-5 sm:p-6">
+            <div key={p.label} className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-5 sm:p-6">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h3 className="font-montserrat text-lg font-bold text-white">{p.label}</h3>
                 <p className="font-mono text-3xl font-bold tabular-nums text-white">{p.finish}</p>
@@ -327,7 +331,7 @@ export default function HyroxWeightsAndPacingGuide() {
                 <td className="p-4 font-mono text-white">32:40 <span className="text-xs text-slate-400">(4:05/km)</span></td>
               </tr>
               {stationSplits.map((row) => (
-                <tr key={row.id}>
+                <tr key={row.id} className="transition-colors hover:bg-white/[0.02]">
                   <th scope="row" className="p-4 font-medium text-white">
                     <div className="flex items-center gap-3">
                       <StationIcon station={row.id} size={20} className="shrink-0 text-[#FFED00]" />
@@ -349,7 +353,7 @@ export default function HyroxWeightsAndPacingGuide() {
           </table>
         </div>
         <p className="mt-3 flex items-start gap-2 text-xs text-slate-400">
-          <Info size={14} className="mt-0.5 shrink-0" />
+          <GuideIcon name="info-node" size={14} className="mt-0.5 text-slate-400" />
           <span>These are planning benchmarks, not universal splits — venue Roxzone lengths and turf friction vary between events. Customize every line in the interactive calculator below.</span>
         </p>
       </section>
@@ -361,7 +365,7 @@ export default function HyroxWeightsAndPacingGuide() {
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2">
           {pacingRules.map((rule) => (
-            <div key={rule.num} className="rounded-2xl border border-white/10 bg-[#080c0b] p-6">
+            <div key={rule.num} className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
               <span className="font-mono text-xs font-bold text-[#FFED00]">{rule.num}</span>
               <h3 className="mt-2 font-montserrat text-lg font-bold text-white">{rule.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{rule.body}</p>
@@ -398,11 +402,14 @@ export default function HyroxWeightsAndPacingGuide() {
       {/* FAQ */}
       <section id="faq" className="mt-16 scroll-mt-28 border-t border-white/10 pt-12">
         <h2 className="font-montserrat text-2xl font-bold text-white sm:text-3xl">Frequently asked questions</h2>
-        <div className="mt-6 space-y-5">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-white/10 bg-[#080c0b] p-6">
-              <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+        <div className="mt-6 space-y-4">
+          {faqs.map((faq, i) => (
+            <div key={faq.question} className="rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+              <div className="flex items-baseline gap-3">
+                <span className="shrink-0 font-mono text-xs font-bold text-[#FFED00]">Q{i + 1}</span>
+                <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
+              </div>
+              <p className="mt-2.5 pl-7 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
             </div>
           ))}
         </div>

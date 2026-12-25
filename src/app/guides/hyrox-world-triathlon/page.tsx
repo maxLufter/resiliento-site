@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, CheckCircle2, Clock, Flag, Globe, ShieldAlert, Timer, Zap } from 'lucide-react';
+import { GuideIcon, type GuideIconName } from '@/components/GuideIcons';
 import { ArticleJsonLd, BreadcrumbJsonLd, FAQJsonLd } from '@/components/StructuredData';
 
 const URL = 'https://resiliento.app/guides/hyrox-world-triathlon';
@@ -34,13 +34,22 @@ export const metadata: Metadata = {
   },
 };
 
-const governancePillars = [
+const governancePillars: Array<{
+  eyebrow: string;
+  title: string;
+  badge: string;
+  accent: string;
+  stripe: string;
+  icon: GuideIconName;
+  points: string[];
+}> = [
   {
     eyebrow: 'World Triathlon',
     title: 'National Federations & Age-Group Scope',
     badge: 'Governing Body',
     accent: 'text-[#5CC8FF] border-[#5CC8FF]/30 bg-[#5CC8FF]/10',
-    icon: Globe,
+    stripe: 'bg-gradient-to-r from-[#5CC8FF] via-[#5CC8FF]/40 to-transparent',
+    icon: 'federation',
     points: [
       'Brings Hybrid Racing formally inside the World Triathlon multi-sport family.',
       'National Federations can sanction events across all three formats: Fast, Ultimate, and Ultra.',
@@ -52,7 +61,8 @@ const governancePillars = [
     title: 'Elite Championship Operator',
     badge: 'Commercial & Elite',
     accent: 'text-[#FFED00] border-[#FFED00]/30 bg-[#FFED00]/10',
-    icon: Zap,
+    stripe: 'bg-gradient-to-r from-[#FFED00] via-[#FFED00]/40 to-transparent',
+    icon: 'championship',
     points: [
       'Exclusive operator of official elite World, Continental, and National Championships for Ultimate.',
       'Owns the recognizable indoor 8 × 1 km + 8-station broadcast format and global tour.',
@@ -64,7 +74,8 @@ const governancePillars = [
     title: 'Pathway Opened — Not Confirmed',
     badge: 'Term Sheet · Oct 28, 2026',
     accent: 'text-brand border-brand/30 bg-brand/10',
-    icon: Flag,
+    stripe: 'bg-gradient-to-r from-brand via-brand/40 to-transparent',
+    icon: 'olympic-gate',
     points: [
       'Joining an existing International Federation gives hybrid racing a credible governance door.',
       'The October 2026 announcement is a signed term sheet; a detailed agreement is still pending.',
@@ -73,12 +84,24 @@ const governancePillars = [
   },
 ];
 
+const keyFacts = [
+  { label: 'Announcement', value: 'Oct 28, 2026', accent: 'text-white' },
+  { label: 'Legal Status', value: 'Signed Term Sheet', accent: 'text-brand' },
+  { label: 'Sanctioned Formats', value: 'Fast · Ultimate · Ultra', accent: 'text-[#FFED00]' },
+  { label: 'Olympic Status', value: 'Ambition · Not Confirmed', accent: 'text-slate-200' },
+];
+
 const hybridFormats = [
   {
     name: 'Fast',
     tag: 'Short & High-Intensity',
     accent: 'border-[#5CC8FF]/30',
+    stripe: 'bg-gradient-to-r from-[#5CC8FF] via-[#5CC8FF]/40 to-transparent',
     tagColor: 'text-[#5CC8FF]',
+    profileLeft: 'Intensity-leaning',
+    profileRight: 'Endurance',
+    intensityClass: 'w-2/3 bg-[#5CC8FF]',
+    enduranceClass: 'w-1/3 bg-white/15',
     summary:
       'Compressed hybrid format designed for sharper anaerobic bursts, quicker arena turnover, and shorter broadcast windows.',
     suits: 'Sprint/short-course athletes, CrossFit converts, and spectators who want head-to-head sprint pacing.',
@@ -88,7 +111,12 @@ const hybridFormats = [
     name: 'Ultimate',
     tag: 'The Standard HYROX Format',
     accent: 'border-[#FFED00]/45',
+    stripe: 'bg-gradient-to-r from-[#FFED00] via-[#FFED00]/45 to-transparent',
     tagColor: 'text-[#FFED00]',
+    profileLeft: 'Balanced',
+    profileRight: 'Strength + Engine',
+    intensityClass: 'w-1/2 bg-[#FFED00]',
+    enduranceClass: 'w-1/2 bg-brand/60',
     summary:
       'The flagship 8 × 1 km run plus 8 functional stations format — SkiErg, Sled Push, Sled Pull, Burpee Broad Jumps, RowErg, Farmers Carry, Sandbag Lunges, and Wall Balls.',
     suits: 'Sub-2:25 marathoners, 70.3 triathletes, and well-rounded hybrid racers chasing consistent 1 km splits.',
@@ -98,7 +126,12 @@ const hybridFormats = [
     name: 'Ultra',
     tag: 'Extended Endurance',
     accent: 'border-brand/35',
+    stripe: 'bg-gradient-to-r from-brand via-brand/40 to-transparent',
     tagColor: 'text-brand',
+    profileLeft: 'Intensity',
+    profileRight: 'Endurance-leaning',
+    intensityClass: 'w-1/3 bg-white/15',
+    enduranceClass: 'w-2/3 bg-brand',
     summary:
       'Longer hybrid format shifting the balance further toward sustained pacing, fueling discipline, and multi-hour muscular resilience.',
     suits: 'Ironman-distance triathletes, ultra runners, and endurance engines who get stronger as races lengthen.',
@@ -254,12 +287,13 @@ export default function HybridRacingGuide() {
 
       {/* Header */}
       <header className="mt-6 max-w-3xl">
+        <div className="mb-6 h-px w-full bg-gradient-to-r from-brand/60 via-white/10 to-transparent" />
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-brand">
             Hybrid Racing · Governance &amp; Training
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-            <Clock size={12} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-slate-400">
+            <GuideIcon name="chronograph" size={14} />
             7 min read · Updated Dec 25, 2026
           </span>
         </div>
@@ -271,18 +305,18 @@ export default function HybridRacingGuide() {
           On October 28, 2026, World Triathlon and HYROX signed a term sheet that formally brings Hybrid Racing under an Olympic International Federation. Beyond the headlines, it spotlights a shift already happening on start lines: pro triathletes and fast marathoners crossing over into heavy-load functional racing. Here is what actually changed, what is still only an ambition, and how to train when your season lives between endurance and strength.
         </p>
 
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
-          <a href="#governance" className="underline underline-offset-4 hover:text-brand">Governance &amp; Olympics</a>
-          <a href="#formats" className="underline underline-offset-4 hover:text-brand">3 Formats</a>
-          <a href="#crossover" className="underline underline-offset-4 hover:text-brand">Why Pros Cross Over</a>
-          <a href="#physiology" className="underline underline-offset-4 hover:text-brand">Strength vs. Engine</a>
-          <a href="#playbook" className="underline underline-offset-4 hover:text-brand">Training Playbook</a>
-          <a href="#faq" className="underline underline-offset-4 hover:text-brand">FAQ</a>
+        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
+          <a href="#governance" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Governance &amp; Olympics</a>
+          <a href="#formats" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">3 Formats</a>
+          <a href="#crossover" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Why Pros Cross Over</a>
+          <a href="#physiology" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Strength vs. Engine</a>
+          <a href="#playbook" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">Training Playbook</a>
+          <a href="#faq" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-brand/50 hover:text-brand">FAQ</a>
         </nav>
       </header>
 
       {/* Hero Visual */}
-      <figure className="mt-9 overflow-hidden rounded-2xl border border-white/10 bg-[#080c0b]">
+      <figure className="mt-9 overflow-hidden rounded-2xl border border-white/10 bg-[#070a09]">
         <Image
           src={HERO_IMAGE}
           alt="Multi-sport athletes training across swimming, cycling, running, and strength conditioning"
@@ -301,10 +335,24 @@ export default function HybridRacingGuide() {
             className="inline-flex items-center gap-1 font-medium text-brand hover:underline"
           >
             Official World Triathlon release
-            <ArrowUpRight size={13} aria-hidden="true" />
+            <GuideIcon name="arrow-ne" size={13} />
           </a>
         </figcaption>
       </figure>
+
+      {/* Key Facts Telemetry Strip */}
+      <section aria-label="Partnership key facts" className="mt-6 grid grid-cols-2 gap-px overflow-hidden rounded-2xl border border-white/10 bg-white/10 lg:grid-cols-4">
+        {keyFacts.map((fact) => (
+          <div key={fact.label} className="bg-gradient-to-b from-white/[0.03] to-[#070a09] px-5 py-4">
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-slate-400">
+              {fact.label}
+            </p>
+            <p className={`mt-1.5 font-montserrat text-sm font-bold sm:text-[15px] ${fact.accent}`}>
+              {fact.value}
+            </p>
+          </div>
+        ))}
+      </section>
 
       {/* Infographic 1: Governance & Olympic Pathway */}
       <section id="governance" className="mt-16 scroll-mt-28">
@@ -319,41 +367,39 @@ export default function HybridRacingGuide() {
         </div>
 
         <div className="mt-7 grid gap-4 md:grid-cols-3">
-          {governancePillars.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <div
-                key={pillar.eyebrow}
-                className="flex flex-col rounded-2xl border border-white/10 bg-[#080c0b] p-6"
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${pillar.accent}`}>
-                    <Icon size={18} aria-hidden="true" />
-                  </span>
-                  <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
-                    {pillar.badge}
-                  </span>
-                </div>
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-400">
-                  {pillar.eyebrow}
-                </p>
-                <h3 className="mt-1 font-montserrat text-lg font-bold text-white">{pillar.title}</h3>
-                <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-300">
-                  {pillar.points.map((point) => (
-                    <li key={point} className="flex items-start gap-2.5">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" />
-                      <span>{point}</span>
-                    </li>
-                  ))}
-                </ul>
+          {governancePillars.map((pillar) => (
+            <div
+              key={pillar.eyebrow}
+              className="relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6"
+            >
+              <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] ${pillar.stripe}`} />
+              <div className="flex items-start justify-between gap-3">
+                <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border ${pillar.accent}`}>
+                  <GuideIcon name={pillar.icon} size={20} />
+                </span>
+                <span className="rounded-full border border-white/10 bg-white/[0.03] px-2.5 py-1 font-mono text-[10px] uppercase tracking-wider text-slate-300">
+                  {pillar.badge}
+                </span>
               </div>
-            );
-          })}
+              <p className="mt-4 font-mono text-[11px] uppercase tracking-wider text-slate-400">
+                {pillar.eyebrow}
+              </p>
+              <h3 className="mt-1 font-montserrat text-lg font-bold text-white">{pillar.title}</h3>
+              <ul className="mt-4 space-y-2.5 text-sm leading-relaxed text-slate-300">
+                {pillar.points.map((point) => (
+                  <li key={point} className="flex items-start gap-2.5">
+                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rotate-45 bg-brand" />
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         <div className="mt-5 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-white/10 bg-white/[0.02] px-5 py-4 text-sm text-slate-300">
           <div className="flex items-start gap-3">
-            <Timer size={18} className="mt-0.5 shrink-0 text-brand" aria-hidden="true" />
+            <GuideIcon name="chronograph" size={18} className="mt-0.5 text-brand" />
             <p>
               <strong className="text-white">Reality check:</strong> A signed term sheet is step one. A binding final agreement, international anti-doping alignment, and national federation calendars come before any IOC program vote.
             </p>
@@ -365,7 +411,7 @@ export default function HybridRacingGuide() {
             className="inline-flex shrink-0 items-center gap-1 font-semibold text-brand hover:underline"
           >
             Read Oct 28, 2026 release
-            <ArrowUpRight size={14} aria-hidden="true" />
+            <GuideIcon name="arrow-ne" size={14} />
           </a>
         </div>
       </section>
@@ -386,13 +432,24 @@ export default function HybridRacingGuide() {
           {hybridFormats.map((fmt) => (
             <div
               key={fmt.name}
-              className={`flex flex-col rounded-2xl border ${fmt.accent} bg-[#080c0b] p-6`}
+              className={`relative flex flex-col overflow-hidden rounded-2xl border ${fmt.accent} bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6`}
             >
+              <span aria-hidden="true" className={`pointer-events-none absolute inset-x-0 top-0 h-[2px] ${fmt.stripe}`} />
               <p className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${fmt.tagColor}`}>
                 {fmt.tag}
               </p>
               <h3 className="mt-2 font-montserrat text-2xl font-bold text-white">{fmt.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">{fmt.summary}</p>
+              <div className="mt-5">
+                <div className="mb-1.5 flex items-center justify-between font-mono text-[9px] uppercase tracking-wider text-slate-400">
+                  <span>{fmt.profileLeft}</span>
+                  <span>{fmt.profileRight}</span>
+                </div>
+                <div aria-hidden="true" className="flex h-1.5 overflow-hidden rounded-full bg-white/5">
+                  <div className={fmt.intensityClass} />
+                  <div className={fmt.enduranceClass} />
+                </div>
+              </div>
               <div className="mt-auto space-y-2 border-t border-white/10 pt-4 text-xs text-slate-400">
                 <p>
                   <strong className="text-slate-200">Best fit:</strong> {fmt.suits}
@@ -417,11 +474,14 @@ export default function HybridRacingGuide() {
         </div>
 
         <div className="mt-7 grid gap-4 md:grid-cols-3">
-          {crossoverAthletes.map((athlete) => (
-            <div key={athlete.name} className="rounded-2xl border border-white/10 bg-[#080c0b] p-6">
-              <p className="font-mono text-[10px] uppercase tracking-wider text-brand">
-                {athlete.background}
-              </p>
+          {crossoverAthletes.map((athlete, i) => (
+            <div key={athlete.name} className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+              <div className="flex items-center justify-between gap-2">
+                <p className="font-mono text-[10px] uppercase tracking-wider text-brand">
+                  {athlete.background}
+                </p>
+                <span className="font-mono text-[10px] tabular-nums text-slate-500">0{i + 1}</span>
+              </div>
               <h3 className="mt-2 font-montserrat text-lg font-bold text-white">{athlete.name}</h3>
               <p className="mt-3 text-sm leading-relaxed text-slate-300">{athlete.note}</p>
             </div>
@@ -442,9 +502,12 @@ export default function HybridRacingGuide() {
         </div>
 
         <div className="mt-7 grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-[#4ADE80]/30 bg-[#080c0b] p-6">
-            <div className="flex items-center gap-2.5">
-              <CheckCircle2 size={20} className="shrink-0 text-[#4ADE80]" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-2xl border border-[#4ADE80]/30 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#4ADE80] via-[#4ADE80]/40 to-transparent" />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#4ADE80]/30 bg-[#4ADE80]/10 text-[#4ADE80]">
+                <GuideIcon name="engine-pulse" size={19} />
+              </span>
               <h3 className="font-montserrat text-lg font-bold text-white">Where endurance pros dominate</h3>
             </div>
             <ul className="mt-5 space-y-4">
@@ -457,9 +520,12 @@ export default function HybridRacingGuide() {
             </ul>
           </div>
 
-          <div className="rounded-2xl border border-[#FFED00]/30 bg-[#080c0b] p-6">
-            <div className="flex items-center gap-2.5">
-              <ShieldAlert size={20} className="shrink-0 text-[#FFED00]" aria-hidden="true" />
+          <div className="relative overflow-hidden rounded-2xl border border-[#FFED00]/30 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FFED00] via-[#FFED00]/40 to-transparent" />
+            <div className="flex items-center gap-3">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[#FFED00]/30 bg-[#FFED00]/10 text-[#FFED00]">
+                <GuideIcon name="load-barbell" size={19} />
+              </span>
               <h3 className="font-montserrat text-lg font-bold text-white">Where pure endurance gets humbled</h3>
             </div>
             <ul className="mt-5 space-y-4">
@@ -488,7 +554,7 @@ export default function HybridRacingGuide() {
 
         <div className="mt-7 grid gap-4 md:grid-cols-3">
           {playbooks.map((book) => (
-            <div key={book.title} className="flex flex-col rounded-2xl border border-white/10 bg-[#080c0b] p-6">
+            <div key={book.title} className="flex flex-col rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
               <p className={`font-mono text-[10px] font-semibold uppercase tracking-wider ${book.accent}`}>
                 {book.eyebrow}
               </p>
@@ -563,11 +629,14 @@ export default function HybridRacingGuide() {
         <h2 className="font-montserrat text-2xl font-bold text-white sm:text-3xl">
           Frequently asked questions
         </h2>
-        <div className="mt-6 space-y-5">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-white/10 bg-[#080c0b] p-6">
-              <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+        <div className="mt-6 space-y-4">
+          {faqs.map((faq, i) => (
+            <div key={faq.question} className="rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+              <div className="flex items-baseline gap-3">
+                <span className="shrink-0 font-mono text-xs font-bold text-brand">Q{i + 1}</span>
+                <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
+              </div>
+              <p className="mt-2.5 pl-7 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
             </div>
           ))}
         </div>

@@ -5,6 +5,7 @@ const NAV_LINKS = [
   { href: "/ai-training-coach", label: "AI Coach", highlight: false },
   { href: "/season-planner", label: "Season", highlight: false },
   { href: "/tools", label: "Free Tools", highlight: false },
+  { href: "/guides", label: "Guides", highlight: false },
   { href: "/hyrox-tracker", label: "Garmin App", highlight: true },
 ];
 
@@ -29,7 +30,7 @@ export function Navigation() {
           </Link>
         </div>
 
-        <nav className="hidden lg:flex items-center gap-8 xl:gap-10 text-[11px] font-mono tracking-[0.26em] text-slate-400 uppercase">
+        <nav className="hidden lg:flex items-center gap-7 xl:gap-9 text-[11px] font-mono tracking-[0.24em] text-slate-400 uppercase">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}
@@ -57,7 +58,7 @@ export function Navigation() {
 
       {/* Single-row Mobile Nav */}
       <div className="lg:hidden border-t border-white/5 bg-black/60 backdrop-blur-md">
-        <nav className="flex items-center justify-center gap-x-4 px-3 py-2 text-[9px] font-mono tracking-[0.16em] text-slate-400 uppercase overflow-x-auto">
+        <nav className="flex items-center justify-center gap-x-3 px-2.5 py-2 text-[9px] font-mono tracking-[0.13em] text-slate-400 uppercase overflow-x-auto">
           {NAV_LINKS.map((item) => (
             <Link
               key={item.href}

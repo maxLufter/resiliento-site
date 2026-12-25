@@ -1,17 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import {
-  AlertTriangle,
-  ArrowUpRight,
-  CheckCircle2,
-  Clock,
-  Cpu,
-  Hand,
-  Smartphone,
-  Watch,
-  XCircle,
-} from 'lucide-react';
+import { GuideIcon } from '@/components/GuideIcons';
 import { ArticleJsonLd, BreadcrumbJsonLd, FAQJsonLd } from '@/components/StructuredData';
 
 const CONNECT_IQ_URL =
@@ -159,12 +149,13 @@ export default function TrackHyroxOnGarminGuide() {
 
       {/* Header */}
       <header className="mt-6 max-w-3xl">
+        <div className="mb-6 h-px w-full bg-gradient-to-r from-[#FFED00]/60 via-white/10 to-transparent" />
         <div className="mb-4 flex flex-wrap items-center gap-3">
           <span className="rounded-full border border-[#FFED00]/30 bg-[#FFED00]/10 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#FFED00]">
             Garmin &amp; Watch Setup
           </span>
-          <span className="inline-flex items-center gap-1.5 font-mono text-xs text-slate-400">
-            <Clock size={12} aria-hidden="true" />
+          <span className="inline-flex items-center gap-1.5 font-mono text-xs tabular-nums text-slate-400">
+            <GuideIcon name="chronograph" size={14} />
             6 min read · Updated Dec 25, 2026
           </span>
         </div>
@@ -176,12 +167,12 @@ export default function TrackHyroxOnGarminGuide() {
           Garmin does not ship a native HYROX mode. You have three realistic options on race day: manual laps in a copied Cardio profile, a custom Garmin Connect workout, or a standalone Connect IQ app. Here is how each one actually behaves at 170+ BPM — with exact settings and zero fluff.
         </p>
 
-        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
-          <a href="#comparison" className="underline underline-offset-4 hover:text-[#FFED00]">Comparison</a>
-          <a href="#methods" className="underline underline-offset-4 hover:text-[#FFED00]">3 Methods</a>
-          <a href="#ergonomics" className="underline underline-offset-4 hover:text-[#FFED00]">5-Button vs. Venu</a>
-          <a href="#checklist" className="underline underline-offset-4 hover:text-[#FFED00]">Start-Line Checklist</a>
-          <a href="#faq" className="underline underline-offset-4 hover:text-[#FFED00]">FAQ</a>
+        <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2 text-xs text-slate-300">
+          <a href="#comparison" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">Comparison</a>
+          <a href="#methods" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">3 Methods</a>
+          <a href="#ergonomics" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">5-Button vs. Venu</a>
+          <a href="#checklist" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">Start-Line Checklist</a>
+          <a href="#faq" className="rounded-full border border-white/10 bg-white/[0.02] px-3 py-1 transition hover:border-[#FFED00]/50 hover:text-[#FFED00]">FAQ</a>
         </nav>
       </header>
 
@@ -232,16 +223,16 @@ export default function TrackHyroxOnGarminGuide() {
                 <th scope="col" className="p-4 font-semibold">Capability</th>
                 <th scope="col" className="p-4 font-semibold">Native Manual Lap</th>
                 <th scope="col" className="p-4 font-semibold">Connect Workout</th>
-                <th scope="col" className="p-4 font-semibold text-[#FFED00]">Dedicated IQ App</th>
+                <th scope="col" className="bg-[#FFED00]/[0.05] p-4 font-semibold text-[#FFED00]">Dedicated IQ App</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-white/10">
               {comparisonRows.map((row) => (
-                <tr key={row.feature}>
+                <tr key={row.feature} className="transition-colors hover:bg-white/[0.02]">
                   <th scope="row" className="p-4 font-medium text-white">{row.feature}</th>
                   <td className="p-4 text-slate-400">{row.native}</td>
                   <td className="p-4 text-slate-400">{row.workout}</td>
-                  <td className="p-4 font-medium text-slate-200">{row.app}</td>
+                  <td className="bg-[#FFED00]/[0.03] p-4 font-medium text-slate-200">{row.app}</td>
                 </tr>
               ))}
             </tbody>
@@ -268,7 +259,7 @@ export default function TrackHyroxOnGarminGuide() {
             <li>Press <strong className="text-white">LAP</strong> every time you finish a run or complete a station.</li>
           </ol>
           <div className="mt-6 flex items-start gap-3 rounded-xl border border-amber-400/25 bg-amber-400/5 p-4 text-sm text-amber-100">
-            <AlertTriangle size={18} className="mt-0.5 shrink-0 text-amber-300" />
+            <GuideIcon name="signal-warn" size={19} className="mt-0.5 text-amber-300" />
             <p>
               <strong>Trade-off:</strong> Garmin Connect saves 16+ anonymous rows (<code className="text-amber-200">Lap 1</code>, <code className="text-amber-200">Lap 2</code>…). Double-tap a button once under fatigue and your entire run/station pairing shifts off by one.
             </p>
@@ -276,7 +267,7 @@ export default function TrackHyroxOnGarminGuide() {
         </div>
 
         {/* Method 2 */}
-        <div className="rounded-2xl border border-white/10 bg-[#080c0b] p-6 sm:p-8">
+        <div className="rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6 sm:p-8">
           <div className="flex items-center gap-3">
             <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/20 font-mono text-xs font-bold text-white">02</span>
             <h2 className="font-montserrat text-2xl font-bold text-white">Method 2: Garmin Connect custom workout</h2>
@@ -287,13 +278,13 @@ export default function TrackHyroxOnGarminGuide() {
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 text-sm">
               <p className="flex items-center gap-2 font-semibold text-emerald-300">
-                <CheckCircle2 size={16} /> Where it works well
+                <GuideIcon name="check-node" size={17} /> Where it works well
               </p>
               <p className="mt-2 text-slate-300">Short outdoor simulations like 3 × (1 km Run + 500 m Row) where GPS distance triggers cleanly.</p>
             </div>
             <div className="rounded-xl border border-rose-500/20 bg-rose-500/5 p-4 text-sm">
               <p className="flex items-center gap-2 font-semibold text-rose-300">
-                <XCircle size={16} /> Where it breaks down
+                <GuideIcon name="cross-node" size={17} /> Where it breaks down
               </p>
               <p className="mt-2 text-slate-300">Indoor halls (auto-distance steps drift wildly), no official weights, no Roxzone counter, and no Concept2 PM5 watts or /500 m pace.</p>
             </div>
@@ -364,7 +355,7 @@ export default function TrackHyroxOnGarminGuide() {
               className="inline-flex items-center gap-2 rounded-lg bg-[#FFED00] px-5 py-3 font-montserrat text-xs font-bold uppercase tracking-wider text-black transition hover:bg-[#f2e000]"
             >
               Install Free on Connect IQ
-              <ArrowUpRight size={15} />
+              <GuideIcon name="arrow-ne" size={15} />
             </a>
             <Link
               href="/hyrox-tracker"
@@ -385,9 +376,12 @@ export default function TrackHyroxOnGarminGuide() {
           Sweat, chalk, and rope friction during Sled Pulls trigger phantom taps. Configure touch differently depending on your hardware:
         </p>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
-          <div className="rounded-2xl border border-white/10 bg-[#080c0b] p-6">
-            <div className="flex items-center gap-2.5 text-brand">
-              <Watch size={20} />
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-brand via-brand/40 to-transparent" />
+            <div className="flex items-center gap-3 text-brand">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-brand/30 bg-brand/10">
+                <GuideIcon name="watch-buttons" size={22} />
+              </span>
               <span className="font-mono text-xs font-semibold uppercase tracking-wider">5-Button Watches</span>
             </div>
             <h3 className="mt-3 font-montserrat text-lg font-bold text-white">Forerunner · Fenix · Epix · Enduro</h3>
@@ -396,9 +390,12 @@ export default function TrackHyroxOnGarminGuide() {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-white/10 bg-[#080c0b] p-6">
-            <div className="flex items-center gap-2.5 text-[#FFED00]">
-              <Hand size={20} />
+          <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+            <span aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-gradient-to-r from-[#FFED00] via-[#FFED00]/40 to-transparent" />
+            <div className="flex items-center gap-3 text-[#FFED00]">
+              <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#FFED00]/30 bg-[#FFED00]/10">
+                <GuideIcon name="watch-touch" size={22} />
+              </span>
               <span className="font-mono text-xs font-semibold uppercase tracking-wider">2-Button Touchscreen Watches</span>
             </div>
             <h3 className="mt-3 font-montserrat text-lg font-bold text-white">Venu 2 / 3 / 4 · Venu X1 · Vivoactive</h3>
@@ -416,7 +413,7 @@ export default function TrackHyroxOnGarminGuide() {
         </h2>
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {preRaceChecklist.map((item) => (
-            <div key={item.num} className="rounded-xl border border-white/10 bg-[#080c0b] p-5">
+            <div key={item.num} className="rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-5">
               <span className="font-mono text-xs font-bold text-[#FFED00]">{item.num}</span>
               <h3 className="mt-2 font-montserrat text-base font-bold text-white">{item.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-400">{item.detail}</p>
@@ -426,8 +423,8 @@ export default function TrackHyroxOnGarminGuide() {
 
         <div className="mt-8 grid items-center gap-6 rounded-2xl border border-brand/25 bg-brand/5 p-6 sm:grid-cols-12 sm:p-8">
           <div className="sm:col-span-8">
-            <div className="flex items-center gap-2 text-brand">
-              <Smartphone size={18} />
+            <div className="flex items-center gap-2.5 text-brand">
+              <GuideIcon name="landscape-phone" size={20} />
               <span className="font-mono text-xs font-semibold uppercase tracking-wider">Pro Tip · Post-Race Review</span>
             </div>
             <h3 className="mt-2 font-montserrat text-xl font-bold text-white">
@@ -452,11 +449,14 @@ export default function TrackHyroxOnGarminGuide() {
       {/* FAQ */}
       <section id="faq" className="mt-16 scroll-mt-28 border-t border-white/10 pt-12">
         <h2 className="font-montserrat text-2xl font-bold text-white sm:text-3xl">Frequently asked questions</h2>
-        <div className="mt-6 space-y-5">
-          {faqs.map((faq) => (
-            <div key={faq.question} className="rounded-xl border border-white/10 bg-[#080c0b] p-6">
-              <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
+        <div className="mt-6 space-y-4">
+          {faqs.map((faq, i) => (
+            <div key={faq.question} className="rounded-xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] p-6">
+              <div className="flex items-baseline gap-3">
+                <span className="shrink-0 font-mono text-xs font-bold text-[#FFED00]">Q{i + 1}</span>
+                <h3 className="font-montserrat text-base font-bold text-white">{faq.question}</h3>
+              </div>
+              <p className="mt-2.5 pl-7 text-sm leading-relaxed text-slate-300">{faq.answer}</p>
             </div>
           ))}
         </div>
@@ -488,7 +488,7 @@ export default function TrackHyroxOnGarminGuide() {
       <section className="mt-12 flex flex-col justify-between gap-5 rounded-2xl border border-brand/25 bg-gradient-to-r from-brand/10 via-[#040807] to-black p-6 sm:flex-row sm:items-center sm:p-8">
         <div>
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-widest text-brand">
-            <Cpu size={14} /> Full Resiliento App · Closed Testing
+            <GuideIcon name="ai-core" size={15} /> Full Resiliento App · Closed Testing
           </p>
           <h2 className="mt-2 font-montserrat text-xl font-bold text-white">
             Train the weeks between HYROX races with an AI coach.

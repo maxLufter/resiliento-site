@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ArrowUpRight, BookOpen, Clock } from 'lucide-react';
+import { GuideIcon } from '@/components/GuideIcons';
 import { guidesCatalog } from '@/lib/guides';
 import { BreadcrumbJsonLd } from '@/components/StructuredData';
 import { ToolsSpotlight } from '@/components/ToolsSpotlight';
@@ -62,10 +62,17 @@ export default function GuidesHubPage() {
         ]}
       />
 
-      <section className="border-b border-border bg-black px-5 pb-16 pt-36 sm:px-8 sm:pt-44">
-        <div className="mx-auto max-w-6xl">
-          <div className="mb-6 flex items-center gap-3">
-            <BookOpen size={16} className="text-brand" />
+      <section className="relative overflow-hidden border-b border-border bg-black px-5 pb-16 pt-36 sm:px-8 sm:pt-44">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 left-1/2 h-[380px] w-[720px] -translate-x-1/2 rounded-full bg-brand/[0.06] blur-3xl"
+        />
+        <div className="relative mx-auto max-w-6xl">
+          <div className="mb-6 h-px w-full max-w-md bg-gradient-to-r from-brand/60 via-white/10 to-transparent" />
+          <div className="mb-5 flex items-center gap-3">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-brand/30 bg-brand/10 text-brand">
+              <GuideIcon name="book-index" size={15} />
+            </span>
             <span className="font-mono text-xs uppercase tracking-[0.26em] text-brand">
               Field guides · Reference charts
             </span>
@@ -81,16 +88,24 @@ export default function GuidesHubPage() {
 
       <section className="border-b border-border bg-[#030505] px-5 py-16 sm:px-8 sm:py-20">
         <div className="mx-auto grid max-w-6xl grid-cols-1 gap-6 md:grid-cols-2">
-          {guidesCatalog.map((guide) => {
+          {guidesCatalog.map((guide, index) => {
             const isYellow = guide.highlight === 'yellow';
             return (
               <Link
                 key={guide.slug}
                 href={`/guides/${guide.slug}`}
-                className={`group flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#080c0b] transition-all duration-300 hover:-translate-y-0.5 ${
+                className={`group relative flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.03] to-[#070a09] transition-all duration-300 hover:-translate-y-0.5 ${
                   isYellow ? 'hover:border-[#FFED00]/50' : 'hover:border-brand/50'
                 }`}
               >
+                <span
+                  aria-hidden="true"
+                  className={`pointer-events-none absolute inset-x-0 top-0 z-10 h-[2px] opacity-0 transition-opacity duration-300 group-hover:opacity-100 ${
+                    isYellow
+                      ? 'bg-gradient-to-r from-[#FFED00] via-[#FFED00]/50 to-transparent'
+                      : 'bg-gradient-to-r from-brand via-brand/50 to-transparent'
+                  }`}
+                />
                 <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-white/10 bg-black">
                   <Image
                     src={guide.image}
@@ -99,7 +114,16 @@ export default function GuidesHubPage() {
                     sizes="(max-width: 768px) 100vw, 560px"
                     className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.03]"
                   />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#080c0b]/80 via-transparent to-transparent" />
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#070a09]/85 via-transparent to-transparent" />
+                  <span
+                    className={`absolute bottom-3 left-4 rounded border px-2 py-0.5 font-mono text-[10px] font-bold tracking-[0.2em] backdrop-blur-sm ${
+                      isYellow
+                        ? 'border-[#FFED00]/35 bg-black/75 text-[#FFED00]'
+                        : 'border-brand/35 bg-black/75 text-brand'
+                    }`}
+                  >
+                    0{index + 1}
+                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col p-6 sm:p-7">
@@ -113,8 +137,8 @@ export default function GuidesHubPage() {
                     >
                       {guide.category}
                     </span>
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-slate-400">
-                      <Clock size={12} aria-hidden="true" />
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tabular-nums text-slate-400">
+                      <GuideIcon name="chronograph" size={13} />
                       {guide.readTime}
                     </span>
                   </div>
@@ -130,12 +154,16 @@ export default function GuidesHubPage() {
                     {guide.description}
                   </p>
                   <div
-                    className={`mt-6 inline-flex items-center gap-1.5 text-sm font-semibold ${
+                    className={`mt-6 inline-flex items-center gap-1.5 font-mono text-xs font-semibold uppercase tracking-wider ${
                       isYellow ? 'text-[#FFED00]' : 'text-brand'
                     }`}
                   >
                     Read guide
-                    <ArrowUpRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <GuideIcon
+                      name="arrow-ne"
+                      size={14}
+                      className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                    />
                   </div>
                 </div>
               </Link>
